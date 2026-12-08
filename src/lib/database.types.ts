@@ -348,6 +348,42 @@ export type Database = {
           },
         ]
       }
+      gr_service_plans: {
+        Row: {
+          id: string
+          tenant_id: string
+          vehicle_id: string
+          every_km: number | null
+          every_months: number | null
+          reminded_key: string | null
+          reminded_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          tenant_id?: string
+          vehicle_id: string
+          every_km?: number | null
+          every_months?: number | null
+          reminded_key?: string | null
+          reminded_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          tenant_id?: string
+          vehicle_id?: string
+          every_km?: number | null
+          every_months?: number | null
+          reminded_key?: string | null
+          reminded_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       gr_status_links: {
         Row: {
           id: string
@@ -1132,6 +1168,26 @@ export type Database = {
       }
     }
     Views: {
+      gr_service_due: {
+        Row: {
+          plan_id: string | null
+          tenant_id: string | null
+          vehicle_id: string | null
+          plate: string | null
+          customer_id: string | null
+          customer_name: string | null
+          phone: string | null
+          every_km: number | null
+          every_months: number | null
+          reminded_key: string | null
+          reminded_at: string | null
+          last_km: number | null
+          last_date: string | null
+          next_km: number | null
+          next_date: string | null
+        }
+        Relationships: []
+      }
       customer_balances: {
         Row: {
           balance: number | null
@@ -1175,6 +1231,10 @@ export type Database = {
       }
     }
     Functions: {
+      gr_queue_service_reminders: {
+        Args: { p_days?: number }
+        Returns: number
+      }
       gr_add_labour: {
         Args: { p_amount: number; p_client_ref?: string; p_description: string; p_job: string; p_mechanic?: string }
         Returns: string

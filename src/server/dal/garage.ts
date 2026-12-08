@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { garageErrorKey } from "@/lib/garage-errors";
 import { plateKey } from "@/lib/plate";
 import type { JobStatus } from "@/server/validation";
-import type { Enums } from "@/lib/database.types";
+import type { Database, Enums } from "@/lib/database.types";
 import { getSession } from "@/server/dal/session";
 
 export type Result<T = void> = { ok: true; data: T } | { ok: false; error: string };
@@ -365,4 +365,83 @@ export async function labourByMechanic(from: string, to: string): Promise<Mechan
   const { data, error } = await supabase.rpc("gr_labour_by_mechanic", { p_from: from, p_to: to });
   if (error) throw new Error("report_unavailable");
   return (data ?? []).map((m) => ({ mechanicId: m.mechanic_id, name: m.mechanic_name, jobs: m.jobs, labour: Number(m.labour) }));
+}
+
+/** RLS refusals and the RPC's "forbidden" both mean only an owner or manager may do this. */
+function serviceFailure(message: string | undefined): Result<never> {
+  if (message && /row-level security|forbidden|permission denied/.test(message)) return { ok: false, error: "not_allowed" };
+  return failure(message);
+}
+
+export type ServicePlanDTO = {
+  vehicleId: string;
+  plate: string;
+  customerName: string | null;
+  phone: string | null;
+  everyKm: number | null;
+  everyMonths: number | null;
+  lastKm: number | null;
+  lastDate: string | null;
+  nextKm: number | null;
+  nextDate: string | null;
+  remindedAt: string | null;
+};
+
+type ServiceDueRow = Database["public"]["Views"]["gr_service_due"]["Row"];
+const toPlan = (r: ServiceDueRow): ServicePlanDTO => ({
+  vehicleId: r.vehicle_id ?? "",
+  plate: r.plate ?? "",
+  customerName: r.customer_name,
+  phone: r.phone,
+  everyKm: r.every_km,
+  everyMonths: r.every_months,
+  lastKm: r.last_km,
+  lastDate: r.last_date,
+  nextKm: r.next_km,
+  nextDate: r.next_date,
+  remindedAt: r.reminded_at,
+});
+const SERVICE_COLUMNS = "vehicle_id, plate, customer_name, phone, every_km, every_months, last_km, last_date, next_km, next_date, reminded_at";
+
+/** The car's service plan with its last service and next due point, or null when it has none. */
+export async function getServicePlan(vehicleId: string): Promise<ServicePlanDTO | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("gr_service_due").select(SERVICE_COLUMNS).eq("vehicle_id", vehicleId).maybeSingle();
+  if (error) throw error;
+  return data ? toPlan(data as ServiceDueRow) : null;
+}
+
+/** Every car with a service plan, soonest due first (cars never handed over last). */
+export async function listServicePlans(): Promise<ServicePlanDTO[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_service_due")
+    .select(SERVICE_COLUMNS)
+    .order("next_date", { ascending: true, nullsFirst: false })
+    .order("plate")
+    .limit(500);
+  if (error) throw error;
+  return (data as ServiceDueRow[]).map(toPlan);
+}
+
+/** Owner/manager (RLS): set or change the car's plan. */
+export async function saveServicePlan(vehicleId: string, everyKm: number | null, everyMonths: number | null): Promise<Result> {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("gr_service_plans")
+    .upsert({ vehicle_id: vehicleId, every_km: everyKm, every_months: everyMonths, updated_at: new Date().toISOString() }, { onConflict: "tenant_id,vehicle_id" });
+  return error ? serviceFailure(error.message) : { ok: true, data: undefined };
+}
+
+export async function removeServicePlan(vehicleId: string): Promise<Result> {
+  const supabase = await createClient();
+  const { error } = await supabase.from("gr_service_plans").delete().eq("vehicle_id", vehicleId);
+  return error ? serviceFailure(error.message) : { ok: true, data: undefined };
+}
+
+/** Owner/manager: one SMS per car due within `days` (each due point once); returns how many were queued. */
+export async function queueServiceReminders(days: number): Promise<Result<number>> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("gr_queue_service_reminders", { p_days: days });
+  return error ? serviceFailure(error.message) : { ok: true, data: data ?? 0 };
 }
