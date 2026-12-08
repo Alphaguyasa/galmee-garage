@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as garage from "@/server/dal/garage";
 import * as statusLink from "@/server/dal/status-link";
-import { getUserId } from "@/server/dal/session";
+import { getSession, getUserId } from "@/server/dal/session";
+import { parseServicePlan } from "@/lib/service-plan";
 import {
   addLabourSchema,
   addPartSchema,
@@ -21,7 +22,7 @@ import {
 } from "@/server/validation";
 
 /** `error` is a key in the `errors` message namespace. */
-export type ActionState = { error?: string; done?: boolean } | undefined;
+export type ActionState = { error?: string; done?: boolean; count?: number } | undefined;
 
 // Server Actions are public endpoints: every one checks the login and validates; the RPCs re-check tenant and role.
 async function requireLogin() {
@@ -173,4 +174,46 @@ export async function revokeStatusLinkAction(_prev: ActionState, formData: FormD
   if (!result.ok) return { error: result.error };
   revalidatePath(`/jobs/${job.data}`);
   return { done: true };
+}
+
+async function requireOwnerOrManager(): Promise<boolean> {
+  const { profile } = await getSession();
+  return profile.role === "owner" || profile.role === "manager";
+}
+
+/** Owner/manager: set the car's service interval (km and/or months). */
+export async function saveServicePlanAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  if (!(await requireOwnerOrManager())) return { error: "not_allowed" };
+  const vehicle = uuidParam.safeParse(formData.get("vehicle"));
+  if (!vehicle.success) return { error: "form" };
+  const plan = parseServicePlan(String(formData.get("everyKm") ?? ""), String(formData.get("everyMonths") ?? ""));
+  if (!plan.ok) return { error: plan.error };
+  const result = await garage.saveServicePlan(vehicle.data, plan.everyKm, plan.everyMonths);
+  if (!result.ok) return { error: result.error };
+  revalidatePath(`/vehicles/${vehicle.data}`);
+  revalidatePath("/vehicles/service");
+  return { done: true };
+}
+
+export async function removeServicePlanAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  if (!(await requireOwnerOrManager())) return { error: "not_allowed" };
+  const vehicle = uuidParam.safeParse(formData.get("vehicle"));
+  if (!vehicle.success) return { error: "form" };
+  const result = await garage.removeServicePlan(vehicle.data);
+  if (!result.ok) return { error: result.error };
+  revalidatePath(`/vehicles/${vehicle.data}`);
+  revalidatePath("/vehicles/service");
+  return { done: true };
+}
+
+/** Owner/manager: queue the service-due SMS for cars due within 7 days. */
+export async function sendServiceRemindersAction(): Promise<ActionState> {
+  await requireLogin();
+  if (!(await requireOwnerOrManager())) return { error: "not_allowed" };
+  const result = await garage.queueServiceReminders(7);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/vehicles/service");
+  return { done: true, count: result.data };
 }

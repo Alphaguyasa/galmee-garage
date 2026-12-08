@@ -87,7 +87,10 @@
     "mechanic_exists": "Makaanikiin maqaa kanaan jira.",
     "sku_taken": "Koodiin kun qabameera.",
     "not_demo_tenant": "Gaaraajii agarsiisaa qofatu fe'uu danda'a.",
-    "already_loaded": "Duraan fe'ameera."
+    "already_loaded": "Duraan fe'ameera.",
+    "service_none": "Km, ji'a ykn lachuu guuti.",
+    "service_km": "Km: lakkoofsa guutuu 500 hanga 100,000.",
+    "service_months": "Ji'a: lakkoofsa guutuu 1 hanga 36."
   },
   "status": {
     "open": "Eegaa jira",
@@ -444,5 +447,35 @@
       "rows": "Sarara",
       "truncated": "Sarara {cap} jalqabaa qofa; garagalcha guutuu gaafadhaa"
     }
+  },
+  "service": {
+    "title": "Karoora sarviisii",
+    "none": "Konkolaataa kanaaf karoorri sarviisii hin jiru.",
+    "everyKm": "Tokkoon tokkoon (km)",
+    "everyMonths": "Tokkoon tokkoon (ji'a)",
+    "hint": "Hojii dhumaa harkaan kenname irraa lakkaa'ama. Tokko ykn lachuu guuti.",
+    "save": "Karoora olkaa'i",
+    "saved": "Olkaa'ameera.",
+    "remove": "Karoora haqi",
+    "removed": "Haqameera.",
+    "last": "Sarviisii dhumaa: {date}{km}",
+    "lastKm": ", {km} km",
+    "noLast": "Hojiin harkaan kenname ammaaf hin jiru: lakkoofsi kan itti aanu irraa jalqaba.",
+    "next": "Sarviisii itti aanu: {when}",
+    "nextDate": "{date}",
+    "nextKm": "{km} km irratti",
+    "both": "{date} ykn {km} km irratti",
+    "due": "Ga'eera",
+    "soon": "Dhiyoo ga'a",
+    "ok": "Ammallee",
+    "unknown": "Hojii jalqabaa eegaa",
+    "listTitle": "Sarviisii ga'e",
+    "listIntro": "Konkolaattota karoora sarviisii qaban, kan dursee ga'u dura. Abbootii isaaniif SMS yaadachiisaa ergi: konkolaataan tokko yeroo ga'u tokkoof al tokko.",
+    "listEmpty": "Konkolaataan karoora sarviisii qabu ammaaf hin jiru. Fuula konkolaataa irratti dabaladhu.",
+    "send": "Konkolaattota guyyaa 7 keessatti ga'aniif yaadachiisa ergi",
+    "sent": "{count, plural, =0 {Yaadachiisni haaraan hin jiru: hundi duraanuu yaadatamaniiru.} one {Yaadachiisni # tarreeffameera.} other {Yaadachiisota # tarreeffamaniiru.}}",
+    "noPhone": "bilbila hin qabu",
+    "reminded": "{date} yaadatame",
+    "listLink": "Sarviisii ga'e"
   }
 }

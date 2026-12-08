@@ -3,19 +3,24 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { StatusTag } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
+import { ServicePlanSection } from "@/components/garage/service-plan";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
-import { getVehicleHistory } from "@/server/dal/garage";
+import { addisToday } from "@/lib/report-range";
+import { getServicePlan, getVehicleHistory } from "@/server/dal/garage";
+import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
 export default async function VehiclePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [history, t, tJob, tJobs] = await Promise.all([
+  const [history, plan, { profile }, t, tJob, tJobs] = await Promise.all([
     getVehicleHistory(id, locale),
+    getServicePlan(id),
+    getSession(),
     getTranslations("vehicle"),
     getTranslations("job"),
     getTranslations("jobs"),
@@ -43,6 +48,14 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
           {tJobs("openForPlate", { plate: vehicle.plate })}
         </Link>
       ) : null}
+
+      <ServicePlanSection
+        vehicleId={vehicle.id}
+        plan={plan}
+        canEdit={profile.role === "owner" || profile.role === "manager"}
+        locale={locale}
+        today={addisToday()}
+      />
 
       {jobs.length === 0 ? (
         <p className="text-muted-foreground">{t("empty")}</p>

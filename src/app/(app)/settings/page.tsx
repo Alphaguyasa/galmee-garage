@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BarChart3, Users } from "lucide-react";
+import { BarChart3, CalendarClock, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { addMechanicAction, setMechanicActiveAction } from "@/actions/garage";
 import { ActionForm } from "@/components/garage/action-form";
@@ -13,7 +13,12 @@ import { getSession } from "@/server/dal/session";
 export default async function SettingsPage() {
   const { profile } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const [t, tReports, mechanics] = await Promise.all([getTranslations("settings"), getTranslations("reports"), listMechanics(false)]);
+  const [t, tReports, tService, mechanics] = await Promise.all([
+    getTranslations("settings"),
+    getTranslations("reports"),
+    getTranslations("service"),
+    listMechanics(false),
+  ]);
 
   return (
     <div className="grid max-w-md gap-5">
@@ -21,6 +26,10 @@ export default async function SettingsPage() {
       <Link href="/reports" className={`${buttonVariants({ variant: "outline", size: "lg" })} h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal`}>
         <BarChart3 aria-hidden />
         {tReports("link")}
+      </Link>
+      <Link href="/vehicles/service" className={`${buttonVariants({ variant: "outline", size: "lg" })} h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal`}>
+        <CalendarClock aria-hidden />
+        {tService("listLink")}
       </Link>
       <Link href="/staff" className={`${buttonVariants({ variant: "outline", size: "lg" })} h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal`}>
         <Users aria-hidden />

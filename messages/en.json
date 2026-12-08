@@ -87,7 +87,10 @@
     "mechanic_exists": "A mechanic with that name already exists.",
     "sku_taken": "That code is already used.",
     "not_demo_tenant": "Only the demo garage can load this.",
-    "already_loaded": "Already loaded."
+    "already_loaded": "Already loaded.",
+    "service_none": "Fill the km, the months or both.",
+    "service_km": "Km: a whole number from 500 to 100,000.",
+    "service_months": "Months: a whole number from 1 to 36."
   },
   "status": {
     "open": "Waiting",
@@ -444,5 +447,35 @@
       "rows": "Rows",
       "truncated": "Only the first {cap} rows; ask for a full copy"
     }
+  },
+  "service": {
+    "title": "Service plan",
+    "none": "No service plan for this car.",
+    "everyKm": "Every (km)",
+    "everyMonths": "Every (months)",
+    "hint": "Counted from the last job handed over. Fill one or both.",
+    "save": "Save plan",
+    "saved": "Saved.",
+    "remove": "Remove plan",
+    "removed": "Removed.",
+    "last": "Last service: {date}{km}",
+    "lastKm": ", {km} km",
+    "noLast": "No job handed over yet: the count starts with the next one.",
+    "next": "Next service: {when}",
+    "nextDate": "{date}",
+    "nextKm": "at {km} km",
+    "both": "{date} or at {km} km",
+    "due": "Due",
+    "soon": "Due soon",
+    "ok": "Not yet",
+    "unknown": "Waiting for a first job",
+    "listTitle": "Service due",
+    "listIntro": "Cars with a service plan, the soonest first. Send the owners a reminder SMS: each car once for each due point.",
+    "listEmpty": "No car has a service plan yet. Add one on a car's page.",
+    "send": "Send reminders for cars due within 7 days",
+    "sent": "{count, plural, =0 {No new reminders: every due car was already reminded.} one {# reminder queued.} other {# reminders queued.}}",
+    "noPhone": "no phone",
+    "reminded": "Reminded {date}",
+    "listLink": "Service due"
   }
 }
