@@ -77,7 +77,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (80 mm job invoice done; Telegram copy open)
 - [ ] Data import from Excel/CSV
 - [x] Export all tenant data to Excel
-- [ ] Error monitoring hook (Sentry, DSN via env)
+- [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps
 
 ## Q: Quality and security baseline (do these inside M0 and M1, not after)
