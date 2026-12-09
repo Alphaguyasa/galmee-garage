@@ -43,7 +43,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Items and stock (if this product uses stock): list, add, receive stock
 - [x] Payments and credit: record payment, credit statement
 - [x] Reports: today / this week / this Ethiopian month; export CSV
-- [ ] Offline queue for the main money action with sync status indicator
+- [x] Offline queue for the main money action with sync status indicator (job payments)
 
 ## M2: Galmee Garage features
 
@@ -89,4 +89,4 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Cross-tenant RLS test extended to this product's tables and passing
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active
-- [ ] Self-audit (the security guidelines section 9) recorded in the dev log
+- [x] Self-audit (the security guidelines section 9) recorded in the dev log
