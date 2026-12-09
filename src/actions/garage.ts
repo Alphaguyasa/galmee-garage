@@ -29,6 +29,13 @@ async function requireLogin() {
   if (!(await getUserId())) redirect("/login");
 }
 
+/** Owner or manager only: the same people the page shows these forms to. */
+async function requireManager(): Promise<ActionState> {
+  await requireLogin();
+  const { profile } = await getSession();
+  return profile.role === "staff" ? { error: "not_allowed" } : undefined;
+}
+
 function refreshJob(job: string) {
   revalidatePath("/");
   revalidatePath("/work");
@@ -108,7 +115,8 @@ export async function setStatusAction(_prev: ActionState, formData: FormData): P
 }
 
 export async function addMechanicAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
   const parsed = mechanicSchema.safeParse(formToObject(formData, ["name", "phone"]));
   if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "phone" ? "phone" : "form" };
   const result = await garage.addMechanic(parsed.data);
@@ -118,7 +126,8 @@ export async function addMechanicAction(_prev: ActionState, formData: FormData):
 }
 
 export async function setMechanicActiveAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
   const parsed = mechanicIdSchema.safeParse(formToObject(formData, ["mechanic", "active"]));
   if (!parsed.success) return { error: "form" };
   const result = await garage.setMechanicActive({ mechanic: parsed.data.mechanic, active: parsed.data.active === "true" });
@@ -128,7 +137,8 @@ export async function setMechanicActiveAction(_prev: ActionState, formData: Form
 }
 
 export async function addItemAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
   const parsed = itemSchema.safeParse(formToObject(formData, ["name", "sku", "unit", "price", "cost", "reorder", "openingQty"]));
   if (!parsed.success) return { error: "form" };
   const result = await garage.addPartItem(parsed.data);
@@ -138,7 +148,8 @@ export async function addItemAction(_prev: ActionState, formData: FormData): Pro
 }
 
 export async function receiveStockAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
   const parsed = receiveSchema.safeParse(formToObject(formData, ["item", "qty", "cost"]));
   if (!parsed.success) return { error: "form" };
   const result = await garage.receiveStock(parsed.data);
@@ -183,7 +194,8 @@ async function requireOwnerOrManager(): Promise<boolean> {
 
 /** Owner/manager: set the car's service interval (km and/or months). */
 export async function saveServicePlanAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
   if (!(await requireOwnerOrManager())) return { error: "not_allowed" };
   const vehicle = uuidParam.safeParse(formData.get("vehicle"));
   if (!vehicle.success) return { error: "form" };
@@ -197,7 +209,8 @@ export async function saveServicePlanAction(_prev: ActionState, formData: FormDa
 }
 
 export async function removeServicePlanAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
   if (!(await requireOwnerOrManager())) return { error: "not_allowed" };
   const vehicle = uuidParam.safeParse(formData.get("vehicle"));
   if (!vehicle.success) return { error: "form" };
@@ -210,7 +223,8 @@ export async function removeServicePlanAction(_prev: ActionState, formData: Form
 
 /** Owner/manager: queue the service-due SMS for cars due within 7 days. */
 export async function sendServiceRemindersAction(): Promise<ActionState> {
-  await requireLogin();
+  const denied = await requireManager();
+  if (denied) return denied;
   if (!(await requireOwnerOrManager())) return { error: "not_allowed" };
   const result = await garage.queueServiceReminders(7);
   if (!result.ok) return { error: result.error };
