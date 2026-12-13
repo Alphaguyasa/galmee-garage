@@ -75,7 +75,8 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M5: Client ready
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (80 mm job invoice done; Telegram copy open)
-- [ ] Data import from Excel/CSV
+- [x] Data import from Excel/CSV: parts list (name, code, unit, price, cost, reorder level, opening stock; header in English, Amharic or Afaan Oromo; parts already in the list are skipped)
+- [ ] Data import from Excel/CSV: cars and their owners
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps

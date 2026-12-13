@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { garageErrorKey } from "@/lib/garage-errors";
 import { plateKey } from "@/lib/plate";
+import type { KnownPart, PartImportRow } from "@/lib/part-import";
 import type { JobStatus } from "@/server/validation";
 import type { Database, Enums } from "@/lib/database.types";
 import { getSession } from "@/server/dal/session";
@@ -285,6 +286,54 @@ export async function addPartItem(input: { name: string; sku?: string; unit: str
     if (stockError) return failure(stockError.message);
   }
   return { ok: true, data: undefined };
+}
+
+/** Every part the garage has (active or not), by each of its names and its code, so an import skips them. */
+export async function listKnownParts(): Promise<KnownPart[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("items").select("sku, name_en, name_am, name_om").limit(10_000);
+  if (error) throw error;
+  return data.flatMap((i) =>
+    [i.name_en, i.name_am, i.name_om].filter((n): n is string => !!n).map((name, k) => ({ name, sku: k === 0 ? i.sku : null })),
+  );
+}
+
+/**
+ * Adds imported parts the way the add-part form does (row, then opening stock through `receive_stock`),
+ * five at a time. A part whose stock could not be received still counts as added, and is reported apart.
+ */
+export async function importParts(rows: PartImportRow[], defaultUnit: string): Promise<{ added: number; failed: number; stockFailed: number }> {
+  const { profile } = await getSession();
+  if (!requireManager(profile.role)) return { added: 0, failed: rows.length, stockFailed: 0 };
+  const supabase = await createClient();
+  let added = 0;
+  let failed = 0;
+  let stockFailed = 0;
+  for (let i = 0; i < rows.length; i += 5) {
+    const results = await Promise.all(
+      rows.slice(i, i + 5).map(async (r) => {
+        const { data, error } = await supabase
+          .from("items")
+          .insert({ name_en: r.name, sku: r.sku, unit: r.unit ?? defaultUnit, price: r.price, cost: r.cost, reorder_level: r.reorder })
+          .select("id")
+          .single();
+        if (error) return "failed" as const;
+        if (r.openingQty) {
+          const { error: stockError } = await supabase.rpc("receive_stock", { p_item: data.id, p_qty: r.openingQty, p_cost: r.cost });
+          if (stockError) return "stockFailed" as const;
+        }
+        return "added" as const;
+      }),
+    );
+    for (const r of results) {
+      if (r === "failed") failed++;
+      else {
+        added++;
+        if (r === "stockFailed") stockFailed++;
+      }
+    }
+  }
+  return { added, failed, stockFailed };
 }
 
 export async function receiveStock(input: { item: string; qty: number; cost: number }): Promise<Result> {

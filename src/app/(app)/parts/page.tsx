@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { TriangleAlert } from "lucide-react";
+import { FileUp, TriangleAlert } from "lucide-react";
 import { addItemAction, receiveStockAction } from "@/actions/garage";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { ActionForm } from "@/components/garage/action-form";
@@ -21,7 +21,12 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
   const lowOnly = lowParam === "1";
   const query = searchSchema.safeParse(q ?? "").data ?? "";
   const locale = (await getLocale()) as Locale;
-  const [t, allParts, { profile }] = await Promise.all([getTranslations("partsPage"), listParts(locale, query), getSession()]);
+  const [t, tImport, allParts, { profile }] = await Promise.all([
+    getTranslations("partsPage"),
+    getTranslations("partImport"),
+    listParts(locale, query),
+    getSession(),
+  ]);
   const canManage = profile.role !== "staff";
   const isLow = (p: { onHand: number; reorderLevel: number }) => p.onHand <= p.reorderLevel;
   const lowCount = allParts.filter(isLow).length;
@@ -148,6 +153,13 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
               </div>
             </div>
           </ActionForm>
+          <Link
+            href="/parts/import"
+            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}
+          >
+            <FileUp aria-hidden />
+            {tImport("link")}
+          </Link>
         </section>
       ) : (
         <p className="text-sm text-muted-foreground">{t("addManagerOnly")}</p>

@@ -6,6 +6,8 @@ import * as garage from "@/server/dal/garage";
 import * as statusLink from "@/server/dal/status-link";
 import { getSession, getUserId } from "@/server/dal/session";
 import { parseServicePlan } from "@/lib/service-plan";
+import { MAX_IMPORT_CHARS, planPartImport } from "@/lib/part-import";
+import { getTranslations } from "next-intl/server";
 import {
   addLabourSchema,
   addPartSchema,
@@ -145,6 +147,24 @@ export async function addItemAction(_prev: ActionState, formData: FormData): Pro
   if (!result.ok) return { error: result.error };
   revalidatePath("/parts");
   return { done: true };
+}
+
+export type PartImportState = { error?: string; added?: number; skipped?: number; failed?: number; stockFailed?: number } | undefined;
+
+/** Adds the parts of a CSV file. The plan is made again here from the text, never trusted from the page. */
+export async function importPartsAction(_prev: PartImportState, formData: FormData): Promise<PartImportState> {
+  const denied = await requireManager();
+  if (denied) return { error: "errorRole" };
+  const csv = formData.get("csv");
+  if (typeof csv !== "string" || csv.trim() === "") return { error: "errorEmpty" };
+  if (csv.length > MAX_IMPORT_CHARS) return { error: "errorTooBig" };
+  const plan = planPartImport(csv, await garage.listKnownParts());
+  if (plan.rows.length === 0) return { error: "errorNothing" };
+  const t = await getTranslations("partsPage");
+  const { added, failed, stockFailed } = await garage.importParts(plan.rows, t("unitDefault"));
+  if (added === 0) return { error: "errorSave" };
+  revalidatePath("/parts");
+  return { added, skipped: plan.problems.length, failed, stockFailed };
 }
 
 export async function receiveStockAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
