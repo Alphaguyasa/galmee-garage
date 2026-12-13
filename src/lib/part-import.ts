@@ -194,3 +194,20 @@ export function planPartImport(text: string, known: readonly KnownPart[]): PartI
   }
   return { rows, problems, tooMany, columns };
 }
+
+/** Column names of the sample file, in the reader's language (each is one the importer recognises). */
+const TEMPLATE_HEADERS: Record<"am" | "om" | "en", readonly string[]> = {
+  am: ["ስም", "ኮድ", "መለኪያ", "ዋጋ", "የገዙበት ዋጋ", "የሚታዘዝበት ወሰን", "ብዛት"],
+  om: ["maqaa", "koodii", "safartuu", "gatii", "gatii bittaa", "yeroo ajajuu", "baay'ina"],
+  en: ["name", "code", "unit", "price", "cost", "reorder at", "stock"],
+};
+
+/**
+ * A small sample file to fill in: the header row and one example part. Starts with a byte-order
+ * mark so Excel opens Amharic text correctly.
+ */
+export function partImportTemplate(locale: "am" | "om" | "en", unit: string): string {
+  const example = ["Oil filter", "OF-1", unit, "350", "280", "5", "12"];
+  const line = (cells: readonly string[]) => cells.map((c) => (/[",;\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(",");
+  return `﻿${line(TEMPLATE_HEADERS[locale])}\r\n${line(example)}\r\n`;
+}

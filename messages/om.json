@@ -275,7 +275,9 @@
     "errorEmpty": "Dura faayilii CSV filadhu.",
     "errorTooBig": "Faayiliin kun baay'ee guddaa dha. Faayiloota hanga meeshaalee 300 qabanitti qoodi.",
     "errorNothing": "Faayilii kana keessaa meeshaan galuu danda'u hin jiru.",
-    "errorSave": "Olkaa'uun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa."
+    "errorSave": "Olkaa'uun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa.",
+    "template": "Faayilii fakkeenyaa guutamu buufadhu",
+    "templateFile": "galmee-parts-sample.csv"
   },
   "settings": {
     "title": "Qindaa'ina",

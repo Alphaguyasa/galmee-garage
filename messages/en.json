@@ -275,7 +275,9 @@
     "errorEmpty": "Pick a CSV file first.",
     "errorTooBig": "This file is too big. Split it into files of up to 300 parts.",
     "errorNothing": "No part in this file can be added.",
-    "errorSave": "Could not save. Check your connection and try again."
+    "errorSave": "Could not save. Check your connection and try again.",
+    "template": "Download a sample file to fill in",
+    "templateFile": "galmee-parts-sample.csv"
   },
   "settings": {
     "title": "Setup",

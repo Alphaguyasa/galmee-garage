@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_IMPORT_ROWS, parseAmount, parseCsv, planPartImport } from "./part-import";
+import { MAX_IMPORT_ROWS, parseAmount, parseCsv, partImportTemplate, planPartImport } from "./part-import";
 
 describe("parseCsv", () => {
   it("reads quotes, semicolons, a BOM and Windows line ends", () => {
@@ -94,5 +94,16 @@ describe("planPartImport", () => {
     const plan = planPartImport(`name,price\n${lines.join("\n")}`, []);
     expect(plan.rows).toHaveLength(MAX_IMPORT_ROWS);
     expect(plan.tooMany).toBe(true);
+  });
+});
+
+describe("partImportTemplate", () => {
+  it.each(["am", "om", "en"] as const)("the %s sample file reads back as one part with every column found", (locale) => {
+    const plan = planPartImport(partImportTemplate(locale, "pcs"), []);
+    expect(plan.problems).toEqual([]);
+    expect(Object.values(plan.columns).every((c) => c >= 0)).toBe(true);
+    expect(plan.rows).toEqual([
+      { line: 2, name: "Oil filter", sku: "OF-1", unit: "pcs", price: 350, cost: 280, reorder: 5, openingQty: 12 },
+    ]);
   });
 });

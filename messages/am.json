@@ -275,7 +275,9 @@
     "errorEmpty": "መጀመሪያ የCSV ፋይል ይምረጡ።",
     "errorTooBig": "ይህ ፋይል በጣም ትልቅ ነው። እስከ 300 ዕቃዎች ባሉ ፋይሎች ይክፈሉት።",
     "errorNothing": "በዚህ ፋይል ውስጥ የሚገባ ዕቃ የለም።",
-    "errorSave": "ማስቀመጥ አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።"
+    "errorSave": "ማስቀመጥ አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
+    "template": "የሚሞላ ናሙና ፋይል አውርድ",
+    "templateFile": "galmee-parts-sample.csv"
   },
   "settings": {
     "title": "ቅንብር",
