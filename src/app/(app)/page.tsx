@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Plus, Search, Wrench } from "lucide-react";
+import { Hourglass, Plus, Search, Wrench } from "lucide-react";
 import { loadDemoDataAction } from "@/actions/garage";
 import { ActionForm } from "@/components/garage/action-form";
 import { EmptyState } from "@/components/galmee/empty-state";
@@ -10,6 +10,7 @@ import { Plate } from "@/components/garage/plate";
 import { buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { plateKey } from "@/lib/plate";
+import { STALE_AFTER_DAYS, buildYardBoard } from "@/lib/yard-board";
 import { cn } from "@/lib/utils";
 import { listOpenJobs, searchVehicles } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
@@ -22,12 +23,14 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
   const parsed = plateParam.safeParse(q ?? "");
   const query = parsed.success ? parsed.data : "";
   const hasQuery = plateKey(query).length >= 2;
-  const [t, vehicles, jobs, { tenant }] = await Promise.all([
+  const [t, tStatus, vehicles, jobs, { tenant }] = await Promise.all([
     getTranslations("jobs"),
+    getTranslations("status"),
     hasQuery ? searchVehicles(query) : Promise.resolve([]),
     listOpenJobs(),
     getSession(),
   ]);
+  const board = buildYardBoard(jobs, new Date());
 
   return (
     <div className="grid grid-cols-1 gap-6">
@@ -76,16 +79,43 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
         </section>
       ) : null}
 
-      <section className="grid gap-1">
-        <h2 className="text-lg font-semibold">{t("inYard", { count: jobs.length })}</h2>
-        {jobs.length === 0 ? (
+      <section className="grid min-w-0 grid-cols-1 gap-3" aria-labelledby="yard-title">
+        <h2 id="yard-title" className="text-lg font-semibold">{t("inYard", { count: board.total })}</h2>
+        {board.total === 0 ? (
           <EmptyState icon={Wrench} message={t("emptyYard")} />
         ) : (
-          <ListSheet>
-            {jobs.map((job) => (
-              <JobRow key={job.id} job={job} />
+          <>
+            <nav aria-label={t("yardJump")} className="flex flex-wrap gap-2">
+              {board.groups.map((g) => (
+                <a
+                  key={g.status}
+                  href={`#yard-${g.status}`}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium"
+                >
+                  {tStatus(g.status)}
+                  <span className="num font-bold">{g.entries.length}</span>
+                </a>
+              ))}
+            </nav>
+            {board.stale > 0 ? (
+              <p className="flex items-start gap-2 text-sm font-semibold text-warn">
+                <Hourglass className="mt-0.5 size-4 shrink-0" aria-hidden />
+                {t("staleYard", { count: board.stale, days: STALE_AFTER_DAYS })}
+              </p>
+            ) : null}
+            {board.groups.map((g) => (
+              <section key={g.status} id={`yard-${g.status}`} className="grid min-w-0 scroll-mt-20 grid-cols-1 gap-1" aria-labelledby={`yard-${g.status}-title`}>
+                <h3 id={`yard-${g.status}-title`} className="text-base font-semibold">
+                  {t("yardGroup", { status: tStatus(g.status), count: g.entries.length })}
+                </h3>
+                <ListSheet>
+                  {g.entries.map((e) => (
+                    <JobRow key={e.job.id} job={e.job} staleDays={e.stale ? e.days : undefined} />
+                  ))}
+                </ListSheet>
+              </section>
             ))}
-          </ListSheet>
+          </>
         )}
       </section>
 

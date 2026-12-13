@@ -25,6 +25,10 @@ Build order: M-next first, then M-after, then the remaining open items below.
 
 Not planned for now: vehicle photos, and a separate quotes module (a "quoted" job status covers estimates). The demo data loader is finished.
 
+## Daily habits
+
+- [x] Morning yard board on the home screen: cars in the yard grouped by status (waiting, in repair, waiting for parts, ready) with counts, oldest first, and a flag on every car in the yard more than 7 days
+
 ## M0: Foundation (shared pattern for all Galmee products)
 
 - [x] Next.js App Router + TS + Tailwind + shadcn/ui scaffold; `npm run build` passes

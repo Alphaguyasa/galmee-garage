@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
-import { CircleCheck, CircleDashed, Clock3, PackageSearch, Truck, Wrench, XCircle, type LucideIcon } from "lucide-react";
+import { CircleCheck, CircleDashed, Clock3, Hourglass, PackageSearch, Truck, Wrench, XCircle, type LucideIcon } from "lucide-react";
 import { ListRow } from "@/components/galmee/list-row";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { Plate } from "@/components/garage/plate";
@@ -40,8 +40,11 @@ export function StatusTag({ status }: { status: JobStatus }) {
   );
 }
 
-/** One job in a ListSheet: the plate first, the complaint, then car, customer and mechanic. */
-export function JobRow({ job, showOwes = false }: { job: JobDTO; showOwes?: boolean }) {
+/**
+ * One job in a ListSheet: the plate first, the complaint, then car, customer and mechanic.
+ * `staleDays` adds a "N days in the yard" flag (the yard board passes it for cars past the limit).
+ */
+export function JobRow({ job, showOwes = false, staleDays }: { job: JobDTO; showOwes?: boolean; staleDays?: number }) {
   const t = useTranslations("jobs");
   const locale = useLocale() as Locale;
   const vehicleName = [job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ");
@@ -56,6 +59,11 @@ export function JobRow({ job, showOwes = false }: { job: JobDTO; showOwes?: bool
             {vehicleName ? `${vehicleName} · ` : ""}
             {job.customer.name} · {job.mechanicName ?? t("noMechanic")}
           </span>
+          {staleDays !== undefined ? (
+            <StatusBadge tone="warn" icon={Hourglass} className="justify-self-start">
+              {t("daysInYard", { days: staleDays })}
+            </StatusBadge>
+          ) : null}
         </>
       }
       right={
