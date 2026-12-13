@@ -29,6 +29,11 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 
 - [x] Morning yard board on the home screen: cars in the yard grouped by status (waiting, in repair, waiting for parts, ready) with counts, oldest first, and a flag on every car in the yard more than 7 days
 
+## Money guards
+
+- [x] Parts margin on the job card (owner and manager only): a part sold below its buying cost or under 10% margin is flagged on its line, and the parts margin of the job is shown in birr and %
+- [ ] Buying cost captured per job line when the part is sourced for that job (today the margin uses the part's current cost)
+
 ## M0: Foundation (shared pattern for all Galmee products)
 
 - [x] Next.js App Router + TS + Tailwind + shadcn/ui scaffold; `npm run build` passes

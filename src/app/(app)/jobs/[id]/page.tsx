@@ -26,6 +26,7 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
+import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { getJob, getJobLines, listMechanics, listParts } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { getStatusLinkToken } from "@/server/dal/status-link";
@@ -157,6 +158,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                   <span className="num text-sm text-muted-foreground">
                     {p.qty} × {formatBirr(p.unitPrice, locale)}
                   </span>
+                  {canManage ? <PartMarginNote qty={p.qty} unitPrice={p.unitPrice} unitCost={p.unitCost} locale={locale} /> : null}
                 </span>
                 <span className="flex shrink-0 flex-col items-end gap-1">
                   <span className="num font-medium whitespace-nowrap">{formatBirr(p.lineTotal, locale)}</span>
@@ -171,6 +173,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
             ))}
           </ul>
         )}
+        {canManage && lines.parts.length > 0 ? <PartsMarginSummary lines={lines.parts} locale={locale} /> : null}
         {open && parts.length > 0 ? (
           <ActionForm action={addPartAction} submitLabel={t("addPart")} doneLabel={t("saved")}>
             <input type="hidden" name="job" value={job.id} />

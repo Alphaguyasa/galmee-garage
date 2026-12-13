@@ -195,6 +195,13 @@
     "printInvoice": "ደረሰኝ አትም",
     "invoice": "ደረሰኝ"
   },
+  "margin": {
+    "loss": "ከመግዣ ዋጋ በታች (አንዱ {cost})",
+    "thin": "ትንሽ ትርፍ፦ {share} (መግዣ {cost})",
+    "summary": "የዕቃ ትርፍ በዛሬው መግዣ ዋጋ",
+    "noCost": "ለእነዚህ ዕቃዎች የመግዣ ዋጋ ስላልተመዘገበ ትርፉ አይታይም።",
+    "someNoCost": "{count, plural, =1 {1 ዕቃ የመግዣ ዋጋ ስለሌለው አልተቆጠረም።} other {# ዕቃዎች የመግዣ ዋጋ ስለሌላቸው አልተቆጠሩም።}}"
+  },
   "vehicle": {
     "visits": "{count, plural, =0 {ገና አልመጣም} other {# ጊዜ መጥቷል}}",
     "empty": "ለዚህ መኪና ገና ሥራ የለም።",

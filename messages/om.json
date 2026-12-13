@@ -195,6 +195,13 @@
     "printInvoice": "Nagahee maxxansi",
     "invoice": "Nagahee"
   },
+  "margin": {
+    "loss": "Gatii bittaa gadi (tokkoon {cost})",
+    "thin": "Bu'aa xiqqaa: {share} (bittaa {cost})",
+    "summary": "Bu'aa meeshaalee gatii bittaa har'aatiin",
+    "noCost": "Meeshaalee kanaaf gatiin bittaa waan hin galmoofneef bu'aan hin mul'atu.",
+    "someNoCost": "{count, plural, =1 {Meeshaan 1 gatii bittaa hin qabu, hin lakkaa'amne.} other {Meeshaaleen # gatii bittaa hin qaban, hin lakkaa'amne.}}"
+  },
   "vehicle": {
     "visits": "{count, plural, =0 {Yeroo hin dhufne} other {Yeroo #}}",
     "empty": "Hojiin konkolaataa kanaaf hin jiru.",

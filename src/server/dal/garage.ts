@@ -116,7 +116,7 @@ export async function getJob(id: string): Promise<JobDTO | null> {
 }
 
 export type JobLines = {
-  parts: { id: string; name: string; qty: number; unitPrice: number; lineTotal: number }[];
+  parts: { id: string; name: string; qty: number; unitPrice: number; lineTotal: number; /** The part's buying cost today (0 when not recorded); for owner and manager screens only. */ unitCost: number }[];
   labour: { id: string; description: string; amount: number; mechanicName: string | null }[];
   payments: { id: string; amount: number; method: Enums<"pay_method">; createdAt: string }[];
 };
@@ -124,7 +124,7 @@ export type JobLines = {
 export async function getJobLines(jobId: string, locale: string): Promise<JobLines> {
   const supabase = await createClient();
   const [parts, labour, payments] = await Promise.all([
-    supabase.from("gr_job_parts").select("id, qty, unit_price, line_total, items(name_en, name_am, name_om)").eq("job_id", jobId).is("reversed_at", null).order("created_at"),
+    supabase.from("gr_job_parts").select("id, qty, unit_price, line_total, items(name_en, name_am, name_om, cost)").eq("job_id", jobId).is("reversed_at", null).order("created_at"),
     supabase.from("gr_job_labour").select("id, description, amount, gr_mechanics(name)").eq("job_id", jobId).is("reversed_at", null).order("created_at"),
     supabase.from("gr_job_payments").select("id, amount, method, created_at").eq("job_id", jobId).order("created_at"),
   ]);
@@ -134,6 +134,7 @@ export async function getJobLines(jobId: string, locale: string): Promise<JobLin
   return {
     parts: parts.data.map((p) => ({
       id: p.id, name: p.items ? itemName(p.items, locale) : "", qty: p.qty, unitPrice: p.unit_price, lineTotal: p.line_total,
+      unitCost: p.items?.cost ?? 0,
     })),
     labour: labour.data.map((l) => ({ id: l.id, description: l.description, amount: l.amount, mechanicName: l.gr_mechanics?.name ?? null })),
     payments: payments.data.map((p) => ({ id: p.id, amount: p.amount, method: p.method, createdAt: p.created_at })),

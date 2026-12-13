@@ -195,6 +195,13 @@
     "printInvoice": "Print invoice",
     "invoice": "Invoice"
   },
+  "margin": {
+    "loss": "Below cost ({cost} each)",
+    "thin": "Thin margin: {share} (cost {cost})",
+    "summary": "Parts margin at today's cost",
+    "noCost": "No buying cost recorded for these parts, so the margin is not shown.",
+    "someNoCost": "{count, plural, =1 {1 part has no buying cost and is left out.} other {# parts have no buying cost and are left out.}}"
+  },
   "vehicle": {
     "visits": "{count, plural, =0 {No visits yet} one {# visit} other {# visits}}",
     "empty": "No jobs yet for this car.",
