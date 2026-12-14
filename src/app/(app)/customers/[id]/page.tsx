@@ -8,15 +8,19 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { getCustomerDetail } from "@/server/dal/garage";
+import { getSession } from "@/server/dal/session";
+import { PaymentReminder } from "@/components/garage/payment-reminder";
+import { platesLine } from "@/lib/payment-reminder";
 import { uuidParam } from "@/server/validation";
 
 export default async function CustomerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [detail, t] = await Promise.all([getCustomerDetail(id), getTranslations("customers")]);
+  const [detail, t, tr, { tenant }] = await Promise.all([getCustomerDetail(id), getTranslations("customers"), getTranslations("reminder"), getSession()]);
   if (!detail) notFound();
   const { customer, vehicles, unpaidJobs, ledger } = detail;
+  const reminderPlates = platesLine(unpaidJobs.map((j) => j.vehicle.plate));
   return (
     <div className="grid grid-cols-1 gap-5">
       <header className="grid gap-1">
@@ -47,6 +51,21 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
           </ul>
         )}
       </section>
+
+      {customer.balance > 0 ? (
+        <section className="grid gap-2 rounded-md border bg-card p-4 md:max-w-md" aria-labelledby="reminder-title">
+          <h2 id="reminder-title" className="text-lg font-semibold">{tr("title")}</h2>
+          <p className="text-sm text-muted-foreground">{tr("hint")}</p>
+          <PaymentReminder
+            phone={customer.phone}
+            text={
+              reminderPlates
+                ? tr("text", { garage: tenant.name, name: customer.name, amount: formatBirr(customer.balance, locale), plates: reminderPlates })
+                : tr("textNoPlate", { garage: tenant.name, name: customer.name, amount: formatBirr(customer.balance, locale) })
+            }
+          />
+        </section>
+      ) : null}
 
       {unpaidJobs.length > 0 ? (
         <section className="grid gap-1">

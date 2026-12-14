@@ -594,5 +594,16 @@
     "footer": "Galmee hojii {garage} irraa.",
     "print": "Maxxansi",
     "back": "Gara konkolaataatti deebi'i"
+  },
+  "reminder": {
+    "title": "Kaffaltii yaadachiisi",
+    "hint": "Bilbila keetii ergama. Achitti ergi hanga jettutti homtuu hin ergamu.",
+    "preview": "Ergaa",
+    "sms": "SMS",
+    "share": "Qoodi",
+    "copy": "Garagalchi",
+    "copied": "Garagalfame",
+    "text": "{garage}: Akkam {name}, hojii {plates} irratti {amount} ammallee hin kaffalamne. Maaloo garaajii irratti ykn Telebirr-n kaffalaa. Galatoomaa.",
+    "textNoPlate": "{garage}: Akkam {name}, herrega keessan irratti {amount} ammallee hin kaffalamne. Maaloo garaajii irratti ykn Telebirr-n kaffalaa. Galatoomaa."
   }
 }

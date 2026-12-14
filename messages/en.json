@@ -594,5 +594,16 @@
     "footer": "From the job records of {garage}.",
     "print": "Print",
     "back": "Back to the car"
+  },
+  "reminder": {
+    "title": "Remind about payment",
+    "hint": "Sent from your own phone. Nothing is sent until you press send there.",
+    "preview": "Message",
+    "sms": "SMS",
+    "share": "Share",
+    "copy": "Copy",
+    "copied": "Copied",
+    "text": "{garage}: Hello {name}, {amount} is still open for the work on {plates}. Please pay at the garage or by Telebirr. Thank you.",
+    "textNoPlate": "{garage}: Hello {name}, {amount} is still open on your account with us. Please pay at the garage or by Telebirr. Thank you."
   }
 }
