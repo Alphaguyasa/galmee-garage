@@ -537,5 +537,21 @@
     "handedOver": "{count, plural, =0 {Hanga ammaatti konkolaataan kenname hin jiru} one {Konkolaataa 1 kenname, hojii {work}} other {Konkolaataa # kenname, hojii {work}}}",
     "readyUnpaid": "{count, plural, one {Konkolaataa 1 qophaa'e, hin kaffalamne} other {Konkolaataa # qophaa'e, hin kaffalamne}}",
     "readyUnpaidHint": "Osoo hin ba'in dura kan walitti qabamu"
+  },
+  "sticker": {
+    "title": "Maxxansaa tajaajilaa",
+    "link": "Maxxansaa tajaajilaa maxxansi",
+    "nextService": "Tajaajila itti aanu",
+    "or": "ykn",
+    "atKm": "{km} km",
+    "whicheverFirst": "kan dursee ga'e",
+    "servicedAtKm": "Tajaajilame {km} km irratti, {date}",
+    "servicedOn": "Tajaajilame {date}",
+    "print": "Maxxansaa maxxansi",
+    "backToJob": "Hojii bani",
+    "noPlan": "Konkolaataan {plate} karoora tajaajilaa hin qabu. Fuula konkolaataa irratti (km ykn ji'a meeqa meeqatti) kaa'i, achiis maxxansaa maxxansi.",
+    "needOdometer": "Karoorri konkolaataa kanaa km qofaan, hojiin kun immoo dubbisa km hin qabu. Dubbisa kaardii hojii irratti galchi, achiis maxxansi.",
+    "setPlan": "Karoora tajaajilaa kaa'i",
+    "askOwner": "Abbaan qabeenyaa ykn hoggansi karoora tajaajilaa konkolaataa kanaaf akka kaa'u gaafadhu."
   }
 }

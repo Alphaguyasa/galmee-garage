@@ -31,6 +31,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 
 - [x] Evening look on the home screen (owner and manager): money collected on jobs today, cars handed over and their work, and the cars ready but not paid with what they still owe
 
+- [x] Service sticker for the windscreen, printed on the 58 mm printer from a ready or handed-over job: next service date and/or km counted from this job, from the car's service plan
 ## Money guards
 
 - [x] Parts margin on the job card (owner and manager only): a part sold below its buying cost or under 10% margin is flagged on its line, and the parts margin of the job is shown in birr and %

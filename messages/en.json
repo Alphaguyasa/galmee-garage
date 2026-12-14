@@ -537,5 +537,21 @@
     "handedOver": "{count, plural, =0 {No car handed over yet} one {1 car handed over, work {work}} other {# cars handed over, work {work}}}",
     "readyUnpaid": "{count, plural, one {1 car ready, not paid} other {# cars ready, not paid}}",
     "readyUnpaidHint": "Still to collect before they leave"
+  },
+  "sticker": {
+    "title": "Service sticker",
+    "link": "Print service sticker",
+    "nextService": "Next service",
+    "or": "or at",
+    "atKm": "{km} km",
+    "whicheverFirst": "whichever comes first",
+    "servicedAtKm": "Serviced at {km} km, {date}",
+    "servicedOn": "Serviced {date}",
+    "print": "Print sticker",
+    "backToJob": "Open job",
+    "noPlan": "The car {plate} has no service plan yet. Set one (every so many km or months) on the car's page, then print the sticker.",
+    "needOdometer": "This car's plan is by km only, and this job has no odometer reading. Add the reading on the job card, then print the sticker.",
+    "setPlan": "Set a service plan",
+    "askOwner": "Ask the owner or manager to set a service plan for this car."
   }
 }
