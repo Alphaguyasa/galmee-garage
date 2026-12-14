@@ -553,5 +553,25 @@
     "needOdometer": "This car's plan is by km only, and this job has no odometer reading. Add the reading on the job card, then print the sticker.",
     "setPlan": "Set a service plan",
     "askOwner": "Ask the owner or manager to set a service plan for this car."
+  },
+  "pay": {
+    "title": "Mechanic pay sheet",
+    "link": "Mechanic pay sheet: each mechanic's labour lines and share, ready to print",
+    "shareLabel": "Mechanic's share of labour (%)",
+    "apply": "Work out",
+    "badShare": "Type a share from 0 to 100, for example 30.",
+    "noShare": "Type the share of labour you pay your mechanics to see what each one is owed.",
+    "empty": "No labour booked in this period.",
+    "totalPay": "To pay all mechanics at {pct}%",
+    "summary": "{count, plural, one {1 job} other {# jobs}}, labour {labour}",
+    "toPay": "to pay {amount}",
+    "noMechanic": "Labour with no mechanic named",
+    "noMechanicNote": "Not counted for pay. Name the mechanic on these jobs to include them.",
+    "date": "Date",
+    "job": "Job no.",
+    "plate": "Plate",
+    "work": "Work",
+    "amount": "Labour",
+    "print": "Print pay sheet"
   }
 }

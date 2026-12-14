@@ -553,5 +553,25 @@
     "needOdometer": "Karoorri konkolaataa kanaa km qofaan, hojiin kun immoo dubbisa km hin qabu. Dubbisa kaardii hojii irratti galchi, achiis maxxansi.",
     "setPlan": "Karoora tajaajilaa kaa'i",
     "askOwner": "Abbaan qabeenyaa ykn hoggansi karoora tajaajilaa konkolaataa kanaaf akka kaa'u gaafadhu."
+  },
+  "pay": {
+    "title": "Waraqaa kaffaltii mekaanikii",
+    "link": "Waraqaa kaffaltii mekaanikii: hojii humnaa fi qooda mekaanikii hundaa, maxxansuuf qophaa'e",
+    "shareLabel": "Qooda mekaanikii humna irraa (%)",
+    "apply": "Herregi",
+    "badShare": "Qooda 0 hanga 100 galchi, fakkeenyaaf 30.",
+    "noShare": "Qooda humnaa mekaanikootaaf kaffaltu galchi, tokkoon tokkoon isaaniif maal akka ga'u arguuf.",
+    "empty": "Yeroo kana keessatti humni galmeeffame hin jiru.",
+    "totalPay": "Mekaanikoota hundaaf {pct}%n kan kaffalamu",
+    "summary": "{count, plural, one {Hojii 1} other {Hojii #}}, humna {labour}",
+    "toPay": "kan kaffalamu {amount}",
+    "noMechanic": "Humna mekaanikiin itti hin moggaafamne",
+    "noMechanicNote": "Kaffaltiif hin lakkaa'amu. Akka lakkaa'amuuf hojiiwwan kana irratti mekaanikii moggaasi.",
+    "date": "Guyyaa",
+    "job": "Lakk. hojii",
+    "plate": "Taargaa",
+    "work": "Hojii",
+    "amount": "Humna",
+    "print": "Waraqaa kaffaltii maxxansi"
   }
 }

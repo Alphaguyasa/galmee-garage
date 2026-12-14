@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ClipboardList, Download } from "lucide-react";
+import { ClipboardList, Download, Wallet } from "lucide-react";
 import { DataList } from "@/components/galmee/data-list";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -19,11 +19,12 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const { profile } = await getSession();
   if (profile.role === "staff") redirect("/");
   const { from, to } = reportRangeDates(range, addisToday());
-  const [days, mechanics, t, tx, locale] = await Promise.all([
+  const [days, mechanics, t, tx, tp, locale] = await Promise.all([
     dailyReport(from, to),
     labourByMechanic(from, to),
     getTranslations("reports"),
     getTranslations("export"),
+    getTranslations("pay"),
     getLocale() as Promise<Locale>,
   ]);
   const rows = [...days].reverse();
@@ -53,6 +54,10 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       <Link href="/reports/jobs" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal md:max-w-md")}>
         <ClipboardList aria-hidden />
         {t("jobsLink")}
+      </Link>
+      <Link href="/reports/mechanics" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal md:max-w-md")}>
+        <Wallet aria-hidden />
+        {tp("link")}
       </Link>
       <p className="text-sm text-muted-foreground">
         {from === to

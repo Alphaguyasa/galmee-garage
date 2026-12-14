@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { garageErrorKey } from "@/lib/garage-errors";
 import { plateKey } from "@/lib/plate";
+import type { LabourLine } from "@/lib/commission-sheet";
 import type { KnownPart, PartImportRow } from "@/lib/part-import";
 import type { JobStatus } from "@/server/validation";
 import type { Database, Enums } from "@/lib/database.types";
@@ -404,6 +405,31 @@ export async function dailyReport(from: string, to: string): Promise<ReportDayDT
     parts: Number(d.parts),
     labour: Number(d.labour),
     collected: Number(d.collected),
+  }));
+}
+
+/** Labour lines booked in the range (UTC timestamps), with mechanic, job number and plate; for the mechanic pay sheet. */
+export async function listLabourLines(fromTs: string, toTs: string): Promise<LabourLine[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_labour")
+    .select("id, created_at, description, amount, mechanic_id, job_id, gr_mechanics(name), gr_job_cards(job_no, gr_vehicles(plate))")
+    .is("reversed_at", null)
+    .gte("created_at", fromTs)
+    .lt("created_at", toTs)
+    .order("created_at")
+    .limit(5000);
+  if (error) throw new Error("report_unavailable");
+  return data.map((l) => ({
+    id: l.id,
+    createdAt: l.created_at,
+    description: l.description,
+    amount: Number(l.amount),
+    mechanicId: l.mechanic_id,
+    mechanicName: l.gr_mechanics?.name ?? null,
+    jobId: l.job_id,
+    jobNo: l.gr_job_cards?.job_no ?? 0,
+    plate: l.gr_job_cards?.gr_vehicles?.plate ?? "",
   }));
 }
 
