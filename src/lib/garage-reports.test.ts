@@ -78,13 +78,13 @@ describe("parts margin review", () => {
   });
 
   it("each line carries its margin at today's cost, in the reader's language", () => {
-    expect(rows[0]).toMatchObject({ job_no: 21, plate: "AA 3-B12345", part: "Brake pads", cost: 1000, margin: -100, share: "-11%", flagged: 1 });
-    expect(rows[3]).toMatchObject({ part: "የዘይት ማጣሪያ", margin: 300, share: "30%", flagged: 0 });
-    expect(rows[1]).toMatchObject({ margin: 20, share: "5%", flagged: 1 });
+    expect(rows[0]).toMatchObject({ job_no: 21, plate: "AA 3-B12345", part: "Brake pads", cost: 1000, margin: -100, check: "loss · -11%", flagged: 1 });
+    expect(rows[3]).toMatchObject({ part: "የዘይት ማጣሪያ", margin: 300, check: "ok · 30%", flagged: 0 });
+    expect(rows[1]).toMatchObject({ margin: 20, check: "thin · 5%", flagged: 1 });
   });
 
   it("a part with no buying cost shows no cost or margin and is not counted as a loss", () => {
-    expect(rows[2]).toMatchObject({ cost: null, margin: null, share: null, flagged: 0, level: "unknown" });
+    expect(rows[2]).toMatchObject({ cost: null, margin: null, check: "unknown", flagged: 0, level: "unknown" });
   });
 
   it("tiles: lines to check, margin and parts sold", () => {
@@ -96,7 +96,7 @@ describe("parts margin review", () => {
 
   it("the check column uses the label it is given", () => {
     const row = partMarginRow(lines[1], "en", (l) => (l === "loss" ? "Below cost" : l));
-    expect(row.check).toBe("Below cost");
+    expect(row.check).toBe("Below cost · -11%");
   });
 
   it("CSV keeps the Amharic header and leaves unknown cost cells empty", () => {

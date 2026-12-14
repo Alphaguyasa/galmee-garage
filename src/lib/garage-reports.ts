@@ -144,8 +144,7 @@ export function partMarginRow(
     cost: m.level === "unknown" ? null : cost,
     sales: num(r.line_total),
     margin: m.level === "unknown" ? null : m.amount,
-    share: m.share === null || m.level === "unknown" ? null : `${Math.round(m.share * 100)}%`,
-    check: levelLabel(m.level),
+    check: m.share === null || m.level === "unknown" ? levelLabel(m.level) : `${levelLabel(m.level)} · ${Math.round(m.share * 100)}%`,
     flagged: m.level === "loss" || m.level === "thin" ? 1 : 0,
     level: m.level,
   };
@@ -216,8 +215,7 @@ export const GARAGE_REPORTS: ReportDef[] = [
       { key: "count", label: L("Part lines", "የዕቃ መስመሮች", "Sarara meeshaa"), agg: "count" },
     ],
     columns: [
-      { key: "check", label: L("Check", "ምልከታ", "Ilaalcha") },
-      { key: "created_at", label: L("Date", "ቀን", "Guyyaa"), eth_date: true },
+      { key: "check", label: L("Check · margin %", "ምልከታ · ትርፍ %", "Ilaalcha · bu'aa %") },
       JOB_NO,
       PLATE,
       { key: "part", label: L("Part", "ዕቃ", "Meeshaa") },
@@ -225,7 +223,6 @@ export const GARAGE_REPORTS: ReportDef[] = [
       { key: "price", label: L("Price each", "የአንዱ ዋጋ", "Gatii tokkoo"), money: true },
       { key: "cost", label: L("Cost today", "የዛሬ መግዣ", "Gatii bittaa har'aa"), money: true },
       { key: "margin", label: L("Margin", "ትርፍ", "Bu'aa"), money: true },
-      { key: "share", label: L("Margin %", "ትርፍ %", "Bu'aa %") },
     ],
   },
 ];
