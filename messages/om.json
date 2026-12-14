@@ -573,5 +573,18 @@
     "work": "Hojii",
     "amount": "Humna",
     "print": "Waraqaa kaffaltii maxxansi"
+  },
+  "history": {
+    "title": "Seenaa tajaajilaa",
+    "link": "Seenaa tajaajilaa maxxansi",
+    "printedOn": "Kan maxxanfame {date} · {count, plural, =0 {hanga ammaatti tajaajilli hin jiru} one {tajaajila 1} other {tajaajila #}}",
+    "odometer": "{km} km",
+    "noOdometer": "km hin galmoofne",
+    "parts": "Meeshaa",
+    "labour": "Hojii",
+    "empty": "Konkolaataa kana irratti hojiin xumurame hanga ammaatti hin jiru.",
+    "footer": "Galmee hojii {garage} irraa.",
+    "print": "Maxxansi",
+    "back": "Gara konkolaataatti deebi'i"
   }
 }

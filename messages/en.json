@@ -573,5 +573,18 @@
     "work": "Work",
     "amount": "Labour",
     "print": "Print pay sheet"
+  },
+  "history": {
+    "title": "Service history",
+    "link": "Print service history",
+    "printedOn": "Printed {date} · {count, plural, =0 {no services yet} one {1 service} other {# services}}",
+    "odometer": "{km} km",
+    "noOdometer": "km not recorded",
+    "parts": "Parts",
+    "labour": "Work",
+    "empty": "No finished jobs on this car yet.",
+    "footer": "From the job records of {garage}.",
+    "print": "Print",
+    "back": "Back to the car"
   }
 }

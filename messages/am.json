@@ -573,5 +573,18 @@
     "work": "ሥራ",
     "amount": "ጉልበት",
     "print": "የክፍያ ሉህ አትም"
+  },
+  "history": {
+    "title": "የሰርቪስ ታሪክ",
+    "link": "የሰርቪስ ታሪክ አትም",
+    "printedOn": "የታተመው {date} · {count, plural, =0 {እስካሁን ሰርቪስ የለም} one {1 ሰርቪስ} other {# ሰርቪሶች}}",
+    "odometer": "{km} ኪ.ሜ",
+    "noOdometer": "ኪ.ሜ አልተመዘገበም",
+    "parts": "ዕቃዎች",
+    "labour": "ሥራ",
+    "empty": "በዚህ መኪና ላይ የተጠናቀቀ ሥራ እስካሁን የለም።",
+    "footer": "ከ{garage} የሥራ መዝገብ።",
+    "print": "አትም",
+    "back": "ወደ መኪናው ተመለስ"
   }
 }

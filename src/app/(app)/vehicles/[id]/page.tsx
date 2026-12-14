@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Printer } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { StatusTag } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
@@ -17,13 +18,14 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [history, plan, { profile }, t, tJob, tJobs] = await Promise.all([
+  const [history, plan, { profile }, t, tJob, tJobs, tHistory] = await Promise.all([
     getVehicleHistory(id, locale),
     getServicePlan(id),
     getSession(),
     getTranslations("vehicle"),
     getTranslations("job"),
     getTranslations("jobs"),
+    getTranslations("history"),
   ]);
   if (!history) notFound();
   const { vehicle, jobs } = history;
@@ -46,6 +48,13 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
       {!hasOpen ? (
         <Link href={`/jobs/new?plate=${encodeURIComponent(vehicle.plate)}`} className={buttonVariants({ size: "lg" })}>
           {tJobs("openForPlate", { plate: vehicle.plate })}
+        </Link>
+      ) : null}
+
+      {jobs.some((j) => j.status === "delivered") ? (
+        <Link href={`/vehicles/${vehicle.id}/history`} className={`${buttonVariants({ variant: "outline", size: "lg" })} bg-card md:max-w-sm`}>
+          <Printer aria-hidden />
+          {tHistory("link")}
         </Link>
       ) : null}
 
