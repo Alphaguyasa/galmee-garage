@@ -530,5 +530,12 @@
     "noPhone": "no phone",
     "reminded": "Reminded {date}",
     "listLink": "Service due"
+  },
+  "today": {
+    "title": "Today so far",
+    "collected": "Collected on jobs today",
+    "handedOver": "{count, plural, =0 {No car handed over yet} one {1 car handed over, work {work}} other {# cars handed over, work {work}}}",
+    "readyUnpaid": "{count, plural, one {1 car ready, not paid} other {# cars ready, not paid}}",
+    "readyUnpaidHint": "Still to collect before they leave"
   }
 }

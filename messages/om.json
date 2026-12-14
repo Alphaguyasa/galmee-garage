@@ -530,5 +530,12 @@
     "noPhone": "bilbila hin qabu",
     "reminded": "{date} yaadatame",
     "listLink": "Sarviisii ga'e"
+  },
+  "today": {
+    "title": "Har'a hanga ammaatti",
+    "collected": "Har'a hojii irraa kan walitti qabame",
+    "handedOver": "{count, plural, =0 {Hanga ammaatti konkolaataan kenname hin jiru} one {Konkolaataa 1 kenname, hojii {work}} other {Konkolaataa # kenname, hojii {work}}}",
+    "readyUnpaid": "{count, plural, one {Konkolaataa 1 qophaa'e, hin kaffalamne} other {Konkolaataa # qophaa'e, hin kaffalamne}}",
+    "readyUnpaidHint": "Osoo hin ba'in dura kan walitti qabamu"
   }
 }

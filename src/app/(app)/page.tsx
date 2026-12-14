@@ -1,18 +1,23 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Hourglass, Plus, Search, Wrench } from "lucide-react";
 import { loadDemoDataAction } from "@/actions/garage";
 import { ActionForm } from "@/components/garage/action-form";
 import { EmptyState } from "@/components/galmee/empty-state";
+import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { JobRow } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
 import { buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import type { Locale } from "@/i18n/config";
+import { formatBirr } from "@/lib/money";
 import { plateKey } from "@/lib/plate";
+import { addisToday } from "@/lib/report-range";
+import { todaySummary } from "@/lib/today-summary";
 import { STALE_AFTER_DAYS, buildYardBoard } from "@/lib/yard-board";
 import { cn } from "@/lib/utils";
-import { listOpenJobs, searchVehicles } from "@/server/dal/garage";
+import { dailyReport, listOpenJobs, searchVehicles } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { plateParam } from "@/server/validation";
 
@@ -23,7 +28,7 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
   const parsed = plateParam.safeParse(q ?? "");
   const query = parsed.success ? parsed.data : "";
   const hasQuery = plateKey(query).length >= 2;
-  const [t, tStatus, vehicles, jobs, { tenant }] = await Promise.all([
+  const [t, tStatus, vehicles, jobs, { tenant, profile }] = await Promise.all([
     getTranslations("jobs"),
     getTranslations("status"),
     hasQuery ? searchVehicles(query) : Promise.resolve([]),
@@ -31,6 +36,15 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
     getSession(),
   ]);
   const board = buildYardBoard(jobs, new Date());
+  // Money figures are for the owner and manager only; a failed report leaves the section out, never the page.
+  const showToday = profile.role !== "staff";
+  const today = addisToday();
+  const [days, tToday, locale] = await Promise.all([
+    showToday ? dailyReport(today, today).catch(() => null) : Promise.resolve(null),
+    getTranslations("today"),
+    getLocale() as Promise<Locale>,
+  ]);
+  const summary = days ? todaySummary(days, jobs) : null;
 
   return (
     <div className="grid grid-cols-1 gap-6">
@@ -118,6 +132,29 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
           </>
         )}
       </section>
+
+      {summary ? (
+        <section className="grid min-w-0 grid-cols-1 gap-2" aria-labelledby="today-title">
+          <h2 id="today-title" className="text-lg font-semibold">{tToday("title")}</h2>
+          <MoneySummaryCard
+            tone="in"
+            size="md"
+            label={tToday("collected")}
+            figure={formatBirr(summary.collected, locale)}
+            sub={tToday("handedOver", { count: summary.handedOver, work: formatBirr(summary.work, locale) })}
+          />
+          {summary.readyUnpaid.count > 0 ? (
+            <MoneySummaryCard
+              tone="owed"
+              size="md"
+              href="#yard-ready"
+              label={tToday("readyUnpaid", { count: summary.readyUnpaid.count })}
+              figure={formatBirr(summary.readyUnpaid.balance, locale)}
+              sub={tToday("readyUnpaidHint")}
+            />
+          ) : null}
+        </section>
+      ) : null}
 
       {jobs.length === 0 && tenant.name === DEMO_TENANT ? (
         <section className="grid gap-2 rounded-md border bg-card p-4">

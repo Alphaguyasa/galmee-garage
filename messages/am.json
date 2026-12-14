@@ -530,5 +530,12 @@
     "noPhone": "ስልክ የለም",
     "reminded": "{date} ተነግሯል",
     "listLink": "ሰርቪስ የደረሰባቸው"
+  },
+  "today": {
+    "title": "የዛሬ እስካሁን",
+    "collected": "ዛሬ በሥራ የተሰበሰበ",
+    "handedOver": "{count, plural, =0 {እስካሁን የተረከበ መኪና የለም} one {1 መኪና ተረክቧል፣ ሥራ {work}} other {# መኪኖች ተረክበዋል፣ ሥራ {work}}}",
+    "readyUnpaid": "{count, plural, one {1 መኪና ዝግጁ፣ ያልተከፈለ} other {# መኪኖች ዝግጁ፣ ያልተከፈሉ}}",
+    "readyUnpaidHint": "ከመውጣታቸው በፊት የሚሰበሰብ"
   }
 }
