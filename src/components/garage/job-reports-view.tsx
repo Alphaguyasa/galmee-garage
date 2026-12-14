@@ -5,18 +5,19 @@ import { useTranslations } from "next-intl";
 import { ExportCsvButton } from "@/components/galmee/export-csv-button";
 import { ReportScreen } from "@/components/galmee/report-screen";
 import { createReportFetcher } from "@/lib/galmee/report";
-import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, runnerClient, SOURCES, type SourceRunner } from "@/lib/garage-reports";
+import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview, SOURCES, type SourceRunner } from "@/lib/garage-reports";
 import { createClient } from "@/lib/supabase/client";
 
 const fail = (message: string) => ({ data: null, error: { message } });
 
 /**
- * Jobs closed and money taken on jobs over the Galmee period picker. Rows come straight from
+ * Jobs closed, money taken on jobs and the parts margin review over the Galmee period picker. Rows come straight from
  * Supabase with the user's session (RLS keeps them to this garage); offline, the last loaded
  * copy shows with a "saved copy" badge.
  */
 export function JobReportsView({ lang, today }: { lang: string; today: string }) {
   const tj = useTranslations("job");
+  const tm = useTranslations("margin");
   const fetcher = useMemo(() => {
     const supabase = createClient();
     const runners: Record<string, SourceRunner> = {
@@ -45,9 +46,25 @@ export function JobReportsView({ lang, today }: { lang: string; today: string })
           ? fail(error.message)
           : { data: data.map((r) => jobPaymentRow(r, (m) => (tj.has(`methods.${m}`) ? tj(`methods.${m}`) : m))), error: null };
       },
+      [SOURCES.margin]: async (range, limit) => {
+        if (!range) return fail("range_required");
+        const { data, error } = await supabase
+          .from("gr_job_parts")
+          .select("id, created_at, qty, unit_price, line_total, items(name_en, name_am, name_om, cost), gr_job_cards!inner(job_no, status, gr_vehicles(plate))")
+          .is("reversed_at", null)
+          .neq("gr_job_cards.status", "cancelled")
+          .gte("created_at", range.from)
+          .lt("created_at", range.to)
+          .order("created_at")
+          .limit(limit);
+        if (error) return fail(error.message);
+        const level = { loss: tm("levelLoss"), thin: tm("levelThin"), unknown: tm("levelNoCost"), ok: tm("levelOk") };
+        const rows = sortForReview(data.map((r) => partMarginRow(r, lang, (l) => level[l])));
+        return { data: rows, error: null };
+      },
     };
     return createReportFetcher(runnerClient(runners));
-  }, [tj]);
+  }, [tj, tm, lang]);
 
   return (
     <ReportScreen

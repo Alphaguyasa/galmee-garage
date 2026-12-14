@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createReportFetcher, tileValue } from "@/lib/galmee/report";
 import { reportCsv } from "@/lib/galmee/report-csv";
-import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, runnerClient } from "./garage-reports";
+import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview } from "./garage-reports";
 
 const closed = GARAGE_REPORTS.find((d) => d.key === "closed")!;
 const payments = GARAGE_REPORTS.find((d) => d.key === "payments")!;
@@ -58,5 +58,51 @@ describe("garage report defs", () => {
     const lines = csv.text.replace(/^﻿/, "").split("\r\n");
     expect(lines[0]).toContain("ሰሌዳ");
     expect(csv.rows).toBe(3);
+  });
+});
+
+describe("parts margin review", () => {
+  const margin = GARAGE_REPORTS.find((d) => d.key === "margin")!;
+  const job = { job_no: 21, gr_vehicles: { plate: "AA 3-B12345" } };
+  const lines = [
+    { id: "ok", created_at: "2026-12-07T08:00:00Z", qty: 2, unit_price: 500, line_total: 1000, items: { name_en: "Oil filter", name_am: "የዘይት ማጣሪያ", cost: 350 }, gr_job_cards: job },
+    { id: "loss", created_at: "2026-12-08T08:00:00Z", qty: 1, unit_price: "900", line_total: 900, items: [{ name_en: "Brake pads", cost: "1000" }], gr_job_cards: [job] },
+    { id: "nocost", created_at: "2026-12-06T08:00:00Z", qty: 1, unit_price: 200, line_total: 200, items: { name_en: "Bulb", cost: 0 }, gr_job_cards: job },
+    { id: "thin", created_at: "2026-12-09T08:00:00Z", qty: 4, unit_price: 100, line_total: 400, items: { name_en: "Spark plug", cost: 95 }, gr_job_cards: job },
+  ];
+  const rows = sortForReview(lines.map((l) => partMarginRow(l, "am")));
+  const tile = (key: string) => tileValue(margin.tiles.find((t) => t.key === key)!, rows);
+
+  it("lines sold below cost come first, then thin, then no cost, then the rest", () => {
+    expect(rows.map((r) => r.id)).toEqual(["loss", "thin", "nocost", "ok"]);
+  });
+
+  it("each line carries its margin at today's cost, in the reader's language", () => {
+    expect(rows[0]).toMatchObject({ job_no: 21, plate: "AA 3-B12345", part: "Brake pads", cost: 1000, margin: -100, share: "-11%", flagged: 1 });
+    expect(rows[3]).toMatchObject({ part: "የዘይት ማጣሪያ", margin: 300, share: "30%", flagged: 0 });
+    expect(rows[1]).toMatchObject({ margin: 20, share: "5%", flagged: 1 });
+  });
+
+  it("a part with no buying cost shows no cost or margin and is not counted as a loss", () => {
+    expect(rows[2]).toMatchObject({ cost: null, margin: null, share: null, flagged: 0, level: "unknown" });
+  });
+
+  it("tiles: lines to check, margin and parts sold", () => {
+    expect(tile("flagged")).toBe(2);
+    expect(tile("margin")).toBe(220);
+    expect(tile("sales")).toBe(2500);
+    expect(tile("count")).toBe(4);
+  });
+
+  it("the check column uses the label it is given", () => {
+    const row = partMarginRow(lines[1], "en", (l) => (l === "loss" ? "Below cost" : l));
+    expect(row.check).toBe("Below cost");
+  });
+
+  it("CSV keeps the Amharic header and leaves unknown cost cells empty", () => {
+    const csv = reportCsv(rows, margin.columns, "am");
+    const text = csv.text.replace(/^\uFEFF/, "");
+    expect(text.split("\r\n")[0]).toContain("ትርፍ");
+    expect(csv.rows).toBe(4);
   });
 });

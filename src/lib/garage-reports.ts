@@ -6,6 +6,7 @@
  */
 
 import type { ReportClient, ReportDef, ReportRow } from "@/lib/galmee/report";
+import { lineMargin, type MarginLevel } from "@/lib/part-margin";
 
 export type Range = { from: string; to: string };
 type RunnerResult = { data: ReportRow[] | null; error: { message: string } | null };
@@ -101,11 +102,67 @@ export function jobPaymentRow(
   };
 }
 
+type PartNames = { name_en: string; name_am?: string | null; name_om?: string | null; cost?: unknown };
+
+const partName = (item: PartNames | undefined, lang: string) =>
+  !item ? "" : lang === "am" && item.name_am ? item.name_am : lang === "om" && item.name_om ? item.name_om : item.name_en;
+
+/** Lines that need a look come first: below cost, then thin, then no cost recorded, then the rest. */
+const LEVEL_ORDER: Record<MarginLevel, number> = { loss: 0, thin: 1, unknown: 2, ok: 3 };
+
+/**
+ * One part line put on a job, with its margin at the part's buying cost today. `flagged` is 1 for
+ * a line sold below cost or on a thin margin, so the report can count them with a sum tile.
+ */
+export function partMarginRow(
+  r: {
+    id: string;
+    created_at: string;
+    qty: unknown;
+    unit_price: unknown;
+    line_total: unknown;
+    items?: One<PartNames>;
+    gr_job_cards?: One<{ job_no?: unknown; gr_vehicles?: One<{ plate?: string | null }> }>;
+  },
+  lang: string,
+  levelLabel: (level: MarginLevel) => string = (l) => l,
+): ReportRow & { id: string; created_at: string; level: MarginLevel } {
+  const item = first(r.items);
+  const job = first(r.gr_job_cards);
+  const qty = num(r.qty);
+  const price = num(r.unit_price);
+  const cost = num(item?.cost);
+  const m = lineMargin(qty, price, cost);
+  return {
+    id: r.id,
+    created_at: r.created_at,
+    job_no: job ? num(job.job_no) : "",
+    plate: first(job?.gr_vehicles)?.plate ?? "",
+    part: partName(item, lang),
+    qty,
+    price,
+    cost: m.level === "unknown" ? null : cost,
+    sales: num(r.line_total),
+    margin: m.level === "unknown" ? null : m.amount,
+    share: m.share === null || m.level === "unknown" ? null : `${Math.round(m.share * 100)}%`,
+    check: levelLabel(m.level),
+    flagged: m.level === "loss" || m.level === "thin" ? 1 : 0,
+    level: m.level,
+  };
+}
+
+/** Margin rows in review order: flagged lines first, oldest first within each group. */
+export function sortForReview<T extends { level: MarginLevel; created_at: unknown }>(rows: T[]): T[] {
+  return [...rows].sort(
+    (a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level] || String(a.created_at).localeCompare(String(b.created_at)),
+  );
+}
+
 const L = (en: string, am: string, om: string) => ({ en, am, om });
 const JOB_NO = { key: "job_no", label: L("Job no.", "የሥራ ቁ.", "Lakk. hojii") } as const;
 const PLATE = { key: "plate", label: L("Plate", "ሰሌዳ", "Taargaa") } as const;
 
-export const SOURCES = { closed: "gr:jobs_closed", payments: "gr:job_payments" } as const;
+export const SOURCES = { closed: "gr:jobs_closed", payments: "gr:job_payments", margin: "gr:part_margin" } as const;
 
 export const GARAGE_REPORTS: ReportDef[] = [
   {
@@ -146,6 +203,29 @@ export const GARAGE_REPORTS: ReportDef[] = [
       PLATE,
       { key: "amount", label: L("Amount", "መጠን", "Hanga"), money: true },
       { key: "method", label: L("Method", "መንገድ", "Mala") },
+    ],
+  },
+  {
+    key: "margin",
+    title: L("Parts margin", "የዕቃ ትርፍ", "Bu'aa meeshaa"),
+    source: { view: SOURCES.margin },
+    tiles: [
+      { key: "flagged", label: L("Lines to check", "መታየት ያለባቸው", "Kan ilaalamuu qabu"), agg: "sum", col: "flagged" },
+      { key: "margin", label: L("Parts margin", "የዕቃ ትርፍ", "Bu'aa meeshaa"), agg: "sum", col: "margin", money: true },
+      { key: "sales", label: L("Parts sold", "የተሸጡ ዕቃዎች", "Meeshaa gurgurame"), agg: "sum", col: "sales", money: true },
+      { key: "count", label: L("Part lines", "የዕቃ መስመሮች", "Sarara meeshaa"), agg: "count" },
+    ],
+    columns: [
+      { key: "check", label: L("Check", "ምልከታ", "Ilaalcha") },
+      { key: "created_at", label: L("Date", "ቀን", "Guyyaa"), eth_date: true },
+      JOB_NO,
+      PLATE,
+      { key: "part", label: L("Part", "ዕቃ", "Meeshaa") },
+      { key: "qty", label: L("Qty", "ብዛት", "Baay'ina") },
+      { key: "price", label: L("Price each", "የአንዱ ዋጋ", "Gatii tokkoo"), money: true },
+      { key: "cost", label: L("Cost today", "የዛሬ መግዣ", "Gatii bittaa har'aa"), money: true },
+      { key: "margin", label: L("Margin", "ትርፍ", "Bu'aa"), money: true },
+      { key: "share", label: L("Margin %", "ትርፍ %", "Bu'aa %") },
     ],
   },
 ];

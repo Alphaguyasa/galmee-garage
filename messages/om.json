@@ -200,7 +200,11 @@
     "thin": "Bu'aa xiqqaa: {share} (bittaa {cost})",
     "summary": "Bu'aa meeshaalee gatii bittaa har'aatiin",
     "noCost": "Meeshaalee kanaaf gatiin bittaa waan hin galmoofneef bu'aan hin mul'atu.",
-    "someNoCost": "{count, plural, =1 {Meeshaan 1 gatii bittaa hin qabu, hin lakkaa'amne.} other {Meeshaaleen # gatii bittaa hin qaban, hin lakkaa'amne.}}"
+    "someNoCost": "{count, plural, =1 {Meeshaan 1 gatii bittaa hin qabu, hin lakkaa'amne.} other {Meeshaaleen # gatii bittaa hin qaban, hin lakkaa'amne.}}",
+    "levelLoss": "Gatii bittaa gadi",
+    "levelThin": "Bu'aa xiqqaa",
+    "levelNoCost": "Gatii bittaa hin qabu",
+    "levelOk": "Gaarii"
   },
   "vehicle": {
     "visits": "{count, plural, =0 {Yeroo hin dhufne} other {Yeroo #}}",
@@ -342,7 +346,7 @@
     "byMechanic": "Hojii harkaa makaanikaan",
     "noMechanic": "Makaanikii hin ramadamne",
     "mechanicJobs": "Hojii {count}",
-    "jobsLink": "Hojii xumuramee fi kaffaltii hojii, ji'a Itoophiyaatiin ykn guyyoota filatteen"
+    "jobsLink": "Hojii xumurame, kaffaltii hojii fi ilaalcha bu'aa meeshaa, ji'a Itoophiyaatiin ykn guyyoota filatteen"
   },
   "statusLink": {
     "title": "Liinkii haala maamilaaf",

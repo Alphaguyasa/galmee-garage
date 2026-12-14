@@ -32,6 +32,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## Money guards
 
 - [x] Parts margin on the job card (owner and manager only): a part sold below its buying cost or under 10% margin is flagged on its line, and the parts margin of the job is shown in birr and %
+- [x] Parts margin review in Reports (owner and manager): every part line in the chosen period with its margin at today's cost, lines below cost or thin first, count of lines to check, CSV
 - [ ] Buying cost captured per job line when the part is sourced for that job (today the margin uses the part's current cost)
 
 ## M0: Foundation (shared pattern for all Galmee products)
