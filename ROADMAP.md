@@ -67,6 +67,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Parts stock and sales
 - [x] Mechanic work list
 - [x] Unpaid jobs
+- [x] Unpaid jobs by age (up to 30, 31 to 60, 61 to 90, over 90 days owed), oldest debt first, debts older than a month flagged
 - [x] Migration: gr_vehicles
 - [x] Migration: gr_mechanics
 - [x] Migration: gr_job_cards

@@ -6,13 +6,14 @@ import { ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { JobRow } from "@/components/garage/job-row";
 import type { Locale } from "@/i18n/config";
+import { AGING_BUCKETS, agingSummary } from "@/lib/debt-aging";
 import { formatBirr } from "@/lib/money";
 import { listUnpaidJobs } from "@/server/dal/garage";
 
 export default async function UnpaidPage() {
   const locale = (await getLocale()) as Locale;
   const [t, jobs] = await Promise.all([getTranslations("unpaid"), listUnpaidJobs()]);
-  const totalOwed = jobs.reduce((sum, j) => sum + Number(j.balance), 0);
+  const aging = agingSummary(jobs, new Date());
   return (
     <div className="grid grid-cols-1 gap-4">
       <div className="flex items-baseline justify-between gap-3">
@@ -23,10 +24,25 @@ export default async function UnpaidPage() {
         <EmptyState icon={HandCoins} message={t("empty")} />
       ) : (
         <>
-          <MoneySummaryCard tone="owed" label={t("totalOwed")} figure={formatBirr(totalOwed, locale)} />
+          <MoneySummaryCard tone="owed" label={t("totalOwed")} figure={formatBirr(aging.total, locale)} />
+          <section className="grid gap-2" aria-labelledby="age-title">
+            <h2 id="age-title" className="text-lg font-semibold">{t("ageTitle")}</h2>
+            <dl className="grid grid-cols-2 gap-2 md:grid-cols-4">
+              {AGING_BUCKETS.map((b) => (
+                <div key={b} className="rounded-md border bg-card p-3">
+                  <dt className="text-sm text-muted-foreground">{t(`age_${b}`)}</dt>
+                  <dd className={`num mt-1 text-lg font-bold break-words ${b !== "0_30" && aging.buckets[b].count > 0 ? "text-owed" : ""}`}>
+                    {formatBirr(aging.buckets[b].amount, locale)}
+                  </dd>
+                  <dd className="text-sm text-muted-foreground">{t("ageCount", { count: aging.buckets[b].count })}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <p className="text-sm text-muted-foreground">{t("oldestFirst")}</p>
           <ListSheet>
-            {jobs.map((job) => (
-              <JobRow key={job.id} job={job} showOwes />
+            {aging.rows.map(({ job, days }) => (
+              <JobRow key={job.id} job={job} showOwes owedDays={days > 30 ? days : undefined} />
             ))}
           </ListSheet>
         </>

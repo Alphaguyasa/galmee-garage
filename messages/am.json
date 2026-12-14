@@ -224,7 +224,15 @@
     "totalOwed": "ጠቅላላ ዕዳ",
     "empty": "አሁን የሚከፍል የለም።",
     "owes": "{amount} ዕዳ",
-    "customers": "ደንበኞች"
+    "customers": "ደንበኞች",
+    "ageTitle": "ዕዳው የቆየበት ጊዜ",
+    "age_0_30": "እስከ 30 ቀን",
+    "age_31_60": "ከ31 እስከ 60 ቀን",
+    "age_61_90": "ከ61 እስከ 90 ቀን",
+    "age_over_90": "ከ90 ቀን በላይ",
+    "ageCount": "{count, plural, =0 {የለም} one {1 ሥራ} other {# ሥራዎች}}",
+    "oldestFirst": "የቆየው ዕዳ መጀመሪያ።",
+    "owedDays": "ለ{days} ቀን ያልተከፈለ"
   },
   "partsPage": {
     "title": "ዕቃዎች",

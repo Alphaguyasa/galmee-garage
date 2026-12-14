@@ -224,7 +224,15 @@
     "totalOwed": "Idaa waliigalaa",
     "empty": "Yeroo ammaa namni idaa hin qabu.",
     "owes": "{amount} idaa",
-    "customers": "Maamiltoota"
+    "customers": "Maamiltoota",
+    "ageTitle": "Liqiin hammam turee",
+    "age_0_30": "Hanga guyyaa 30",
+    "age_31_60": "Guyyaa 31 hanga 60",
+    "age_61_90": "Guyyaa 61 hanga 90",
+    "age_over_90": "Guyyaa 90 ol",
+    "ageCount": "{count, plural, =0 {hin jiru} one {hojii 1} other {hojii #}}",
+    "oldestFirst": "Liqiin durii dura.",
+    "owedDays": "Guyyaa {days} hin kaffalamne"
   },
   "partsPage": {
     "title": "Meeshaalee",

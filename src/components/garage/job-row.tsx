@@ -42,10 +42,12 @@ export function StatusTag({ status }: { status: JobStatus }) {
 
 /**
  * One job in a ListSheet: the plate first, the complaint, then car, customer and mechanic.
- * `staleDays` adds a "N days in the yard" flag (the yard board passes it for cars past the limit).
+ * `staleDays` adds a "N days in the yard" flag (the yard board passes it for cars past the limit);
+ * `owedDays` an "owed for N days" flag (the unpaid list passes it for debts older than a month).
  */
-export function JobRow({ job, showOwes = false, staleDays }: { job: JobDTO; showOwes?: boolean; staleDays?: number }) {
+export function JobRow({ job, showOwes = false, staleDays, owedDays }: { job: JobDTO; showOwes?: boolean; staleDays?: number; owedDays?: number }) {
   const t = useTranslations("jobs");
+  const tu = useTranslations("unpaid");
   const locale = useLocale() as Locale;
   const vehicleName = [job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ");
   return (
@@ -62,6 +64,11 @@ export function JobRow({ job, showOwes = false, staleDays }: { job: JobDTO; show
           {staleDays !== undefined ? (
             <StatusBadge tone="warn" icon={Hourglass} className="justify-self-start">
               {t("daysInYard", { days: staleDays })}
+            </StatusBadge>
+          ) : null}
+          {owedDays !== undefined ? (
+            <StatusBadge tone="warn" icon={Hourglass} className="justify-self-start">
+              {tu("owedDays", { days: owedDays })}
             </StatusBadge>
           ) : null}
         </>

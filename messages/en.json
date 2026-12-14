@@ -224,7 +224,15 @@
     "totalOwed": "Total owed",
     "empty": "Nobody owes money right now.",
     "owes": "owes {amount}",
-    "customers": "Customers"
+    "customers": "Customers",
+    "ageTitle": "How long it has been owed",
+    "age_0_30": "Up to 30 days",
+    "age_31_60": "31 to 60 days",
+    "age_61_90": "61 to 90 days",
+    "age_over_90": "Over 90 days",
+    "ageCount": "{count, plural, =0 {none} one {1 job} other {# jobs}}",
+    "oldestFirst": "Oldest debt first.",
+    "owedDays": "Owed for {days} days"
   },
   "partsPage": {
     "title": "Parts",
