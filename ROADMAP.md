@@ -23,6 +23,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Mechanic pay sheet: each mechanic's labour lines in the period and, at the share the owner types in, what each one is owed; labour with no mechanic shown apart; printable
 - [ ] Service-due reminders (by km or months) queued as SMS: plan per car on its page, the service-due list and the send button are in and work by months; reminding by km needs a database change (the km due check only sees the odometer of the last service itself)
 - [x] Export all tenant data to Excel
+- [x] Car page: how far the car is driven a month and its estimated km today, from the odometer readings on its job cards; the service plan says in about how many months the km service falls due
 
 Not planned for now: vehicle photos, and a separate quotes module (a "quoted" job status covers estimates). The demo data loader is finished.
 

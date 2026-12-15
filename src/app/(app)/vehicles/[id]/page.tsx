@@ -10,6 +10,7 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { addisToday } from "@/lib/report-range";
+import { estimateKm } from "@/lib/km-estimate";
 import { getServicePlan, getVehicleHistory } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
@@ -30,6 +31,10 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
   if (!history) notFound();
   const { vehicle, jobs } = history;
   const hasOpen = jobs.some((j) => j.status !== "delivered");
+  const km = estimateKm(
+    jobs.map((j) => ({ at: j.openedAt, km: j.odometerKm })),
+    new Date().toISOString(),
+  );
   return (
     <div className="grid grid-cols-1 gap-5">
       <header className="grid gap-2">
@@ -43,6 +48,14 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
           {vehicle.ownerPhone ? ` · ${vehicle.ownerPhone}` : ""}
         </p>
         <p className="text-sm text-muted-foreground">{t("visits", { count: jobs.length })}</p>
+        {km ? (
+          <p className="text-sm">
+            {t("kmRate", { perMonth: km.kmPerMonth.toLocaleString("en-US"), now: km.kmNow.toLocaleString("en-US") })}{" "}
+            <span className="text-muted-foreground">
+              {t("kmLast", { km: km.lastKm.toLocaleString("en-US"), date: formatEthiopianDate(km.lastAt.slice(0, 10), locale, { withEra: false }) })}
+            </span>
+          </p>
+        ) : null}
       </header>
 
       {!hasOpen ? (
@@ -64,6 +77,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
         canEdit={profile.role === "owner" || profile.role === "manager"}
         locale={locale}
         today={addisToday()}
+        kmEstimate={km}
       />
 
       {jobs.length === 0 ? (

@@ -210,7 +210,9 @@
     "visits": "{count, plural, =0 {Yeroo hin dhufne} other {Yeroo #}}",
     "empty": "Hojiin konkolaataa kanaaf hin jiru.",
     "noParts": "Meeshaan hin jiru",
-    "km": "{km} km"
+    "km": "{km} km",
+    "kmRate": "Ji'aan km {perMonth} naannoo oofama; har'a km {now} naannoo ta'a (tilmaama).",
+    "kmLast": "Dubbisa dhumaa km {km}, {date}."
   },
   "work": {
     "title": "Tarree hojii makaanikii",
@@ -537,7 +539,9 @@
     "sent": "{count, plural, =0 {Yaadachiisni haaraan hin jiru: hundi duraanuu yaadatamaniiru.} one {Yaadachiisni # tarreeffameera.} other {Yaadachiisota # tarreeffamaniiru.}}",
     "noPhone": "bilbila hin qabu",
     "reminded": "{date} yaadatame",
-    "listLink": "Sarviisii ga'e"
+    "listLink": "Sarviisii ga'e",
+    "kmInMonths": "Km'n: oofinsa isaa baramaadhaan ji'a {months} naannoo booda",
+    "kmDueNow": "Km'n: oofinsa isaa baramaadhaan amma ga'ee ta'uu danda'a"
   },
   "today": {
     "title": "Har'a hanga ammaatti",

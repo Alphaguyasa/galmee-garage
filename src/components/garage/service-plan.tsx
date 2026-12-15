@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { monthsUntilKm, type KmEstimate } from "@/lib/km-estimate";
 import { serviceState } from "@/lib/service-plan";
 import type { ServicePlanDTO } from "@/server/dal/garage";
 import { ServiceStateTag } from "./service-state-tag";
@@ -21,8 +22,24 @@ export async function nextServiceText(plan: ServicePlanDTO, locale: Locale): Pro
 }
 
 /** On the car's page: the plan, last and next service, and (owner/manager) the form to set it. */
-export async function ServicePlanSection({ vehicleId, plan, canEdit, locale, today }: { vehicleId: string; plan: ServicePlanDTO | null; canEdit: boolean; locale: Locale; today: string }) {
+export async function ServicePlanSection({
+  vehicleId,
+  plan,
+  canEdit,
+  locale,
+  today,
+  kmEstimate = null,
+}: {
+  vehicleId: string;
+  plan: ServicePlanDTO | null;
+  canEdit: boolean;
+  locale: Locale;
+  today: string;
+  /** From the car's odometer readings; when given, the km service gets an "in about N months". */
+  kmEstimate?: KmEstimate | null;
+}) {
   const t = await getTranslations("service");
+  const kmMonths = plan?.nextKm != null && kmEstimate ? monthsUntilKm(plan.nextKm, kmEstimate) : null;
   const next = plan ? await nextServiceText(plan, locale) : null;
   return (
     <section aria-labelledby="service-plan" className="grid gap-3 rounded-md border bg-card p-3">
@@ -45,6 +62,9 @@ export async function ServicePlanSection({ vehicleId, plan, canEdit, locale, tod
             <p className="text-muted-foreground">{t("noLast")}</p>
           )}
           {next ? <p className="font-semibold">{t("next", { when: next })}</p> : null}
+          {kmMonths !== null && Number.isFinite(kmMonths) ? (
+            <p className="text-muted-foreground">{kmMonths === 0 ? t("kmDueNow") : t("kmInMonths", { months: kmMonths })}</p>
+          ) : null}
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">{t("none")}</p>
