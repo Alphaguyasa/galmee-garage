@@ -605,5 +605,21 @@
     "copied": "Copied",
     "text": "{garage}: Hello {name}, {amount} is still open for the work on {plates}. Please pay at the garage or by Telebirr. Thank you.",
     "textNoPlate": "{garage}: Hello {name}, {amount} is still open on your account with us. Please pay at the garage or by Telebirr. Thank you."
+  },
+  "worksheet": {
+    "title": "Work sheet · job {no}",
+    "opened": "Opened {date}",
+    "plate": "Plate",
+    "car": "Car",
+    "km": "Km",
+    "mechanic": "Mechanic",
+    "complaint": "What the customer said",
+    "work": "Work to do",
+    "parts": "Parts",
+    "found": "Found / done (write here)",
+    "doneBy": "Done by (signature):",
+    "print": "Print work sheet",
+    "back": "Back to the job",
+    "link": "Work sheet for the mechanic"
   }
 }

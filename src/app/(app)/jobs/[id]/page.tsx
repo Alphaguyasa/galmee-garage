@@ -2,7 +2,7 @@ import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { CalendarClock, Printer } from "lucide-react";
+import { CalendarClock, ClipboardList, Printer } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   addLabourAction,
@@ -75,6 +75,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const tNew = await getTranslations("newJob");
   const tJobs = await getTranslations("jobs");
   const tSticker = await getTranslations("sticker");
+  const tWork = await getTranslations("worksheet");
   const open = job.status !== "delivered" && job.status !== "cancelled";
   const canManage = profile.role !== "staff";
   const vehicleName = [job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ");
@@ -126,6 +127,13 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         <Printer aria-hidden />
         {t("printInvoice")}
       </Link>
+
+      {job.status !== "delivered" ? (
+        <Link href={`/jobs/${job.id}/worksheet`} className={`${buttonVariants({ variant: "outline", size: "lg" })} md:max-w-sm`}>
+          <ClipboardList aria-hidden />
+          {tWork("link")}
+        </Link>
+      ) : null}
 
       {job.status === "ready" || job.status === "delivered" ? (
         <Link href={`/jobs/${job.id}/sticker`} className={`${buttonVariants({ variant: "outline", size: "lg" })} md:max-w-sm`}>

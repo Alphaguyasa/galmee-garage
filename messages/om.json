@@ -605,5 +605,21 @@
     "copied": "Garagalfame",
     "text": "{garage}: Akkam {name}, hojii {plates} irratti {amount} ammallee hin kaffalamne. Maaloo garaajii irratti ykn Telebirr-n kaffalaa. Galatoomaa.",
     "textNoPlate": "{garage}: Akkam {name}, herrega keessan irratti {amount} ammallee hin kaffalamne. Maaloo garaajii irratti ykn Telebirr-n kaffalaa. Galatoomaa."
+  },
+  "worksheet": {
+    "title": "Waraqaa hojii · hojii {no}",
+    "opened": "Kan banname {date}",
+    "plate": "Lakk. gabatee",
+    "car": "Konkolaataa",
+    "km": "Km",
+    "mechanic": "Makaanikii",
+    "complaint": "Kan maamilli jedhe",
+    "work": "Hojii hojjetamu",
+    "parts": "Meeshaalee",
+    "found": "Kan argame / hojjetame (asitti barreessi)",
+    "doneBy": "Kan hojjete (mallattoo):",
+    "print": "Waraqaa hojii maxxansi",
+    "back": "Gara hojichaatti deebi'i",
+    "link": "Waraqaa hojii makaanikiif"
   }
 }
