@@ -194,7 +194,9 @@
     "invoiceFooter": "Galatoomaa. Nagaan oofaa.",
     "printInvoice": "Nagahee maxxansi",
     "invoice": "Nagahee",
-    "kmBelowEarlier": "Kiiloomeetirri km {km} dubbisa konkolaataa kanaa duraa km {earlier} gadi. Lakkoofsa bal'ina hojii jalatti mirkaneeffadhaa. Dubbisa duraa:"
+    "kmBelowEarlier": "Kiiloomeetirri km {km} dubbisa konkolaataa kanaa duraa km {earlier} gadi. Lakkoofsa bal'ina hojii jalatti mirkaneeffadhaa. Dubbisa duraa:",
+    "payDate": "Kan hafe hanga {date} kaffaluuf waliigale",
+    "payDateLate": "Kan hafe hanga {date} kaffaluu qaba ture: guyyaan darbeera"
   },
   "margin": {
     "loss": "Gatii bittaa gadi (tokkoon {cost})",

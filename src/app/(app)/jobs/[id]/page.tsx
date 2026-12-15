@@ -29,7 +29,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
-import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listCommonLabour, listMechanics, listParts, previousReading } from "@/server/dal/garage";
+import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listCommonLabour, listJobPayDates, listMechanics, listParts, previousReading } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { getStatusLinkToken } from "@/server/dal/status-link";
 import { uuidParam, type JobStatus } from "@/server/validation";
@@ -86,6 +86,8 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const tBack = await getTranslations("comeback");
   // A reading below the car's last one is usually a typo (or a changed dashboard): say so on the card.
   const earlier = job.odometerKm != null ? await previousReading(job.vehicle.id, job.openedAt).catch(() => null) : null;
+  const payDate = job.status === "delivered" && job.balance > 0 ? ((await listJobPayDates([job.id]).catch(() => null))?.get(job.id) ?? null) : null;
+  const payLate = payDate !== null && payDate < addisToday();
   const kmBelowEarlier = earlier && job.odometerKm != null && job.odometerKm < earlier.km ? earlier : null;
   const linkUrl = linkToken ? `${await requestOrigin()}/s/${linkToken}` : null;
   const linkOpen = job.status !== "cancelled" && !(job.status === "delivered" && !linkToken);
@@ -163,6 +165,11 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         <span className="num text-right">{formatBirr(job.paidTotal, locale)}</span>
         <span className="font-semibold">{t("balance")}</span>
         <span className={`num text-right text-lg font-bold ${job.balance > 0 ? "text-destructive" : ""}`}>{formatBirr(job.balance, locale)}</span>
+        {payDate ? (
+          <p className={`col-span-2 text-sm ${payLate ? "font-semibold text-urgent" : "text-muted-foreground"}`}>
+            {t(payLate ? "payDateLate" : "payDate", { date: formatEthiopianDate(payDate, locale) })}
+          </p>
+        ) : null}
       </section>
 
       <Link href={`/jobs/${job.id}/invoice`} className={`${buttonVariants({ variant: "outline", size: "lg" })} md:max-w-sm`}>

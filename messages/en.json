@@ -194,7 +194,9 @@
     "invoiceFooter": "Thank you. Drive safely.",
     "printInvoice": "Print invoice",
     "invoice": "Invoice",
-    "kmBelowEarlier": "Odometer {km} km is below this car's earlier reading of {earlier} km. Check the number under Job details. Earlier reading:"
+    "kmBelowEarlier": "Odometer {km} km is below this car's earlier reading of {earlier} km. Check the number under Job details. Earlier reading:",
+    "payDate": "Agreed to pay the rest by {date}",
+    "payDateLate": "Was to pay the rest by {date}: the date has passed"
   },
   "margin": {
     "loss": "Below cost ({cost} each)",

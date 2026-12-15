@@ -83,7 +83,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Mechanic work list
 - [x] Work list per mechanic in yard order (waiting, in repair, waiting for parts, ready), oldest first, with a count per mechanic and cars in the yard more than 7 days flagged
 - [x] Unpaid jobs
-- [x] Unpaid jobs past the pay date agreed at hand-over are flagged with that date, with a count and total at the top
+- [x] Unpaid jobs past the pay date agreed at hand-over are flagged with that date, with a count and total at the top; the job card shows the agreed date too
 - [x] Unpaid jobs by age (up to 30, 31 to 60, 61 to 90, over 90 days owed), oldest debt first, debts older than a month flagged
 - [x] Migration: gr_vehicles
 - [x] Migration: gr_mechanics
