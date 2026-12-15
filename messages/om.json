@@ -212,7 +212,12 @@
     "noParts": "Meeshaan hin jiru",
     "km": "{km} km",
     "kmRate": "Ji'aan km {perMonth} naannoo oofama; har'a km {now} naannoo ta'a (tilmaama).",
-    "kmLast": "Dubbisa dhumaa km {km}, {date}."
+    "kmLast": "Dubbisa dhumaa km {km}, {date}.",
+    "fittedTitle": "Meeshaalee konkolaataa kana irratti maxxanfaman ({count})",
+    "fittedHint": "Meeshaan tokkoon tokkoon al tokko, yeroo dhumaaf itti maxxanfame waliin.",
+    "fittedLast": "dhumaa {date}",
+    "fittedKmAgo": "km {km} naannoo dura",
+    "fittedTimes": "si'a {count} maxxanfame"
   },
   "work": {
     "title": "Tarree hojii makaanikii",

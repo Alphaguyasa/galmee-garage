@@ -212,7 +212,12 @@
     "noParts": "No parts",
     "km": "{km} km",
     "kmRate": "Driven about {perMonth} km a month, so about {now} km today (estimate).",
-    "kmLast": "Last reading {km} km on {date}."
+    "kmLast": "Last reading {km} km on {date}.",
+    "fittedTitle": "Parts fitted to this car ({count})",
+    "fittedHint": "Each part once, with the last time it went on.",
+    "fittedLast": "last {date}",
+    "fittedKmAgo": "about {km} km ago",
+    "fittedTimes": "{count, plural, other {fitted # times}}"
   },
   "work": {
     "title": "Mechanic work list",

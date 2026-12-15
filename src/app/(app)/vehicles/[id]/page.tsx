@@ -11,6 +11,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { addisToday } from "@/lib/report-range";
 import { estimateKm } from "@/lib/km-estimate";
+import { lastFitted } from "@/lib/last-fitted";
 import { getServicePlan, getVehicleHistory } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
@@ -35,6 +36,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
     jobs.map((j) => ({ at: j.openedAt, km: j.odometerKm })),
     new Date().toISOString(),
   );
+  const fitted = lastFitted(jobs.map((j) => ({ status: j.status, openedAt: j.openedAt, deliveredAt: j.deliveredAt, odometerKm: j.odometerKm, parts: j.lines.parts })));
   return (
     <div className="grid grid-cols-1 gap-5">
       <header className="grid gap-2">
@@ -79,6 +81,26 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
         today={addisToday()}
         kmEstimate={km}
       />
+
+      {fitted.length > 0 ? (
+        <details className="group rounded-md border bg-card p-3">
+          <summary className="flex min-h-10 cursor-pointer items-center font-semibold">{t("fittedTitle", { count: fitted.length })}</summary>
+          <p className="pb-2 text-sm text-muted-foreground">{t("fittedHint")}</p>
+          <ul className="grid gap-0">
+            {fitted.map((p) => (
+              <li key={p.name} className="grid gap-0.5 border-t py-2 text-sm">
+                <span className="font-medium break-words">{p.name}</span>
+                <span className="num text-muted-foreground">
+                  {t("fittedLast", { date: formatEthiopianDate(p.lastAt.slice(0, 10), locale, { withEra: false }) })}
+                  {p.lastKm != null ? ` · ${t("km", { km: p.lastKm.toLocaleString("en-US") })}` : ""}
+                  {p.lastKm != null && km && km.kmNow > p.lastKm ? ` · ${t("fittedKmAgo", { km: (Math.round((km.kmNow - p.lastKm) / 100) * 100).toLocaleString("en-US") })}` : ""}
+                  {p.times > 1 ? ` · ${t("fittedTimes", { count: p.times })}` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
 
       {jobs.length === 0 ? (
         <p className="text-muted-foreground">{t("empty")}</p>

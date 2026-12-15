@@ -212,7 +212,12 @@
     "noParts": "ዕቃ የለም",
     "km": "{km} ኪ.ሜ",
     "kmRate": "በወር {perMonth} ኪሜ ገደማ ይነዳል፤ ዛሬ {now} ኪሜ ገደማ ይሆናል (ግምት)።",
-    "kmLast": "የመጨረሻ ንባብ {km} ኪሜ፣ {date}።"
+    "kmLast": "የመጨረሻ ንባብ {km} ኪሜ፣ {date}።",
+    "fittedTitle": "በዚህ መኪና ላይ የተገጠሙ ዕቃዎች ({count})",
+    "fittedHint": "እያንዳንዱ ዕቃ አንድ ጊዜ፣ ለመጨረሻ ጊዜ ከተገጠመበት ቀን ጋር።",
+    "fittedLast": "መጨረሻ {date}",
+    "fittedKmAgo": "ከ{km} ኪሜ ገደማ በፊት",
+    "fittedTimes": "{count} ጊዜ ተገጥሟል"
   },
   "work": {
     "title": "የመካኒኮች የሥራ ዝርዝር",
