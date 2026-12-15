@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createReportFetcher, tileValue } from "@/lib/galmee/report";
 import { reportCsv } from "@/lib/galmee/report-csv";
-import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview } from "./garage-reports";
+import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview, topPartRows } from "./garage-reports";
 
 const closed = GARAGE_REPORTS.find((d) => d.key === "closed")!;
 const payments = GARAGE_REPORTS.find((d) => d.key === "payments")!;
@@ -104,5 +104,27 @@ describe("parts margin review", () => {
     const text = csv.text.replace(/^\uFEFF/, "");
     expect(text.split("\r\n")[0]).toContain("ትርፍ");
     expect(csv.rows).toBe(4);
+  });
+});
+
+describe("best-selling parts", () => {
+  const items = (name_en: string) => ({ name_en, name_am: null, name_om: null, cost: 0 });
+  it("adds the period's lines up per part, biggest sales first, with jobs and share", () => {
+    const rows = topPartRows(
+      [
+        { item_id: "a", qty: 1, line_total: 350, job_id: "j1", items: items("Oil filter") },
+        { item_id: "b", qty: 4, line_total: 2400, job_id: "j1", items: items("Engine oil") },
+        { item_id: "a", qty: 2, line_total: 700, job_id: "j2", items: [items("Oil filter")] },
+        { item_id: "a", qty: 1, line_total: 350, job_id: "j2", items: items("Oil filter") },
+      ],
+      "en",
+    );
+    expect(rows).toEqual([
+      { id: "b", part: "Engine oil", qty: 4, jobs: 1, sales: 2400, share: "63%" },
+      { id: "a", part: "Oil filter", qty: 4, jobs: 2, sales: 1400, share: "37%" },
+    ]);
+    const def = GARAGE_REPORTS.find((d) => d.key === "top")!;
+    expect(tileValue(def.tiles.find((t) => t.key === "sales")!, rows)).toBe(3800);
+    expect(tileValue(def.tiles.find((t) => t.key === "count")!, rows)).toBe(2);
   });
 });

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ExportCsvButton } from "@/components/galmee/export-csv-button";
 import { ReportScreen } from "@/components/galmee/report-screen";
 import { createReportFetcher } from "@/lib/galmee/report";
-import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview, SOURCES, type SourceRunner } from "@/lib/garage-reports";
+import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview, SOURCES, topPartRows, type SourceRunner } from "@/lib/garage-reports";
 import { createClient } from "@/lib/supabase/client";
 
 const fail = (message: string) => ({ data: null, error: { message } });
@@ -61,6 +61,19 @@ export function JobReportsView({ lang, today }: { lang: string; today: string })
         const level = { loss: tm("levelLoss"), thin: tm("levelThin"), unknown: tm("levelNoCost"), ok: tm("levelOk") };
         const rows = sortForReview(data.map((r) => partMarginRow(r, lang, (l) => level[l])));
         return { data: rows, error: null };
+      },
+      [SOURCES.top]: async (range, limit) => {
+        if (!range) return fail("range_required");
+        // Lines are added up per part here; the kit's row cap applies to the parts, not the lines.
+        const { data, error } = await supabase
+          .from("gr_job_parts")
+          .select("item_id, qty, line_total, job_id, items(name_en, name_am, name_om), gr_job_cards!inner(status)")
+          .is("reversed_at", null)
+          .neq("gr_job_cards.status", "cancelled")
+          .gte("created_at", range.from)
+          .lt("created_at", range.to)
+          .limit(20000);
+        return error ? fail(error.message) : { data: topPartRows(data, lang).slice(0, limit), error: null };
       },
     };
     return createReportFetcher(runnerClient(runners));

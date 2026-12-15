@@ -1,6 +1,6 @@
 /**
  * Garage's reports for the Galmee report screen: jobs closed (handed over) and money taken
- * on jobs. The kit fetches `from(view).select().gte().lt().order().limit()`; here each
+ * on jobs, parts margin and best-selling parts. The kit fetches `from(view).select().gte().lt().order().limit()`; here each
  * "view" name is a small runner that does the real query (with plate, customer and mechanic
  * joined) and hands back flat rows. RLS does the tenant filtering, as everywhere else.
  */
@@ -161,7 +161,46 @@ const L = (en: string, am: string, om: string) => ({ en, am, om });
 const JOB_NO = { key: "job_no", label: L("Job no.", "የሥራ ቁ.", "Lakk. hojii") } as const;
 const PLATE = { key: "plate", label: L("Plate", "ሰሌዳ", "Taargaa") } as const;
 
-export const SOURCES = { closed: "gr:jobs_closed", payments: "gr:job_payments", margin: "gr:part_margin" } as const;
+/**
+ * Best-selling parts: the period's part lines added up per part, biggest sales first, with how
+ * many jobs used it and its share of all parts sold.
+ */
+export function topPartRows(
+  lines: readonly {
+    item_id?: string | null;
+    qty: unknown;
+    line_total: unknown;
+    job_id?: string | null;
+    items?: One<PartNames>;
+  }[],
+  lang: string,
+): (ReportRow & { id: string })[] {
+  const parts = new Map<string, { id: string; part: string; qty: number; sales: number; jobs: Set<string> }>();
+  let total = 0;
+  for (const l of lines) {
+    const item = first(l.items);
+    const id = l.item_id ?? partName(item, lang);
+    if (!id) continue;
+    const row = parts.get(id) ?? { id, part: partName(item, lang), qty: 0, sales: 0, jobs: new Set<string>() };
+    row.qty += num(l.qty);
+    row.sales += num(l.line_total);
+    if (l.job_id) row.jobs.add(l.job_id);
+    parts.set(id, row);
+    total += num(l.line_total);
+  }
+  return [...parts.values()]
+    .sort((a, b) => b.sales - a.sales || a.part.localeCompare(b.part))
+    .map((r) => ({
+      id: r.id,
+      part: r.part,
+      qty: Math.round(r.qty * 1000) / 1000,
+      jobs: r.jobs.size,
+      sales: Math.round(r.sales * 100) / 100,
+      share: total > 0 ? `${Math.round((r.sales / total) * 100)}%` : "",
+    }));
+}
+
+export const SOURCES = { closed: "gr:jobs_closed", payments: "gr:job_payments", margin: "gr:part_margin", top: "gr:top_parts" } as const;
 
 export const GARAGE_REPORTS: ReportDef[] = [
   {
@@ -223,6 +262,22 @@ export const GARAGE_REPORTS: ReportDef[] = [
       { key: "price", label: L("Price each", "የአንዱ ዋጋ", "Gatii tokkoo"), money: true },
       { key: "cost", label: L("Cost today", "የዛሬ መግዣ", "Gatii bittaa har'aa"), money: true },
       { key: "margin", label: L("Margin", "ትርፍ", "Bu'aa"), money: true },
+    ],
+  },
+  {
+    key: "top",
+    title: L("Best-selling parts", "በብዛት የተሸጡ ዕቃዎች", "Meeshaalee baay'ee gurguraman"),
+    source: { view: SOURCES.top },
+    tiles: [
+      { key: "sales", label: L("Parts sold", "የተሸጡ ዕቃዎች", "Meeshaa gurgurame"), agg: "sum", col: "sales", money: true },
+      { key: "count", label: L("Different parts", "የተለያዩ ዕቃዎች", "Meeshaalee adda addaa"), agg: "count" },
+    ],
+    columns: [
+      { key: "part", label: L("Part", "ዕቃ", "Meeshaa") },
+      { key: "qty", label: L("Qty", "ብዛት", "Baay'ina") },
+      { key: "jobs", label: L("Jobs", "ሥራዎች", "Hojiiwwan") },
+      { key: "sales", label: L("Sales", "ሽያጭ", "Gurgurtaa"), money: true },
+      { key: "share", label: L("Share", "ድርሻ", "Qooda") },
     ],
   },
 ];

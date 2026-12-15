@@ -367,7 +367,7 @@
     "byMechanic": "Labour by mechanic",
     "noMechanic": "No mechanic named",
     "mechanicJobs": "{count, plural, one {# job} other {# jobs}}",
-    "jobsLink": "Jobs closed, job payments and the parts margin review, by Ethiopian month or any days"
+    "jobsLink": "Jobs closed, job payments, the parts margin review and best-selling parts, by Ethiopian month or any days"
   },
   "statusLink": {
     "title": "Status link for the customer",
