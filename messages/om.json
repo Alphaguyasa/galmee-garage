@@ -332,7 +332,8 @@
     "noStatement": "Seenaan liqii hin jiru.",
     "debt": "Idaa",
     "repayment": "Kaffaltii",
-    "due": "Guyyaa {date}"
+    "due": "Guyyaa {date}",
+    "history": "Erga {since} hojii {count} fudhataniiru, waliigala {billed} · daawwannaa dhumaa {last}"
   },
   "reports": {
     "title": "Gabaasa",

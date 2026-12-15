@@ -332,7 +332,8 @@
     "noStatement": "የዱቤ ታሪክ የለም።",
     "debt": "ዕዳ",
     "repayment": "ክፍያ",
-    "due": "የሚከፈልበት {date}"
+    "due": "የሚከፈልበት {date}",
+    "history": "ከ{since} ጀምሮ {count} ሥራ ተረክበዋል፣ በድምሩ {billed} · የመጨረሻ ጉብኝት {last}"
   },
   "reports": {
     "title": "ሪፖርቶች",

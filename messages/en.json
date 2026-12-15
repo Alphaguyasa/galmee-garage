@@ -332,7 +332,8 @@
     "noStatement": "No credit history.",
     "debt": "Debt",
     "repayment": "Repayment",
-    "due": "due {date}"
+    "due": "due {date}",
+    "history": "{count, plural, one {1 job handed over} other {# jobs handed over}} since {since}, {billed} in all · last visit {last}"
   },
   "reports": {
     "title": "Reports",

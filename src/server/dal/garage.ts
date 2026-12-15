@@ -376,6 +376,19 @@ export async function listCustomers(search?: string): Promise<CustomerRow[]> {
   return data.flatMap((c) => (c.customer_id ? [{ id: c.customer_id, name: c.name ?? "", phone: c.phone, balance: c.balance ?? 0 }] : []));
 }
 
+/** Totals and hand-over dates of the customer's finished jobs, for their history line. */
+export async function listCustomerHandedOver(customerId: string): Promise<{ total: number; deliveredAt: string | null }[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_cards")
+    .select("total, delivered_at")
+    .eq("customer_id", customerId)
+    .eq("status", "delivered")
+    .limit(2000);
+  if (error) throw error;
+  return data.map((j) => ({ total: Number(j.total), deliveredAt: j.delivered_at }));
+}
+
 export type CustomerDetail = {
   customer: CustomerRow;
   vehicles: VehicleRef[];

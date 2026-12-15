@@ -7,7 +7,8 @@ import { Plate } from "@/components/garage/plate";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
-import { getCustomerDetail } from "@/server/dal/garage";
+import { customerStats } from "@/lib/customer-stats";
+import { getCustomerDetail, listCustomerHandedOver } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { platesLine } from "@/lib/payment-reminder";
@@ -17,8 +18,16 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [detail, t, tr, { tenant }] = await Promise.all([getCustomerDetail(id), getTranslations("customers"), getTranslations("reminder"), getSession()]);
+  const [detail, t, tr, { tenant, profile }, handedOver] = await Promise.all([
+    getCustomerDetail(id),
+    getTranslations("customers"),
+    getTranslations("reminder"),
+    getSession(),
+    // Only a history line hangs on this; a failure leaves it out, never the page.
+    listCustomerHandedOver(id).catch(() => null),
+  ]);
   if (!detail) notFound();
+  const stats = handedOver && profile.role !== "staff" ? customerStats(handedOver) : null;
   const { customer, vehicles, unpaidJobs, ledger } = detail;
   const reminderPlates = platesLine(unpaidJobs.map((j) => j.vehicle.plate));
   return (
@@ -33,6 +42,16 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
         <p className={`num text-lg font-bold ${customer.balance > 0 ? "text-destructive" : ""}`}>
           {customer.balance > 0 ? t("owes", { amount: formatBirr(customer.balance, locale) }) : t("clear")}
         </p>
+        {stats && stats.jobs > 0 && stats.firstAt && stats.lastAt ? (
+          <p className="text-sm text-muted-foreground">
+            {t("history", {
+              count: stats.jobs,
+              billed: formatBirr(stats.billed, locale),
+              since: formatEthiopianDate(stats.firstAt.slice(0, 10), locale, { withEra: false }),
+              last: formatEthiopianDate(stats.lastAt.slice(0, 10), locale, { withEra: false }),
+            })}
+          </p>
+        ) : null}
       </header>
 
       <section className="grid gap-2">
