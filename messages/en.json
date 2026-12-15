@@ -621,5 +621,15 @@
     "print": "Print work sheet",
     "back": "Back to the job",
     "link": "Work sheet for the mechanic"
+  },
+  "invoiceShare": {
+    "title": "Send the invoice as a message",
+    "hint": "For a customer who is not at the counter. Sent from your own phone; nothing goes out until you press send there.",
+    "preview": "Message",
+    "sms": "SMS",
+    "share": "Share",
+    "copy": "Copy",
+    "copied": "Copied",
+    "moreLines": "{count, plural, one {# more line} other {# more lines}} on the paper invoice"
   }
 }

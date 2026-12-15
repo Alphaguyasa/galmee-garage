@@ -621,5 +621,15 @@
     "print": "Waraqaa hojii maxxansi",
     "back": "Gara hojichaatti deebi'i",
     "link": "Waraqaa hojii makaanikiif"
+  },
+  "invoiceShare": {
+    "title": "Nagahee ergaadhaan ergi",
+    "hint": "Maamila iddoo hin jirreef. Bilbila keessan irraa ergama; achitti erguu hanga tuqxanitti homtuu hin ergamu.",
+    "preview": "Ergaa",
+    "sms": "SMS",
+    "share": "Qoodi",
+    "copy": "Garagalchi",
+    "copied": "Garagalfameera",
+    "moreLines": "Sarara {count} dabalataa nagahee waraqaa irratti"
   }
 }

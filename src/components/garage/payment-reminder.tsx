@@ -6,9 +6,13 @@ import { useTranslations } from "next-intl";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { smsHref, telegramShareHref } from "@/lib/payment-reminder";
 
-/** The reminder text with send-by-SMS (from the phone's own SMS app), share and copy. */
-export function PaymentReminder({ text, phone }: { text: string; phone: string | null }) {
-  const t = useTranslations("reminder");
+/**
+ * A ready message with send-by-SMS (from the phone's own SMS app), share and copy. Used for the
+ * payment reminder and for the job invoice sent as text; `ns` picks the button labels.
+ */
+export function PaymentReminder({ text, phone, ns = "reminder" }: { text: string; phone: string | null; ns?: "reminder" | "invoiceShare" }) {
+  const t = useTranslations(ns);
+  const fieldId = `${ns}-text`;
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -33,14 +37,14 @@ export function PaymentReminder({ text, phone }: { text: string; phone: string |
 
   return (
     <div className="grid gap-3">
-      <label htmlFor="reminder-text" className="text-sm text-muted-foreground">
+      <label htmlFor={fieldId} className="text-sm text-muted-foreground">
         {t("preview")}
       </label>
       <textarea
-        id="reminder-text"
+        id={fieldId}
         readOnly
         value={text}
-        rows={4}
+        rows={ns === "reminder" ? 4 : 8}
         className="w-full min-w-0 resize-none rounded-md border border-input bg-muted px-3 py-2 text-sm"
       />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">

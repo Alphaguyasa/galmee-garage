@@ -2,9 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReceiptPreview, type ReceiptLine } from "@/components/galmee/receipt-preview";
+import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { PrintButton } from "@/components/print-button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { buildInvoiceMessage } from "@/lib/invoice-message";
 import { formatBirr } from "@/lib/money";
 import { getJob, getJobLines } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
@@ -19,7 +21,7 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [job, lines, { tenant }, t] = await Promise.all([getJob(id), getJobLines(id, locale), getSession(), getTranslations("job")]);
+  const [job, lines, { tenant }, t, ts] = await Promise.all([getJob(id), getJobLines(id, locale), getSession(), getTranslations("job"), getTranslations("invoiceShare")]);
   if (!job) notFound();
 
   const birr = (n: number) => formatBirr(n, locale);
@@ -37,6 +39,28 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
   }));
   const section = (label: string, rows: ReceiptLine[]): ReceiptLine[] => (rows.length ? [{ name: label, qty: "", amount: "" }, ...rows] : []);
   const date = formatEthiopianDate((job.deliveredAt ?? job.readyAt ?? job.openedAt).slice(0, 10), locale);
+  const totals = [
+    { label: t("partsTotal"), amount: birr(job.partsTotal) },
+    { label: t("labourTotal"), amount: birr(job.labourTotal) },
+    { label: t("total"), amount: birr(job.total) },
+    { label: t("paid"), amount: birr(job.paidTotal) },
+    { label: t("balance"), amount: birr(job.balance) },
+  ];
+  const footer = job.workDone ? `${t("workDone")}: ${job.workDone}` : t("invoiceFooter");
+  const message = buildInvoiceMessage({
+    garage: tenant.name,
+    title: t("invoiceTitle", { no: job.jobNo }),
+    date,
+    vehicle: `${t("invoiceVehicle")}: ${vehicle}`,
+    odometer: job.odometerKm ? t("invoiceOdometer", { km: job.odometerKm.toLocaleString(locale) }) : null,
+    partsLabel: t("partsTitle"),
+    labourLabel: t("labourTitle"),
+    parts: lines.parts.map((p) => ({ name: p.name, qty: p.qty, amount: birr(p.lineTotal) })),
+    labour: labour.map((l) => ({ name: l.name, amount: l.amount })),
+    totals,
+    moreLines: (count) => ts("moreLines", { count }),
+    footer,
+  });
 
   return (
     <div className="grid max-w-md gap-4">
@@ -46,16 +70,17 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
         title={t("invoiceTitle", { no: job.jobNo })}
         dateLabel={date}
         lines={[...header, ...section(t("partsTitle"), parts), ...section(t("labourTitle"), labour)]}
-        totals={[
-          { label: t("partsTotal"), amount: birr(job.partsTotal) },
-          { label: t("labourTotal"), amount: birr(job.labourTotal) },
-          { label: t("total"), amount: birr(job.total) },
-          { label: t("paid"), amount: birr(job.paidTotal) },
-          { label: t("balance"), amount: birr(job.balance) },
-        ]}
-        footer={job.workDone ? `${t("workDone")}: ${job.workDone}` : t("invoiceFooter")}
+        totals={totals}
+        footer={footer}
       />
       <PrintButton label={t("printInvoice")} />
+      <section aria-labelledby="invoice-share-title" className="grid gap-2 border-t border-border pt-4 print:hidden">
+        <h2 id="invoice-share-title" className="text-base font-semibold">
+          {ts("title")}
+        </h2>
+        <p className="text-sm text-muted-foreground">{ts("hint")}</p>
+        <PaymentReminder ns="invoiceShare" phone={job.customer.phone} text={message} />
+      </section>
       <Link href={`/jobs/${job.id}`} className="flex h-12 items-center justify-center text-sm text-primary print:hidden">
         {t("backToJob")}
       </Link>
