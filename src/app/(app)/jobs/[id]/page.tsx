@@ -19,6 +19,7 @@ import { DateField, SelectField } from "@/components/garage/fields";
 import { StatusTag } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
 import { JobPaymentForm } from "@/components/garage/job-payment-form";
+import { LabourFields } from "@/components/garage/labour-fields";
 import { StatusLinkShare } from "@/components/garage/status-link-share";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,7 +29,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
-import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listMechanics, listParts } from "@/server/dal/garage";
+import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listCommonLabour, listMechanics, listParts } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { getStatusLinkToken } from "@/server/dal/status-link";
 import { uuidParam, type JobStatus } from "@/server/validation";
@@ -60,7 +61,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [job, lines, mechanics, parts, { profile }, t, linkToken, tLink] = await Promise.all([
+  const [job, lines, mechanics, parts, { profile }, t, linkToken, tLink, commonLabour] = await Promise.all([
     getJob(id),
     getJobLines(id, locale),
     listMechanics(),
@@ -69,6 +70,8 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     getTranslations("job"),
     getStatusLinkToken(id),
     getTranslations("statusLink"),
+    // Suggestions only; without them the form works as before.
+    listCommonLabour().catch(() => []),
   ]);
   if (!job) notFound();
   // A failing look-up only hides the note; the job card itself must always open.
@@ -281,14 +284,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
             <input type="hidden" name="job" value={job.id} />
             <input type="hidden" name="clientRef" value={randomUUID()} />
             <input type="hidden" name="mechanic" value={job.mechanicId ?? ""} />
-            <div className="grid gap-2">
-              <Label htmlFor="description">{t("description")}</Label>
-              <Input id="description" name="description" required maxLength={200} autoComplete="off" />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="amount">{t("amount")}</Label>
-              <Input id="amount" name="amount" inputMode="decimal" required />
-            </div>
+            <LabourFields descriptionLabel={t("description")} amountLabel={t("amount")} suggestions={commonLabour} />
           </ActionForm>
         ) : null}
       </section>

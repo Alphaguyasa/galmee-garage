@@ -69,6 +69,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M2: Galmee Garage features
 
 - [x] Job card (vehicle, plate, complaint, mechanic, parts, labour)
+- [x] Adding labour suggests the garage's usual lines (used twice or more, most used first) and fills the amount charged last time; it can still be changed
 - [x] Vehicle history by plate
 - [x] Search box on the home screen also finds a job by the number on its paper ticket
 - [x] Parts fitted to a car: every part once with the last time it went on, the km then, about how many km ago, and how many times

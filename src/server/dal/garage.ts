@@ -4,6 +4,7 @@ import { garageErrorKey } from "@/lib/garage-errors";
 import { plateKey } from "@/lib/plate";
 import type { LabourLine } from "@/lib/commission-sheet";
 import { COMEBACK_DAYS, type ComebackJob } from "@/lib/comebacks";
+import { commonLabour, type CommonLabour } from "@/lib/common-labour";
 import { addisToday } from "@/lib/report-range";
 import { LEAD_DAYS, forecastStockOut, type StockForecast } from "@/lib/stock-forecast";
 import type { KnownPart, PartImportRow } from "@/lib/part-import";
@@ -544,6 +545,19 @@ export async function listJobsForComebacks(fromTs: string, toTs: string): Promis
     .limit(5000);
   if (error) throw new Error("report_unavailable");
   return (data as unknown as ComebackRow[]).map(toComebackJob);
+}
+
+/** The garage's usual labour lines with the amount charged last time (from the newest 1,000 lines). */
+export async function listCommonLabour(): Promise<CommonLabour[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_labour")
+    .select("description, amount")
+    .is("reversed_at", null)
+    .order("created_at", { ascending: false })
+    .limit(1000);
+  if (error) throw error;
+  return commonLabour(data.map((l) => ({ description: l.description, amount: Number(l.amount) })));
 }
 
 export type MechanicLabourDTO = { mechanicId: string | null; name: string | null; jobs: number; labour: number };
