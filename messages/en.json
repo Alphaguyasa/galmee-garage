@@ -224,7 +224,8 @@
     "filter": "Show work for",
     "all": "All mechanics",
     "empty": "No open jobs. Good work.",
-    "apply": "Show"
+    "apply": "Show",
+    "group": "{name} ({count})"
   },
   "unpaid": {
     "title": "Unpaid jobs",

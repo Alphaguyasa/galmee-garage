@@ -5,6 +5,7 @@ import { ListSheet } from "@/components/galmee/list-row";
 import { JobRow } from "@/components/garage/job-row";
 import { SelectField } from "@/components/garage/fields";
 import { Button } from "@/components/ui/button";
+import { STALE_AFTER_DAYS, YARD_ORDER, daysInYard } from "@/lib/yard-board";
 import { listMechanics, listOpenJobs } from "@/server/dal/garage";
 import { uuidParam } from "@/server/validation";
 
@@ -13,9 +14,16 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   const selected = uuidParam.safeParse(mechanic).success ? mechanic : undefined;
   const [t, tJobs, mechanics, jobs] = await Promise.all([getTranslations("work"), getTranslations("jobs"), listMechanics(), listOpenJobs(selected)]);
 
-  // Grouped by mechanic so each person sees their own column of work.
+  // Grouped by mechanic so each person sees their own column of work: what needs hands first
+  // (yard board order), oldest first, with cars past the yard limit flagged.
+  const now = new Date();
+  const order = (status: string) => {
+    const i = (YARD_ORDER as readonly string[]).indexOf(status);
+    return i === -1 ? YARD_ORDER.length : i;
+  };
+  const sorted = [...jobs].sort((a, b) => order(a.status) - order(b.status) || Date.parse(a.openedAt) - Date.parse(b.openedAt));
   const groups = new Map<string, typeof jobs>();
-  for (const job of jobs) {
+  for (const job of sorted) {
     const key = job.mechanicName ?? tJobs("noMechanic");
     groups.set(key, [...(groups.get(key) ?? []), job]);
   }
@@ -39,11 +47,12 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       ) : (
         [...groups.entries()].map(([name, group]) => (
           <section key={name} className="grid gap-1">
-            <h2 className="text-lg font-semibold">{name}</h2>
+            <h2 className="text-lg font-semibold">{t("group", { name, count: group.length })}</h2>
             <ListSheet>
-              {group.map((job) => (
-                <JobRow key={job.id} job={job} />
-              ))}
+              {group.map((job) => {
+                const days = daysInYard(job.openedAt, now);
+                return <JobRow key={job.id} job={job} staleDays={days > STALE_AFTER_DAYS ? days : undefined} />;
+              })}
             </ListSheet>
           </section>
         ))

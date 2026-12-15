@@ -224,7 +224,8 @@
     "filter": "የሚታየው",
     "all": "ሁሉም መካኒኮች",
     "empty": "ክፍት ሥራ የለም።",
-    "apply": "አሳይ"
+    "apply": "አሳይ",
+    "group": "{name} ({count})"
   },
   "unpaid": {
     "title": "ያልተከፈሉ ሥራዎች",

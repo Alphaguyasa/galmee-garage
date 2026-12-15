@@ -224,7 +224,8 @@
     "filter": "Hojii agarsiisi",
     "all": "Makaanikota hunda",
     "empty": "Hojiin banaa hin jiru.",
-    "apply": "Agarsiisi"
+    "apply": "Agarsiisi",
+    "group": "{name} ({count})"
   },
   "unpaid": {
     "title": "Hojiiwwan hin kaffalamne",
