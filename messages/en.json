@@ -541,7 +541,10 @@
     "reminded": "Reminded {date}",
     "listLink": "Service due",
     "kmInMonths": "{months, plural, one {By km: in about # month at this car's usual driving} other {By km: in about # months at this car's usual driving}}",
-    "kmDueNow": "By km: probably due now at this car's usual driving"
+    "kmDueNow": "By km: probably due now at this car's usual driving",
+    "kmSms": "{garage}: Hello {name}, your car {plate} should be near {km} km by now and due for its service. Please come in or call us. Thank you.",
+    "kmSmsButton": "Remind by SMS from this phone",
+    "listKmNote": "Cars due by km are estimated from their odometer readings; the reminder button above only sends for date and recorded km. Remind them from this phone."
   },
   "today": {
     "title": "Today so far",

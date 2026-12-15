@@ -549,6 +549,20 @@ export async function getServicePlan(vehicleId: string): Promise<ServicePlanDTO 
   return data ? toPlan(data as ServiceDueRow) : null;
 }
 
+/** Every odometer reading on the garage's job cards (cancelled jobs left out), for the km estimates. */
+export async function listOdometerReadings(): Promise<{ vehicleId: string; at: string; km: number }[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_cards")
+    .select("vehicle_id, opened_at, odometer_km")
+    .not("odometer_km", "is", null)
+    .neq("status", "cancelled")
+    .order("opened_at", { ascending: false })
+    .limit(10000);
+  if (error) throw error;
+  return data.flatMap((r) => (r.odometer_km != null ? [{ vehicleId: r.vehicle_id, at: r.opened_at, km: r.odometer_km }] : []));
+}
+
 /** Every car with a service plan, soonest due first (cars never handed over last). */
 export async function listServicePlans(): Promise<ServicePlanDTO[]> {
   const supabase = await createClient();

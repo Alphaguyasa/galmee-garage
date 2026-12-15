@@ -541,7 +541,10 @@
     "reminded": "{date} yaadatame",
     "listLink": "Sarviisii ga'e",
     "kmInMonths": "Km'n: oofinsa isaa baramaadhaan ji'a {months} naannoo booda",
-    "kmDueNow": "Km'n: oofinsa isaa baramaadhaan amma ga'ee ta'uu danda'a"
+    "kmDueNow": "Km'n: oofinsa isaa baramaadhaan amma ga'ee ta'uu danda'a",
+    "kmSms": "{garage}: Akkam {name}, konkolaataan keessan {plate} amma km {km} naannoo ga'ee tajaajila barbaada. Maaloo dhufaa ykn nu bilbilaa. Galatoomaa.",
+    "kmSmsButton": "Bilbila kanaan SMS'n yaadachiisi",
+    "listKmNote": "Konkolaattonni km'n ga'an dubbisa km isaaniitiin tilmaamaman; furtuun armaan olii guyyaa fi km galmaa'een qofa erga. Isaan bilbila kanaan yaadachiisaa."
   },
   "today": {
     "title": "Har'a hanga ammaatti",
