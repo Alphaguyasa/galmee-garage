@@ -20,6 +20,7 @@ import { StatusTag } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
 import { JobPaymentForm } from "@/components/garage/job-payment-form";
 import { LabourFields } from "@/components/garage/labour-fields";
+import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { StatusLinkShare } from "@/components/garage/status-link-share";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,7 +62,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [job, lines, mechanics, parts, { profile }, t, linkToken, tLink, commonLabour] = await Promise.all([
+  const [job, lines, mechanics, parts, { profile, tenant }, t, linkToken, tLink, commonLabour] = await Promise.all([
     getJob(id),
     getJobLines(id, locale),
     listMechanics(),
@@ -76,7 +77,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   if (!job) notFound();
   // The notes below hang on small look-ups that run together; a failing one only hides its note,
   // the job card itself must always open.
-  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin] = await Promise.all([
+  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady] = await Promise.all([
     job.status === "cancelled" ? Promise.resolve([]) : lastHandOver(job.vehicle.id, job.openedAt).catch(() => []),
     // A reading below the car's last one is usually a typo (or a changed dashboard).
     job.odometerKm != null ? previousReading(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
@@ -87,6 +88,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     getTranslations("sticker"),
     getTranslations("worksheet"),
     linkToken ? requestOrigin() : Promise.resolve(""),
+    getTranslations("readyMessage"),
   ]);
   const comeback = findComeback<ComebackJobDTO>(
     {
@@ -201,6 +203,22 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           <CalendarClock aria-hidden />
           {tSticker("link")}
         </Link>
+      ) : null}
+
+      {job.status === "ready" ? (
+        <section className="grid gap-2 rounded-md border bg-card p-4 md:max-w-md" aria-labelledby="ready-message-title">
+          <h2 id="ready-message-title" className="text-lg font-semibold">{tReady("title")}</h2>
+          <p className="text-sm text-muted-foreground">{tReady("hint")}</p>
+          <PaymentReminder
+            ns="invoiceShare"
+            phone={job.customer.phone}
+            text={
+              job.balance > 0
+                ? tReady("text", { garage: tenant.name, name: job.customer.name, plate: job.vehicle.plate, amount: formatBirr(job.balance, locale) })
+                : tReady("textPaid", { garage: tenant.name, name: job.customer.name, plate: job.vehicle.plate })
+            }
+          />
+        </section>
       ) : null}
 
       {linkOpen ? (

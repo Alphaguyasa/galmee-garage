@@ -686,5 +686,11 @@
     "gapCol": "Back",
     "mechanicHint": "Cars each mechanic handed over in the period, and comebacks in the period on cars they worked on before.",
     "plateCol": "Plate"
+  },
+  "readyMessage": {
+    "title": "Tell the customer the car is ready",
+    "hint": "Sent from your own phone, so it reaches the customer today. Nothing goes out until you press send there.",
+    "text": "{garage}: Hello {name}, your car {plate} is ready. Amount due: {amount}. Please come and collect it. Thank you.",
+    "textPaid": "{garage}: Hello {name}, your car {plate} is ready. Please come and collect it. Thank you."
   }
 }

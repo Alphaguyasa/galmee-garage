@@ -686,5 +686,11 @@
     "gapCol": "Deebi'e",
     "mechanicHint": "Konkolaattota makaanikiin tokkoon tokkoon yeroo kana keessa kenne, fi konkolaattota inni dura irratti hojjete keessaa kan yeroo kana deebi'an.",
     "plateCol": "Gabatee"
+  },
+  "readyMessage": {
+    "title": "Konkolaataan qophaa'uu isaa maamilaatti himi",
+    "hint": "Bilbila keessan irraa waan ergamuuf har'uma ga'a. Achitti erguu hanga tuqxanitti homtuu hin ergamu.",
+    "text": "{garage}: Akkam {name}, konkolaataan keessan {plate} qophaa'eera. Kaffaltii: {amount}. Maaloo dhufaa fudhadhaa. Galatoomaa.",
+    "textPaid": "{garage}: Akkam {name}, konkolaataan keessan {plate} qophaa'eera. Maaloo dhufaa fudhadhaa. Galatoomaa."
   }
 }

@@ -96,6 +96,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M3: Notifications
 
 - [x] SMS to customer when the car is ready, with amount due
+- [x] Until the automatic SMS goes out: a ready job offers the "car is ready" message with the amount due, sent by SMS from the garage's phone, shared to Telegram or copied
 - [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
 
 ## M4: Demo ready
