@@ -59,6 +59,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 
 - [x] Customers: list, search by name/phone, detail with balance
 - [x] Customer page (owner and manager): jobs handed over, billed in all, first and last visit
+- [x] Suggested credit ceiling on the customer page (owner and manager): what the customer demonstrably repays in a month, from this garage's own credit book (90 days of history and 3 repayments in 6 months at least); a guide only, never blocks a job
 - [x] Payment reminder from the customer page: a polite message with the open balance and plates, sent from the garage's own phone by SMS or shared to Telegram, or copied
 - [x] Items and stock (if this product uses stock): list, add, receive stock
 - [x] Payments and credit: record payment, credit statement

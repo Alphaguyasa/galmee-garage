@@ -335,7 +335,9 @@
     "debt": "Debt",
     "repayment": "Repayment",
     "due": "due {date}",
-    "history": "{count, plural, one {1 job handed over} other {# jobs handed over}} since {since}, {billed} in all · last visit {last}"
+    "history": "{count, plural, one {1 job handed over} other {# jobs handed over}} since {since}, {billed} in all · last visit {last}",
+    "ceiling": "Suggested credit ceiling: {amount}. Usually pays within {days, plural, one {# day} other {# days}}.",
+    "ceilingBecause": "From {count} repayments in the last 6 months: what this customer pays back in a month. A guide for you only; it never blocks a job."
   },
   "reports": {
     "title": "Reports",

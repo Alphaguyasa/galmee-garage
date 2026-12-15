@@ -335,7 +335,9 @@
     "debt": "ዕዳ",
     "repayment": "ክፍያ",
     "due": "የሚከፈልበት {date}",
-    "history": "ከ{since} ጀምሮ {count} ሥራ ተረክበዋል፣ በድምሩ {billed} · የመጨረሻ ጉብኝት {last}"
+    "history": "ከ{since} ጀምሮ {count} ሥራ ተረክበዋል፣ በድምሩ {billed} · የመጨረሻ ጉብኝት {last}",
+    "ceiling": "የተጠቆመ የዱቤ ገደብ፦ {amount}። ብዙ ጊዜ በ{days} ቀን ውስጥ ይከፍላል።",
+    "ceilingBecause": "ባለፉት 6 ወራት ከተከፈሉ {count} ክፍያዎች፦ ይህ ደንበኛ በወር የሚመልሰው። ለእርስዎ መመሪያ ብቻ ነው፤ ሥራን አያስቆምም።"
   },
   "reports": {
     "title": "ሪፖርቶች",

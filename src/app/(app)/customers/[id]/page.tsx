@@ -8,6 +8,7 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { customerStats } from "@/lib/customer-stats";
+import { ledgerToCeilingEntries, suggestCeiling } from "@/lib/credit-ceiling";
 import { getCustomerDetail, listCustomerHandedOver } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
@@ -28,6 +29,8 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
   ]);
   if (!detail) notFound();
   const stats = handedOver && profile.role !== "staff" ? customerStats(handedOver) : null;
+  // Owner and manager only: what this customer demonstrably repays in a month, from this garage's own book.
+  const ceiling = profile.role !== "staff" ? suggestCeiling(ledgerToCeilingEntries(detail.ledger, detail.customer.balance), new Date().toISOString()) : null;
   const { customer, vehicles, unpaidJobs, ledger } = detail;
   const reminderPlates = platesLine(unpaidJobs.map((j) => j.vehicle.plate));
   return (
@@ -99,6 +102,14 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
 
       <section className="grid gap-2">
         <h2 className="text-lg font-semibold">{t("statement")}</h2>
+        {ceiling ? (
+          <p className="grid gap-0.5 rounded-md border bg-card p-3 text-sm md:max-w-md">
+            <span className="font-semibold">
+              {t("ceiling", { amount: formatBirr(ceiling.ceiling, locale), days: ceiling.typicalDays })}
+            </span>
+            <span className="text-muted-foreground">{t("ceilingBecause", { count: ceiling.repayments })}</span>
+          </p>
+        ) : null}
         {ledger.length === 0 ? (
           <p className="text-muted-foreground">{t("noStatement")}</p>
         ) : (
