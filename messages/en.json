@@ -572,7 +572,13 @@
     "collected": "Collected on jobs today",
     "handedOver": "{count, plural, =0 {No car handed over yet} one {1 car handed over, work {work}} other {# cars handed over, work {work}}}",
     "readyUnpaid": "{count, plural, one {1 car ready, not paid} other {# cars ready, not paid}}",
-    "readyUnpaidHint": "Still to collect before they leave"
+    "readyUnpaidHint": "Still to collect before they leave",
+    "sendTitle": "Send today's summary",
+    "sendHint": "For the owner when away: share it to Telegram or copy it.",
+    "lineCollected": "Collected on jobs: {amount}",
+    "lineHandedOver": "{count, plural, =0 {No car handed over} one {1 car handed over, work {work}} other {# cars handed over, work {work}}}",
+    "lineReadyUnpaid": "{count, plural, =0 {No car ready and unpaid} one {1 car ready, not paid: {amount}} other {# cars ready, not paid: {amount}}}",
+    "lineYard": "{count, plural, =0 {Yard empty} other {In the yard: #}}{stale, plural, =0 {} other {, # over 7 days}}"
   },
   "sticker": {
     "title": "Service sticker",

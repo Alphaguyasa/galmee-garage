@@ -35,6 +35,8 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 
 - [x] Evening look on the home screen (owner and manager): money collected on jobs today, cars handed over and their work, and the cars ready but not paid with what they still owe
 
+- [x] Today's summary as a message (owner and manager): collected, cars handed over, ready but unpaid, yard count and cars over 7 days; shared to Telegram or copied for an owner who is away
+
 - [x] Service sticker for the windscreen, printed on the 58 mm printer from a ready or handed-over job: next service date and/or km counted from this job, from the car's service plan
 ## Money guards
 

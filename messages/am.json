@@ -572,7 +572,13 @@
     "collected": "ዛሬ በሥራ የተሰበሰበ",
     "handedOver": "{count, plural, =0 {እስካሁን የተረከበ መኪና የለም} one {1 መኪና ተረክቧል፣ ሥራ {work}} other {# መኪኖች ተረክበዋል፣ ሥራ {work}}}",
     "readyUnpaid": "{count, plural, one {1 መኪና ዝግጁ፣ ያልተከፈለ} other {# መኪኖች ዝግጁ፣ ያልተከፈሉ}}",
-    "readyUnpaidHint": "ከመውጣታቸው በፊት የሚሰበሰብ"
+    "readyUnpaidHint": "ከመውጣታቸው በፊት የሚሰበሰብ",
+    "sendTitle": "የዛሬውን ማጠቃለያ ይላኩ",
+    "sendHint": "ባለቤቱ በሌለበት ጊዜ፦ በቴሌግራም ያጋሩ ወይም ይቅዱ።",
+    "lineCollected": "በሥራ የተሰበሰበ፦ {amount}",
+    "lineHandedOver": "{count, plural, =0 {የተረከበ መኪና የለም} other {{count} መኪኖች ተረክበዋል፣ ሥራ {work}}}",
+    "lineReadyUnpaid": "{count, plural, =0 {ዝግጁ ሆኖ ያልተከፈለ መኪና የለም} other {{count} መኪኖች ዝግጁ፣ ያልተከፈለ፦ {amount}}}",
+    "lineYard": "{count, plural, =0 {ግቢው ባዶ ነው} other {በግቢው ውስጥ፦ {count}}}{stale, plural, =0 {} other {፣ {stale} ከ7 ቀን በላይ}}"
   },
   "sticker": {
     "title": "የሰርቪስ ተለጣፊ",

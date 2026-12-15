@@ -7,10 +7,12 @@ import { EmptyState } from "@/components/galmee/empty-state";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { JobRow } from "@/components/garage/job-row";
+import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { Plate } from "@/components/garage/plate";
 import { buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { plateKey } from "@/lib/plate";
 import { addisToday } from "@/lib/report-range";
@@ -164,6 +166,21 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
               sub={tToday("readyUnpaidHint")}
             />
           ) : null}
+          <details className="rounded-md border bg-card p-3">
+            <summary className="flex min-h-10 cursor-pointer items-center font-medium">{tToday("sendTitle")}</summary>
+            <p className="pb-2 text-sm text-muted-foreground">{tToday("sendHint")}</p>
+            <PaymentReminder
+              ns="invoiceShare"
+              phone={null}
+              text={[
+                `${tenant.name} · ${formatEthiopianDate(today, locale)}`,
+                tToday("lineCollected", { amount: formatBirr(summary.collected, locale) }),
+                tToday("lineHandedOver", { count: summary.handedOver, work: formatBirr(summary.work, locale) }),
+                tToday("lineReadyUnpaid", { count: summary.readyUnpaid.count, amount: formatBirr(summary.readyUnpaid.balance, locale) }),
+                tToday("lineYard", { count: board.total, stale: board.stale }),
+              ].join("\n")}
+            />
+          </details>
         </section>
       ) : null}
 
