@@ -74,8 +74,20 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     listCommonLabour().catch(() => []),
   ]);
   if (!job) notFound();
-  // A failing look-up only hides the note; the job card itself must always open.
-  const previous = job.status === "cancelled" ? [] : await lastHandOver(job.vehicle.id, job.openedAt).catch(() => []);
+  // The notes below hang on small look-ups that run together; a failing one only hides its note,
+  // the job card itself must always open.
+  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin] = await Promise.all([
+    job.status === "cancelled" ? Promise.resolve([]) : lastHandOver(job.vehicle.id, job.openedAt).catch(() => []),
+    // A reading below the car's last one is usually a typo (or a changed dashboard).
+    job.odometerKm != null ? previousReading(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
+    job.status === "delivered" && job.balance > 0 ? listJobPayDates([job.id]).catch(() => null) : Promise.resolve(null),
+    getTranslations("comeback"),
+    getTranslations("newJob"),
+    getTranslations("jobs"),
+    getTranslations("sticker"),
+    getTranslations("worksheet"),
+    linkToken ? requestOrigin() : Promise.resolve(""),
+  ]);
   const comeback = findComeback<ComebackJobDTO>(
     {
       id: job.id, jobNo: job.jobNo, vehicleId: job.vehicle.id, plate: job.vehicle.plate, status: job.status, complaint: job.complaint,
@@ -83,18 +95,11 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     },
     previous,
   );
-  const tBack = await getTranslations("comeback");
-  // A reading below the car's last one is usually a typo (or a changed dashboard): say so on the card.
-  const earlier = job.odometerKm != null ? await previousReading(job.vehicle.id, job.openedAt).catch(() => null) : null;
-  const payDate = job.status === "delivered" && job.balance > 0 ? ((await listJobPayDates([job.id]).catch(() => null))?.get(job.id) ?? null) : null;
+  const payDate = payDates?.get(job.id) ?? null;
   const payLate = payDate !== null && payDate < addisToday();
   const kmBelowEarlier = earlier && job.odometerKm != null && job.odometerKm < earlier.km ? earlier : null;
-  const linkUrl = linkToken ? `${await requestOrigin()}/s/${linkToken}` : null;
+  const linkUrl = linkToken ? `${origin}/s/${linkToken}` : null;
   const linkOpen = job.status !== "cancelled" && !(job.status === "delivered" && !linkToken);
-  const tNew = await getTranslations("newJob");
-  const tJobs = await getTranslations("jobs");
-  const tSticker = await getTranslations("sticker");
-  const tWork = await getTranslations("worksheet");
   const open = job.status !== "delivered" && job.status !== "cancelled";
   const canManage = profile.role !== "staff";
   const vehicleName = [job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ");
