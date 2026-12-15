@@ -200,7 +200,42 @@ export function topPartRows(
     }));
 }
 
-export const SOURCES = { closed: "gr:jobs_closed", payments: "gr:job_payments", margin: "gr:part_margin", top: "gr:top_parts" } as const;
+/**
+ * Work done most: the period's labour lines added up per description (any case or spacing),
+ * biggest labour first, with how many times, the average charged and the share of all labour.
+ */
+export function topWorkRows(lines: readonly { description: string | null; amount: unknown }[]): (ReportRow & { id: string })[] {
+  const work = new Map<string, { id: string; work: string; times: number; labour: number }>();
+  let total = 0;
+  for (const l of lines) {
+    const name = (l.description ?? "").replace(/\s+/g, " ").trim();
+    if (!name) continue;
+    const id = name.toLocaleLowerCase();
+    const row = work.get(id) ?? { id, work: name, times: 0, labour: 0 };
+    row.times += 1;
+    row.labour += num(l.amount);
+    work.set(id, row);
+    total += num(l.amount);
+  }
+  return [...work.values()]
+    .sort((a, b) => b.labour - a.labour || b.times - a.times || a.work.localeCompare(b.work))
+    .map((r) => ({
+      id: r.id,
+      work: r.work,
+      times: r.times,
+      average: Math.round((r.labour / r.times) * 100) / 100,
+      labour: Math.round(r.labour * 100) / 100,
+      share: total > 0 ? `${Math.round((r.labour / total) * 100)}%` : "",
+    }));
+}
+
+export const SOURCES = {
+  closed: "gr:jobs_closed",
+  payments: "gr:job_payments",
+  margin: "gr:part_margin",
+  top: "gr:top_parts",
+  work: "gr:top_work",
+} as const;
 
 export const GARAGE_REPORTS: ReportDef[] = [
   {
@@ -277,6 +312,22 @@ export const GARAGE_REPORTS: ReportDef[] = [
       { key: "qty", label: L("Qty", "ብዛት", "Baay'ina") },
       { key: "jobs", label: L("Jobs", "ሥራዎች", "Hojiiwwan") },
       { key: "sales", label: L("Sales", "ሽያጭ", "Gurgurtaa"), money: true },
+      { key: "share", label: L("Share", "ድርሻ", "Qooda") },
+    ],
+  },
+  {
+    key: "work",
+    title: L("Work done most", "በብዛት የተሠሩ ሥራዎች", "Hojiiwwan baay'ee hojjetaman"),
+    source: { view: SOURCES.work },
+    tiles: [
+      { key: "labour", label: L("Labour", "ጉልበት", "Humna"), agg: "sum", col: "labour", money: true },
+      { key: "times", label: L("Labour lines", "የሥራ መስመሮች", "Sarara hojii"), agg: "sum", col: "times" },
+    ],
+    columns: [
+      { key: "work", label: L("Work", "ሥራ", "Hojii") },
+      { key: "times", label: L("Times", "ጊዜ", "Si'a") },
+      { key: "average", label: L("Average charged", "አማካይ ዋጋ", "Gatii giddugaleessaa"), money: true },
+      { key: "labour", label: L("Labour", "ጉልበት", "Humna"), money: true },
       { key: "share", label: L("Share", "ድርሻ", "Qooda") },
     ],
   },

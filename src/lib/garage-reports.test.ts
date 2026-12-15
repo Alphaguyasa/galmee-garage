@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createReportFetcher, tileValue } from "@/lib/galmee/report";
 import { reportCsv } from "@/lib/galmee/report-csv";
-import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview, topPartRows } from "./garage-reports";
+import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview, topPartRows, topWorkRows } from "./garage-reports";
 
 const closed = GARAGE_REPORTS.find((d) => d.key === "closed")!;
 const payments = GARAGE_REPORTS.find((d) => d.key === "payments")!;
@@ -126,5 +126,23 @@ describe("best-selling parts", () => {
     const def = GARAGE_REPORTS.find((d) => d.key === "top")!;
     expect(tileValue(def.tiles.find((t) => t.key === "sales")!, rows)).toBe(3800);
     expect(tileValue(def.tiles.find((t) => t.key === "count")!, rows)).toBe(2);
+  });
+});
+
+describe("work done most", () => {
+  it("adds labour up per description, biggest first, with times, average and share", () => {
+    const rows = topWorkRows([
+      { description: "Oil change", amount: 300 },
+      { description: "Brake service", amount: 600 },
+      { description: "oil  change ", amount: 350 },
+      { description: " ", amount: 50 },
+      { description: null, amount: 10 },
+    ]);
+    expect(rows).toEqual([
+      { id: "oil change", work: "Oil change", times: 2, average: 325, labour: 650, share: "52%" },
+      { id: "brake service", work: "Brake service", times: 1, average: 600, labour: 600, share: "48%" },
+    ]);
+    const def = GARAGE_REPORTS.find((d) => d.key === "work")!;
+    expect(tileValue(def.tiles.find((t) => t.key === "times")!, rows)).toBe(3);
   });
 });

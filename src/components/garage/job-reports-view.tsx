@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ExportCsvButton } from "@/components/galmee/export-csv-button";
 import { ReportScreen } from "@/components/galmee/report-screen";
 import { createReportFetcher } from "@/lib/galmee/report";
-import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview, SOURCES, topPartRows, type SourceRunner } from "@/lib/garage-reports";
+import { closedJobRow, GARAGE_REPORTS, jobPaymentRow, partMarginRow, runnerClient, sortForReview, SOURCES, topPartRows, topWorkRows, type SourceRunner } from "@/lib/garage-reports";
 import { createClient } from "@/lib/supabase/client";
 
 const fail = (message: string) => ({ data: null, error: { message } });
@@ -74,6 +74,18 @@ export function JobReportsView({ lang, today }: { lang: string; today: string })
           .lt("created_at", range.to)
           .limit(20000);
         return error ? fail(error.message) : { data: topPartRows(data, lang).slice(0, limit), error: null };
+      },
+      [SOURCES.work]: async (range, limit) => {
+        if (!range) return fail("range_required");
+        const { data, error } = await supabase
+          .from("gr_job_labour")
+          .select("description, amount, gr_job_cards!inner(status)")
+          .is("reversed_at", null)
+          .neq("gr_job_cards.status", "cancelled")
+          .gte("created_at", range.from)
+          .lt("created_at", range.to)
+          .limit(20000);
+        return error ? fail(error.message) : { data: topWorkRows(data).slice(0, limit), error: null };
       },
     };
     return createReportFetcher(runnerClient(runners));
