@@ -620,7 +620,8 @@
     "doneBy": "Done by (signature):",
     "print": "Print work sheet",
     "back": "Back to the job",
-    "link": "Work sheet for the mechanic"
+    "link": "Work sheet for the mechanic",
+    "estimateLink": "Estimate for the customer"
   },
   "invoiceShare": {
     "title": "Send the invoice as a message",
@@ -631,5 +632,19 @@
     "copy": "Copy",
     "copied": "Copied",
     "moreLines": "{count, plural, one {# more line} other {# more lines}} on the paper invoice"
+  },
+  "estimate": {
+    "title": "Estimate No. {no}",
+    "complaint": "Request",
+    "total": "Estimated total",
+    "deposit": "Deposit paid",
+    "toPay": "Left to pay at collection",
+    "footer": "This is an estimate, not an invoice. If more work is needed we call you before doing it.",
+    "agree": "I agree to the work and the estimated price above.",
+    "signature": "Customer signature:",
+    "print": "Print estimate",
+    "shareTitle": "Send the estimate as a message",
+    "messageFooter": "This is an estimate. Please reply OK to go ahead; if more work is needed we call you first.",
+    "empty": "No parts or labour on this job yet. Add them on the job card, then print or send the estimate."
   }
 }

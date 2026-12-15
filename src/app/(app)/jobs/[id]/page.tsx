@@ -2,7 +2,7 @@ import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { CalendarClock, ClipboardList, Printer } from "lucide-react";
+import { CalendarClock, ClipboardList, FileSignature, Printer } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   addLabourAction,
@@ -127,6 +127,13 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         <Printer aria-hidden />
         {t("printInvoice")}
       </Link>
+
+      {job.status === "open" || job.status === "in_progress" || job.status === "waiting_parts" ? (
+        <Link href={`/jobs/${job.id}/estimate`} className={`${buttonVariants({ variant: "outline", size: "lg" })} md:max-w-sm`}>
+          <FileSignature aria-hidden />
+          {tWork("estimateLink")}
+        </Link>
+      ) : null}
 
       {job.status !== "delivered" ? (
         <Link href={`/jobs/${job.id}/worksheet`} className={`${buttonVariants({ variant: "outline", size: "lg" })} md:max-w-sm`}>

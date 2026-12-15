@@ -65,6 +65,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Job card (vehicle, plate, complaint, mechanic, parts, labour)
 - [x] Vehicle history by plate
 - [x] Printable service history of a car for its owner (every finished job oldest first: date, km, work, parts; no prices)
+- [x] Estimate for the customer from an open job: parts and labour so far, estimated total, deposit paid and what is left, a line to sign; printed on 80 mm or sent as a message (SMS, Telegram, copy)
 - [x] Work sheet for the mechanic from an open job: car, km, complaint, work and parts so far, no prices or phone, blank lines for what was found and done and a signature line; printable
 - [x] Parts stock and sales
 - [x] Mechanic work list

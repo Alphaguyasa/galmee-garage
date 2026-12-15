@@ -620,7 +620,8 @@
     "doneBy": "Kan hojjete (mallattoo):",
     "print": "Waraqaa hojii maxxansi",
     "back": "Gara hojichaatti deebi'i",
-    "link": "Waraqaa hojii makaanikiif"
+    "link": "Waraqaa hojii makaanikiif",
+    "estimateLink": "Tilmaama gatii maamilaaf"
   },
   "invoiceShare": {
     "title": "Nagahee ergaadhaan ergi",
@@ -631,5 +632,19 @@
     "copy": "Garagalchi",
     "copied": "Garagalfameera",
     "moreLines": "Sarara {count} dabalataa nagahee waraqaa irratti"
+  },
+  "estimate": {
+    "title": "Tilmaama gatii Lak. {no}",
+    "complaint": "Gaaffii",
+    "total": "Waliigala tilmaamame",
+    "deposit": "Kaffaltii duraa",
+    "toPay": "Yeroo fudhattan kan kaffalamu",
+    "footer": "Kun tilmaama malee nagahee miti. Hojiin dabalataa yoo barbaachise, osoo hin hojjetin isin bilbilla.",
+    "agree": "Hojii fi gatii tilmaamame armaan olii nan fudhadha.",
+    "signature": "Mallattoo maamilaa:",
+    "print": "Tilmaama maxxansi",
+    "shareTitle": "Tilmaama ergaadhaan ergi",
+    "messageFooter": "Kun tilmaama. Akka itti fufnuuf OK jedhaa deebisaa; hojiin dabalataa yoo barbaachise dura isin bilbilla.",
+    "empty": "Hojii kana irratti ammaaf meeshaanis hojiinis hin jiru. Kaardii hojii irratti dabalaa, achiis tilmaama maxxansaa ykn ergaa."
   }
 }

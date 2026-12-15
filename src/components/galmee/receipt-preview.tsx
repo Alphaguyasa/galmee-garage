@@ -15,6 +15,7 @@ export function ReceiptPreview({
   lines,
   totals,
   footer,
+  extra,
   className,
 }: {
   tenantName: string;
@@ -25,6 +26,8 @@ export function ReceiptPreview({
   /** e.g. total, paid, change — the last entry is set bold. */
   totals: { label: string; amount: string }[];
   footer?: string;
+  /** Printed between the totals and the footer, e.g. a signature line. */
+  extra?: React.ReactNode;
   className?: string;
 }) {
   return (
@@ -57,6 +60,12 @@ export function ReceiptPreview({
           ))}
         </tbody>
       </table>
+      {extra ? (
+        <>
+          <hr className="my-2 border-t border-dashed border-black" />
+          {extra}
+        </>
+      ) : null}
       <hr className="my-2 border-t border-dashed border-black" />
       <div className="grid justify-items-center gap-0.5 text-center">
         {footer ? <p className="break-words">{footer}</p> : null}
