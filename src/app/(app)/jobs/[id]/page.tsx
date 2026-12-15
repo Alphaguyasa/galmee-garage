@@ -2,7 +2,7 @@ import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { CalendarClock, ClipboardList, FileSignature, Printer } from "lucide-react";
+import { CalendarClock, ClipboardList, FileSignature, Printer, RotateCcw } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   addLabourAction,
@@ -27,7 +27,8 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
-import { getJob, getJobLines, listMechanics, listParts } from "@/server/dal/garage";
+import { findComeback } from "@/lib/comebacks";
+import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listMechanics, listParts } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { getStatusLinkToken } from "@/server/dal/status-link";
 import { uuidParam, type JobStatus } from "@/server/validation";
@@ -70,6 +71,16 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     getTranslations("statusLink"),
   ]);
   if (!job) notFound();
+  // A failing look-up only hides the note; the job card itself must always open.
+  const previous = job.status === "cancelled" ? [] : await lastHandOver(job.vehicle.id, job.openedAt).catch(() => []);
+  const comeback = findComeback<ComebackJobDTO>(
+    {
+      id: job.id, jobNo: job.jobNo, vehicleId: job.vehicle.id, plate: job.vehicle.plate, status: job.status, complaint: job.complaint,
+      workDone: job.workDone, openedAt: job.openedAt, deliveredAt: job.deliveredAt, mechanicId: job.mechanicId, mechanicName: job.mechanicName,
+    },
+    previous,
+  );
+  const tBack = await getTranslations("comeback");
   const linkUrl = linkToken ? `${await requestOrigin()}/s/${linkToken}` : null;
   const linkOpen = job.status !== "cancelled" && !(job.status === "delivered" && !linkToken);
   const tNew = await getTranslations("newJob");
@@ -109,6 +120,22 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           ) : null}
         </p>
       </header>
+
+      {comeback ? (
+        <aside className="flex gap-3 rounded-md border border-warning/50 bg-warning/10 p-3 text-sm md:max-w-xl">
+          <RotateCcw aria-hidden className="mt-0.5 size-4 shrink-0" />
+          <div className="grid min-w-0 gap-1">
+            <p className="font-semibold">{tBack("note", { days: comeback.days })}</p>
+            <p className="break-words">
+              <Link href={`/jobs/${comeback.previous.id}`} className="underline underline-offset-4">
+                {tJobs("jobNo", { no: comeback.previous.jobNo })}
+              </Link>
+              {comeback.previous.mechanicName ? ` · ${comeback.previous.mechanicName}` : ""}
+              {` · ${comeback.previous.workDone || comeback.previous.complaint}`}
+            </p>
+          </div>
+        </aside>
+      ) : null}
 
       <section className="grid grid-cols-2 gap-x-6 gap-y-1 rounded-md border bg-card p-4 md:max-w-sm" aria-label={t("total")}>
         <span className="text-muted-foreground">{t("partsTotal")}</span>

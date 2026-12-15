@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { garageErrorKey } from "@/lib/garage-errors";
 import { plateKey } from "@/lib/plate";
 import type { LabourLine } from "@/lib/commission-sheet";
+import { COMEBACK_DAYS, type ComebackJob } from "@/lib/comebacks";
 import type { KnownPart, PartImportRow } from "@/lib/part-import";
 import type { JobStatus } from "@/server/validation";
 import type { Database, Enums } from "@/lib/database.types";
@@ -431,6 +432,58 @@ export async function listLabourLines(fromTs: string, toTs: string): Promise<Lab
     jobNo: l.gr_job_cards?.job_no ?? 0,
     plate: l.gr_job_cards?.gr_vehicles?.plate ?? "",
   }));
+}
+
+export type ComebackJobDTO = ComebackJob & { jobNo: number; plate: string; complaint: string; workDone: string | null };
+
+const COMEBACK_COLUMNS = "id, job_no, vehicle_id, status, complaint, work_done, opened_at, delivered_at, mechanic_id, gr_mechanics(name), gr_vehicles(plate)" as const;
+
+type ComebackRow = {
+  id: string; job_no: number; vehicle_id: string; status: string; complaint: string; work_done: string | null;
+  opened_at: string; delivered_at: string | null; mechanic_id: string | null;
+  gr_mechanics: { name: string } | null; gr_vehicles: { plate: string } | null;
+};
+
+function toComebackJob(r: ComebackRow): ComebackJobDTO {
+  return {
+    id: r.id, jobNo: r.job_no, vehicleId: r.vehicle_id, status: r.status, complaint: r.complaint, workDone: r.work_done,
+    openedAt: r.opened_at, deliveredAt: r.delivered_at, mechanicId: r.mechanic_id, mechanicName: r.gr_mechanics?.name ?? null,
+    plate: r.gr_vehicles?.plate ?? "",
+  };
+}
+
+/** The car's last hand-over before `beforeIso` (at most one row), for the comeback note on the job card. */
+export async function lastHandOver(vehicleId: string, beforeIso: string): Promise<ComebackJobDTO[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_cards")
+    .select(COMEBACK_COLUMNS)
+    .eq("vehicle_id", vehicleId)
+    .eq("status", "delivered")
+    .lte("delivered_at", beforeIso)
+    .order("delivered_at", { ascending: false })
+    .limit(1);
+  if (error) throw error;
+  return (data as unknown as ComebackRow[]).map(toComebackJob);
+}
+
+/**
+ * Jobs needed for the comeback report of [fromTs, toTs): opened before the end and opened or
+ * handed over in the period or the COMEBACK_DAYS before it. Cancelled jobs are left out.
+ */
+export async function listJobsForComebacks(fromTs: string, toTs: string): Promise<ComebackJobDTO[]> {
+  const since = new Date(Date.parse(fromTs) - COMEBACK_DAYS * 86_400_000).toISOString();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_cards")
+    .select(COMEBACK_COLUMNS)
+    .neq("status", "cancelled")
+    .lt("opened_at", toTs)
+    .or(`opened_at.gte.${since},delivered_at.gte.${since}`)
+    .order("opened_at")
+    .limit(5000);
+  if (error) throw new Error("report_unavailable");
+  return (data as unknown as ComebackRow[]).map(toComebackJob);
 }
 
 export type MechanicLabourDTO = { mechanicId: string | null; name: string | null; jobs: number; labour: number };

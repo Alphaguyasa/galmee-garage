@@ -646,5 +646,19 @@
     "shareTitle": "Tilmaama ergaadhaan ergi",
     "messageFooter": "Kun tilmaama. Akka itti fufnuuf OK jedhaa deebisaa; hojiin dabalataa yoo barbaachise dura isin bilbilla.",
     "empty": "Hojii kana irratti ammaaf meeshaanis hojiinis hin jiru. Kaardii hojii irratti dabalaa, achiis tilmaama maxxansaa ykn ergaa."
+  },
+  "comeback": {
+    "note": "{days, plural, =0 {Guyyuma itti kenname deebi'e} one {Erga kennamee guyyaa # booda deebi'e} other {Erga kennamee guyyaa # booda deebi'e}}",
+    "title": "Konkolaattota deebi'an",
+    "hint": "Konkolaattota erga kennamanii guyyaa 30 keessatti deebi'an. Yeroo baay'ee rakkoo duraaniiti; osoo irra deebitanii hin kaffalchiisin mirkaneeffadhaa.",
+    "none": "Yeroo kana keessa konkolaataan guyyaa 30 keessatti deebi'e hin jiru.",
+    "back": "{days, plural, =0 {guyyuma sana} one {guyyaa # booda} other {guyyaa # booda}}",
+    "earlier": "Kan duraa: {job}",
+    "mechanic": "Makaanikii",
+    "handedOver": "Kan kennaman",
+    "comebacks": "Kan deebi'an",
+    "rate": "Sadarkaa",
+    "noMechanic": "Makaanikii malee",
+    "link": "Konkolaattota deebi'an"
   }
 }

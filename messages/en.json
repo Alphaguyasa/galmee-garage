@@ -646,5 +646,19 @@
     "shareTitle": "Send the estimate as a message",
     "messageFooter": "This is an estimate. Please reply OK to go ahead; if more work is needed we call you first.",
     "empty": "No parts or labour on this job yet. Add them on the job card, then print or send the estimate."
+  },
+  "comeback": {
+    "note": "{days, plural, =0 {Back the same day it was handed over} one {Back # day after it was handed over} other {Back # days after it was handed over}}",
+    "title": "Comebacks",
+    "hint": "Cars back within 30 days of a hand-over. Often the same fault; check before charging again.",
+    "none": "No car came back within 30 days in this period.",
+    "back": "{days, plural, =0 {same day} one {after # day} other {after # days}}",
+    "earlier": "Earlier: {job}",
+    "mechanic": "Mechanic",
+    "handedOver": "Handed over",
+    "comebacks": "Came back",
+    "rate": "Rate",
+    "noMechanic": "No mechanic",
+    "link": "Comebacks"
   }
 }
