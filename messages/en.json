@@ -348,7 +348,12 @@
     "due": "due {date}",
     "history": "{count, plural, one {1 job handed over} other {# jobs handed over}} since {since}, {billed} in all · last visit {last}",
     "ceiling": "Suggested credit ceiling: {amount}. Usually pays within {days, plural, one {# day} other {# days}}.",
-    "ceilingBecause": "From {count} repayments in the last 6 months: what this customer pays back in a month. A guide for you only; it never blocks a job."
+    "ceilingBecause": "From {count} repayments in the last 6 months: what this customer pays back in a month. A guide for you only; it never blocks a job.",
+    "filter": "Show",
+    "filterAll": "All",
+    "filterOwing": "Owing",
+    "owingSummary": "{count, plural, one {1 customer owes {amount}} other {# customers owe {amount} in all}}, biggest first.",
+    "noneOwing": "Nobody owes the garage anything."
   },
   "reports": {
     "title": "Reports",

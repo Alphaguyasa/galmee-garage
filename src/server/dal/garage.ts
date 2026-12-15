@@ -427,9 +427,11 @@ export async function loadDemoData(): Promise<Result<number>> {
 
 export type CustomerRow = { id: string; name: string; phone: string | null; balance: number };
 
-export async function listCustomers(search?: string): Promise<CustomerRow[]> {
+/** Customers by name, or with `owingOnly` only those who owe, biggest balance first. */
+export async function listCustomers(search?: string, owingOnly = false): Promise<CustomerRow[]> {
   const supabase = await createClient();
-  let q = supabase.from("customer_balances").select("customer_id, name, phone, balance").order("name").limit(200);
+  let q = supabase.from("customer_balances").select("customer_id, name, phone, balance");
+  q = owingOnly ? q.gt("balance", 0).order("balance", { ascending: false }).limit(500) : q.order("name").limit(200);
   const term = search?.replace(/[%,()]/g, " ").trim();
   if (term) q = q.or(`name.ilike.%${term}%,phone.ilike.%${term}%`);
   const { data, error } = await q;

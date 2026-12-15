@@ -348,7 +348,12 @@
     "due": "Guyyaa {date}",
     "history": "Erga {since} hojii {count} fudhataniiru, waliigala {billed} · daawwannaa dhumaa {last}",
     "ceiling": "Daangaa liqii yaada keessa galu: {amount}. Yeroo baay'ee guyyaa {days} keessatti kaffala.",
-    "ceilingBecause": "Kaffaltii {count} ji'oota 6 darban keessaa: maamilli kun ji'atti kan deebisu. Qajeelfama keessan qofa; hojii hin dhorku."
+    "ceilingBecause": "Kaffaltii {count} ji'oota 6 darban keessaa: maamilli kun ji'atti kan deebisu. Qajeelfama keessan qofa; hojii hin dhorku.",
+    "filter": "Agarsiisi",
+    "filterAll": "Hunda",
+    "filterOwing": "Kan liqii qaban",
+    "owingSummary": "Maamiltoonni {count} waliigala {amount} liqii qabu; kan guddaan dura.",
+    "noneOwing": "Namni gaaraajiif liqii qabu hin jiru."
   },
   "reports": {
     "title": "Gabaasa",
