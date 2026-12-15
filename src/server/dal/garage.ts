@@ -88,6 +88,15 @@ export async function searchVehicles(query: string): Promise<VehicleHit[]> {
   }));
 }
 
+/** The job with this number in the caller's garage, if any (counter staff often have the paper number). */
+export async function getJobByNo(jobNo: number): Promise<JobDTO | null> {
+  if (!Number.isSafeInteger(jobNo) || jobNo < 1) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("gr_job_cards").select(JOB_COLUMNS).eq("job_no", jobNo).maybeSingle();
+  if (error) throw error;
+  return data ? toJob(data as unknown as JobRow) : null;
+}
+
 export async function listOpenJobs(mechanicId?: string): Promise<JobDTO[]> {
   const supabase = await createClient();
   let q = supabase.from("gr_job_cards").select(JOB_COLUMNS).in("status", OPEN_STATUSES).order("opened_at").limit(100);

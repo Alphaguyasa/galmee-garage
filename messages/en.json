@@ -101,7 +101,7 @@
     "cancelled": "Cancelled"
   },
   "jobs": {
-    "plateLabel": "Plate number",
+    "plateLabel": "Plate number or job number",
     "platePlaceholder": "3-AA 12345",
     "search": "Find plate",
     "results": "Vehicles found",

@@ -17,7 +17,7 @@ import { addisToday } from "@/lib/report-range";
 import { todaySummary } from "@/lib/today-summary";
 import { STALE_AFTER_DAYS, buildYardBoard } from "@/lib/yard-board";
 import { cn } from "@/lib/utils";
-import { dailyReport, listOpenJobs, searchVehicles } from "@/server/dal/garage";
+import { dailyReport, getJobByNo, listOpenJobs, searchVehicles } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { plateParam } from "@/server/validation";
 
@@ -28,12 +28,15 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
   const parsed = plateParam.safeParse(q ?? "");
   const query = parsed.success ? parsed.data : "";
   const hasQuery = plateKey(query).length >= 2;
-  const [t, tStatus, vehicles, jobs, { tenant, profile }] = await Promise.all([
+  // A number alone may be the job number written on the paper ticket; look it up next to the plates.
+  const jobNo = /^\d{1,7}$/.test(query.trim()) ? Number(query.trim()) : null;
+  const [t, tStatus, vehicles, jobs, { tenant, profile }, jobByNo] = await Promise.all([
     getTranslations("jobs"),
     getTranslations("status"),
     hasQuery ? searchVehicles(query) : Promise.resolve([]),
     listOpenJobs(),
     getSession(),
+    jobNo !== null ? getJobByNo(jobNo).catch(() => null) : Promise.resolve(null),
   ]);
   const board = buildYardBoard(jobs, new Date());
   // Money figures are for the owner and manager only; a failed report leaves the section out, never the page.
@@ -71,7 +74,15 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
       {hasQuery ? (
         <section className="grid gap-2" aria-live="polite">
           <h2 className="text-lg font-semibold">{t("results")}</h2>
-          {vehicles.length === 0 ? (
+          {jobByNo ? (
+            <div className="grid gap-1">
+              <h3 className="text-sm font-semibold text-muted-foreground">{t("jobNo", { no: jobByNo.jobNo })}</h3>
+              <ListSheet>
+                <JobRow job={jobByNo} />
+              </ListSheet>
+            </div>
+          ) : null}
+          {vehicles.length === 0 && jobByNo ? null : vehicles.length === 0 ? (
             <div className="grid gap-3">
               <p>{t("noVehicle", { plate: query.toUpperCase() })}</p>
               <Link href={`/jobs/new?plate=${encodeURIComponent(query)}`} className={buttonVariants({ size: "lg" })}>

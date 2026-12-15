@@ -101,7 +101,7 @@
     "cancelled": "ተሰርዟል"
   },
   "jobs": {
-    "plateLabel": "የሰሌዳ ቁጥር",
+    "plateLabel": "የሰሌዳ ወይም የሥራ ቁጥር",
     "platePlaceholder": "3-AA 12345",
     "search": "ሰሌዳ ፈልግ",
     "results": "የተገኙ መኪኖች",
