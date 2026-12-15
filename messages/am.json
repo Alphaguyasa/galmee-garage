@@ -262,9 +262,11 @@
     "addManagerOnly": "ዕቃ መጨመርና መቀበል ባለቤት ወይም ሥራ አስኪያጅ ብቻ ነው።",
     "filter": "አሳይ",
     "all": "ሁሉም ({count})",
-    "lowFilter": "ያለቀ/የቀነሰ ({count})",
-    "noneLow": "ከትዕዛዝ ደረጃው በታች የወረደ ዕቃ የለም።",
-    "reorderAt": "በ{level} ይታዘዝ"
+    "lowFilter": "የሚገዙ ({count})",
+    "noneLow": "ከትዕዛዝ ደረጃው በታች የወረደ ወይም በሁለት ሳምንት የሚያልቅ ዕቃ የለም።",
+    "reorderAt": "በ{level} ይታዘዝ",
+    "runsOut": "{days, plural, =0 {ዛሬ ያልቃል} one {በ# ቀን ገደማ ያልቃል} other {በ# ቀን ገደማ ያልቃል}}",
+    "runsOutBecause": "{onHand} ቀርቷል፤ በቅርቡ በቀን {perDay} ገደማ በሥራዎች ላይ ይውላል። ይጠበቃል እንጂ እርግጥ አይደለም።"
   },
   "partImport": {
     "title": "ዕቃዎችን አስገባ",

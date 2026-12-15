@@ -18,6 +18,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Offline queue for job payments
 - [x] Parts stock on the shared items and stock (receive, deduct when a part is added to a job)
 - [x] Reorder-level low-stock list
+- [x] Parts that will run out within two weeks at the pace they go onto jobs (last 90 days) are flagged with the figures behind it and join the "to buy" list, soonest first
 - [x] Staff invite
 - [x] Per-mechanic labour report
 - [x] Mechanic pay sheet: each mechanic's labour lines in the period and, at the share the owner types in, what each one is owed; labour with no mechanic shown apart; printable

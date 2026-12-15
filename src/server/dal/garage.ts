@@ -4,6 +4,8 @@ import { garageErrorKey } from "@/lib/garage-errors";
 import { plateKey } from "@/lib/plate";
 import type { LabourLine } from "@/lib/commission-sheet";
 import { COMEBACK_DAYS, type ComebackJob } from "@/lib/comebacks";
+import { addisToday } from "@/lib/report-range";
+import { LEAD_DAYS, forecastStockOut, type StockForecast } from "@/lib/stock-forecast";
 import type { KnownPart, PartImportRow } from "@/lib/part-import";
 import type { JobStatus } from "@/server/validation";
 import type { Database, Enums } from "@/lib/database.types";
@@ -191,6 +193,42 @@ export async function listMechanics(activeOnly = true): Promise<MechanicDTO[]> {
 }
 
 export type PartDTO = { id: string; name: string; sku: string | null; unit: string; price: number; cost: number; reorderLevel: number; onHand: number };
+
+/**
+ * Parts that will run out within LEAD_DAYS at the pace they go onto jobs (last 90 days, reversed
+ * lines left out), keyed by item id. Thin or missing history gives no forecast; a failed read gives none.
+ */
+export async function partStockForecasts(parts: readonly { id: string; onHand: number }[]): Promise<Record<string, StockForecast>> {
+  const withStock = parts.filter((p) => p.onHand > 0);
+  if (withStock.length === 0) return {};
+  const today = addisToday();
+  const since = new Date(Date.parse(`${today}T00:00:00+03:00`) - 91 * 86_400_000).toISOString();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_parts")
+    .select("item_id, qty, created_at")
+    .is("reversed_at", null)
+    .gte("created_at", since)
+    .limit(20000);
+  if (error || !data) return {};
+  const sold = new Map<string, Map<string, number>>();
+  for (const m of data) {
+    const q = Number(m.qty);
+    if (!(q > 0) || !m.item_id) continue;
+    const day = addisToday(Date.parse(m.created_at));
+    const perItem = sold.get(m.item_id) ?? new Map<string, number>();
+    perItem.set(day, (perItem.get(day) ?? 0) + q);
+    sold.set(m.item_id, perItem);
+  }
+  const out: Record<string, StockForecast> = {};
+  for (const p of withStock) {
+    const s = sold.get(p.id);
+    if (!s) continue;
+    const f = forecastStockOut({ sold: s, onHand: p.onHand, today });
+    if (f && f.days < LEAD_DAYS) out[p.id] = f;
+  }
+  return out;
+}
 
 export async function listParts(locale: string, search?: string): Promise<PartDTO[]> {
   const supabase = await createClient();

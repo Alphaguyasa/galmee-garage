@@ -262,9 +262,11 @@
     "addManagerOnly": "Meeshaa dabaluu fi fudhachuu abbaa ykn hogganaa qofa.",
     "filter": "Agarsiisi",
     "all": "Hunda ({count})",
-    "lowFilter": "Kan xiqqaate ({count})",
-    "noneLow": "Meeshaan sadarkaa ajajaa gadi bu'e hin jiru.",
-    "reorderAt": "{level} irratti ajaji"
+    "lowFilter": "Kan bitamu ({count})",
+    "noneLow": "Meeshaan sadarkaa ajajaa gadi bu'e ykn torban lama keessatti dhumu hin jiru.",
+    "reorderAt": "{level} irratti ajaji",
+    "runsOut": "{days, plural, =0 {Har'a dhuma} one {Guyyaa # naannoo keessatti dhuma} other {Guyyaa # naannoo keessatti dhuma}}",
+    "runsOutBecause": "{onHand} hafe; dhiyeenya guyyaatti {perDay} naannoo hojii irratti oola. Tilmaama malee mirkanaa'aa miti."
   },
   "partImport": {
     "title": "Meeshaalee galchi",

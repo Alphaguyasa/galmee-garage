@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { FileUp, TriangleAlert } from "lucide-react";
+import { CalendarClock, FileUp, TriangleAlert } from "lucide-react";
 import { addItemAction, receiveStockAction } from "@/actions/garage";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { ActionForm } from "@/components/garage/action-form";
@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
-import { listParts } from "@/server/dal/garage";
+import { listParts, partStockForecasts } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
@@ -28,11 +28,19 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
     getSession(),
   ]);
   const canManage = profile.role !== "staff";
+  const forecasts = await partStockForecasts(allParts);
   const isLow = (p: { onHand: number; reorderLevel: number }) => p.onHand <= p.reorderLevel;
-  const lowCount = allParts.filter(isLow).length;
-  // The reorder list puts the biggest shortfall first.
+  const needsBuying = (p: { id: string; onHand: number; reorderLevel: number }) => isLow(p) || p.id in forecasts;
+  const lowCount = allParts.filter(needsBuying).length;
+  // The reorder list puts what runs out soonest first, then the biggest shortfall.
   const parts = lowOnly
-    ? allParts.filter(isLow).sort((a, b) => a.onHand - a.reorderLevel - (b.onHand - b.reorderLevel))
+    ? allParts
+        .filter(needsBuying)
+        .sort(
+          (a, b) =>
+            (forecasts[a.id]?.days ?? Infinity) - (forecasts[b.id]?.days ?? Infinity) ||
+            a.onHand - a.reorderLevel - (b.onHand - b.reorderLevel),
+        )
     : allParts;
   const filterHref = (lowView: boolean) => {
     const params = new URLSearchParams();
@@ -76,6 +84,7 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
         <ul>
           {parts.map((p) => {
             const low = isLow(p);
+            const forecast = forecasts[p.id];
             return (
               <li key={p.id} className="grid gap-1 border-b py-3">
                 <div className="flex items-baseline justify-between gap-3">
@@ -94,6 +103,17 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
                     </StatusBadge>
                   ) : null}
                 </p>
+                {forecast ? (
+                  <p className="grid gap-0.5 text-sm">
+                    <span className="flex items-center gap-1.5 font-semibold text-warn">
+                      <CalendarClock aria-hidden className="size-4 shrink-0" />
+                      {t("runsOut", { days: forecast.days })}
+                    </span>
+                    <span className="text-muted-foreground">
+                      {t("runsOutBecause", { onHand: forecast.onHand, perDay: (Math.round(forecast.perDay * 10) / 10).toString() })}
+                    </span>
+                  </p>
+                ) : null}
                 {canManage ? (
                   <details>
                     <summary className="cursor-pointer py-1 text-sm font-medium">{t("receive")}</summary>

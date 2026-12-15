@@ -262,9 +262,11 @@
     "addManagerOnly": "An owner or manager can add parts and receive stock.",
     "filter": "Show",
     "all": "All ({count})",
-    "lowFilter": "Low stock ({count})",
-    "noneLow": "No part is at or below its reorder level.",
-    "reorderAt": "reorder at {level}"
+    "lowFilter": "To buy ({count})",
+    "noneLow": "No part is at its reorder level or running out within two weeks.",
+    "reorderAt": "reorder at {level}",
+    "runsOut": "{days, plural, =0 {Runs out today} one {Runs out in about # day} other {Runs out in about # days}}",
+    "runsOutBecause": "{onHand} left, about {perDay} a day going onto jobs lately. Expected, not certain."
   },
   "partImport": {
     "title": "Import parts",
