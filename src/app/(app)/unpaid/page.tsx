@@ -8,12 +8,26 @@ import { JobRow } from "@/components/garage/job-row";
 import type { Locale } from "@/i18n/config";
 import { AGING_BUCKETS, agingSummary } from "@/lib/debt-aging";
 import { formatBirr } from "@/lib/money";
-import { listUnpaidJobs } from "@/server/dal/garage";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { addisToday } from "@/lib/report-range";
+import { listJobPayDates, listUnpaidJobs } from "@/server/dal/garage";
 
 export default async function UnpaidPage() {
   const locale = (await getLocale()) as Locale;
   const [t, jobs] = await Promise.all([getTranslations("unpaid"), listUnpaidJobs()]);
   const aging = agingSummary(jobs, new Date());
+  // Pay dates agreed at hand-over; without them the list is the same, only the flags are missing.
+  const payDates = await listJobPayDates(jobs.filter((j) => j.status === "delivered").map((j) => j.id)).catch(() => new Map<string, string>());
+  const today = addisToday();
+  const late = jobs.filter((j) => {
+    const due = payDates.get(j.id);
+    return due !== undefined && due < today;
+  });
+  const lateTotal = late.reduce((sum, j) => sum + j.balance, 0);
+  const lateLabel = (id: string) => {
+    const due = payDates.get(id);
+    return due !== undefined && due < today ? formatEthiopianDate(due, locale, { withEra: false }) : undefined;
+  };
   return (
     <div className="grid grid-cols-1 gap-4">
       <div className="flex items-baseline justify-between gap-3">
@@ -39,10 +53,15 @@ export default async function UnpaidPage() {
               ))}
             </dl>
           </section>
+          {late.length > 0 ? (
+            <p className="rounded-md border border-urgent/40 bg-urgent/10 p-3 text-sm font-semibold">
+              {t("lateSummary", { count: late.length, amount: formatBirr(lateTotal, locale) })}
+            </p>
+          ) : null}
           <p className="text-sm text-muted-foreground">{t("oldestFirst")}</p>
           <ListSheet>
             {aging.rows.map(({ job, days }) => (
-              <JobRow key={job.id} job={job} showOwes owedDays={days > 30 ? days : undefined} />
+              <JobRow key={job.id} job={job} showOwes owedDays={days > 30 ? days : undefined} payDueLate={lateLabel(job.id)} />
             ))}
           </ListSheet>
         </>

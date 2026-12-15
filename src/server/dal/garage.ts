@@ -122,6 +122,28 @@ export async function listUnpaidJobs(): Promise<JobDTO[]> {
   return (data as unknown as JobRow[]).map(toJob);
 }
 
+/**
+ * The pay date agreed when each job was handed over on credit (the debt row's due date), keyed
+ * by job id. Jobs handed over without a date are not in the map.
+ */
+export async function listJobPayDates(jobIds: readonly string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  if (jobIds.length === 0) return out;
+  const supabase = await createClient();
+  for (let i = 0; i < jobIds.length; i += 150) {
+    const { data, error } = await supabase
+      .from("credit_ledger")
+      .select("ref_id, due_date")
+      .eq("ref_table", "gr_job_cards")
+      .eq("type", "debt")
+      .not("due_date", "is", null)
+      .in("ref_id", jobIds.slice(i, i + 150));
+    if (error) throw error;
+    for (const r of data) if (r.ref_id && r.due_date) out.set(r.ref_id, r.due_date);
+  }
+  return out;
+}
+
 export async function getJob(id: string): Promise<JobDTO | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("gr_job_cards").select(JOB_COLUMNS).eq("id", id).maybeSingle();

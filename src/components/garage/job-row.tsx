@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
-import { CircleCheck, CircleDashed, Clock3, Hourglass, PackageSearch, Truck, Wrench, XCircle, type LucideIcon } from "lucide-react";
+import { CalendarX2, CircleCheck, CircleDashed, Clock3, Hourglass, PackageSearch, Truck, Wrench, XCircle, type LucideIcon } from "lucide-react";
 import { ListRow } from "@/components/galmee/list-row";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { Plate } from "@/components/garage/plate";
@@ -43,9 +43,23 @@ export function StatusTag({ status }: { status: JobStatus }) {
 /**
  * One job in a ListSheet: the plate first, the complaint, then car, customer and mechanic.
  * `staleDays` adds a "N days in the yard" flag (the yard board passes it for cars past the limit);
- * `owedDays` an "owed for N days" flag (the unpaid list passes it for debts older than a month).
+ * `owedDays` an "owed for N days" flag (the unpaid list passes it for debts older than a month);
+ * `payDueLate` a "was to pay by <date>" flag when the pay date agreed at hand-over has passed.
  */
-export function JobRow({ job, showOwes = false, staleDays, owedDays }: { job: JobDTO; showOwes?: boolean; staleDays?: number; owedDays?: number }) {
+export function JobRow({
+  job,
+  showOwes = false,
+  staleDays,
+  owedDays,
+  payDueLate,
+}: {
+  job: JobDTO;
+  showOwes?: boolean;
+  staleDays?: number;
+  owedDays?: number;
+  /** Already-formatted Ethiopian date. */
+  payDueLate?: string;
+}) {
   const t = useTranslations("jobs");
   const tu = useTranslations("unpaid");
   const locale = useLocale() as Locale;
@@ -64,6 +78,11 @@ export function JobRow({ job, showOwes = false, staleDays, owedDays }: { job: Jo
           {staleDays !== undefined ? (
             <StatusBadge tone="warn" icon={Hourglass} className="justify-self-start">
               {t("daysInYard", { days: staleDays })}
+            </StatusBadge>
+          ) : null}
+          {payDueLate !== undefined ? (
+            <StatusBadge tone="urgent" icon={CalendarX2} className="max-w-full justify-self-start whitespace-normal">
+              {tu("payDueLate", { date: payDueLate })}
             </StatusBadge>
           ) : null}
           {owedDays !== undefined ? (

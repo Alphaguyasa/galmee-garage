@@ -240,7 +240,9 @@
     "age_over_90": "Over 90 days",
     "ageCount": "{count, plural, =0 {none} one {1 job} other {# jobs}}",
     "oldestFirst": "Oldest debt first.",
-    "owedDays": "Owed for {days} days"
+    "owedDays": "Owed for {days} days",
+    "payDueLate": "Was to pay by {date}",
+    "lateSummary": "{count, plural, one {1 job is past the pay date agreed at hand-over: {amount}.} other {# jobs are past the pay date agreed at hand-over: {amount}.}}"
   },
   "partsPage": {
     "title": "Parts",
