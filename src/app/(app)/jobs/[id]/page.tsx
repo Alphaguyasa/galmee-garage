@@ -29,7 +29,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
-import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listCommonLabour, listMechanics, listParts } from "@/server/dal/garage";
+import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listCommonLabour, listMechanics, listParts, previousReading } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { getStatusLinkToken } from "@/server/dal/status-link";
 import { uuidParam, type JobStatus } from "@/server/validation";
@@ -84,6 +84,9 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     previous,
   );
   const tBack = await getTranslations("comeback");
+  // A reading below the car's last one is usually a typo (or a changed dashboard): say so on the card.
+  const earlier = job.odometerKm != null ? await previousReading(job.vehicle.id, job.openedAt).catch(() => null) : null;
+  const kmBelowEarlier = earlier && job.odometerKm != null && job.odometerKm < earlier.km ? earlier : null;
   const linkUrl = linkToken ? `${await requestOrigin()}/s/${linkToken}` : null;
   const linkOpen = job.status !== "cancelled" && !(job.status === "delivered" && !linkToken);
   const tNew = await getTranslations("newJob");
@@ -123,6 +126,15 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           ) : null}
         </p>
       </header>
+
+      {kmBelowEarlier ? (
+        <p role="note" className="rounded-md border border-warning/50 bg-warning/10 p-3 text-sm md:max-w-xl">
+          {t("kmBelowEarlier", { km: (job.odometerKm ?? 0).toLocaleString("en-US"), earlier: kmBelowEarlier.km.toLocaleString("en-US") })}{" "}
+          <Link href={`/jobs/${kmBelowEarlier.id}`} className="underline underline-offset-4">
+            {tJobs("jobNo", { no: kmBelowEarlier.jobNo })}
+          </Link>
+        </p>
+      ) : null}
 
       {comeback ? (
         <aside className="flex gap-3 rounded-md border border-warning/50 bg-warning/10 p-3 text-sm md:max-w-xl">

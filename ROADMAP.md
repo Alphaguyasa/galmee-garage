@@ -70,6 +70,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M2: Galmee Garage features
 
 - [x] Job card (vehicle, plate, complaint, mechanic, parts, labour)
+- [x] Job card warns when its odometer reading is below the car's earlier reading (usually a typo), with a link to that job
 - [x] Adding labour suggests the garage's usual lines (used twice or more, most used first) and fills the amount charged last time; it can still be changed
 - [x] Vehicle history by plate
 - [x] Search box on the home screen also finds a job by the number on its paper ticket

@@ -193,7 +193,8 @@
     "invoiceOdometer": "ኪሎሜትር: {km} ኪሜ",
     "invoiceFooter": "እናመሰግናለን። በሰላም ይንዱ።",
     "printInvoice": "ደረሰኝ አትም",
-    "invoice": "ደረሰኝ"
+    "invoice": "ደረሰኝ",
+    "kmBelowEarlier": "ኪሎሜትሩ {km} ኪሜ ከዚህ መኪና ቀዳሚ ንባብ {earlier} ኪሜ ያንሳል። ቁጥሩን በሥራ ዝርዝሮች ውስጥ ያረጋግጡ። ቀዳሚው ንባብ፦"
   },
   "margin": {
     "loss": "ከመግዣ ዋጋ በታች (አንዱ {cost})",

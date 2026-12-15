@@ -193,7 +193,8 @@
     "invoiceOdometer": "Kiiloomeetira: {km} km",
     "invoiceFooter": "Galatoomaa. Nagaan oofaa.",
     "printInvoice": "Nagahee maxxansi",
-    "invoice": "Nagahee"
+    "invoice": "Nagahee",
+    "kmBelowEarlier": "Kiiloomeetirri km {km} dubbisa konkolaataa kanaa duraa km {earlier} gadi. Lakkoofsa bal'ina hojii jalatti mirkaneeffadhaa. Dubbisa duraa:"
   },
   "margin": {
     "loss": "Gatii bittaa gadi (tokkoon {cost})",

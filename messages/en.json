@@ -193,7 +193,8 @@
     "invoiceOdometer": "Odometer: {km} km",
     "invoiceFooter": "Thank you. Drive safely.",
     "printInvoice": "Print invoice",
-    "invoice": "Invoice"
+    "invoice": "Invoice",
+    "kmBelowEarlier": "Odometer {km} km is below this car's earlier reading of {earlier} km. Check the number under Job details. Earlier reading:"
   },
   "margin": {
     "loss": "Below cost ({cost} each)",

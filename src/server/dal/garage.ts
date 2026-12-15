@@ -550,6 +550,23 @@ export async function lastHandOver(vehicleId: string, beforeIso: string): Promis
   return (data as unknown as ComebackRow[]).map(toComebackJob);
 }
 
+/** The car's newest odometer reading on a job opened before `beforeIso` (cancelled jobs left out). */
+export async function previousReading(vehicleId: string, beforeIso: string): Promise<{ id: string; jobNo: number; km: number } | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_cards")
+    .select("id, job_no, odometer_km")
+    .eq("vehicle_id", vehicleId)
+    .neq("status", "cancelled")
+    .not("odometer_km", "is", null)
+    .lt("opened_at", beforeIso)
+    .order("opened_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  return data && data.odometer_km != null ? { id: data.id, jobNo: data.job_no, km: data.odometer_km } : null;
+}
+
 /**
  * Jobs needed for the comeback report of [fromTs, toTs): opened before the end and opened or
  * handed over in the period or the COMEBACK_DAYS before it. Cancelled jobs are left out.
