@@ -653,12 +653,15 @@
     "hint": "Konkolaattota erga kennamanii guyyaa 30 keessatti deebi'an. Yeroo baay'ee rakkoo duraaniiti; osoo irra deebitanii hin kaffalchiisin mirkaneeffadhaa.",
     "none": "Yeroo kana keessa konkolaataan guyyaa 30 keessatti deebi'e hin jiru.",
     "back": "{days, plural, =0 {guyyuma sana} one {guyyaa # booda} other {guyyaa # booda}}",
-    "earlier": "Kan duraa: {job}",
     "mechanic": "Makaanikii",
     "handedOver": "Kan kennaman",
     "comebacks": "Kan deebi'an",
-    "rate": "Sadarkaa",
     "noMechanic": "Makaanikii malee",
-    "link": "Konkolaattota deebi'an"
+    "link": "Konkolaattota deebi'an: erga kennamanii guyyaa 30 keessatti, makaanikiidhaan",
+    "jobCol": "Kan deebi'e",
+    "earlierCol": "Hojii duraa",
+    "gapCol": "Deebi'e",
+    "mechanicHint": "Konkolaattota makaanikiin tokkoon tokkoon yeroo kana keessa kenne, fi konkolaattota inni dura irratti hojjete keessaa kan yeroo kana deebi'an.",
+    "plateCol": "Gabatee"
   }
 }

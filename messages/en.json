@@ -653,12 +653,15 @@
     "hint": "Cars back within 30 days of a hand-over. Often the same fault; check before charging again.",
     "none": "No car came back within 30 days in this period.",
     "back": "{days, plural, =0 {same day} one {after # day} other {after # days}}",
-    "earlier": "Earlier: {job}",
     "mechanic": "Mechanic",
     "handedOver": "Handed over",
     "comebacks": "Came back",
-    "rate": "Rate",
     "noMechanic": "No mechanic",
-    "link": "Comebacks"
+    "link": "Comebacks: cars back within 30 days of a hand-over, per mechanic",
+    "jobCol": "Came back",
+    "earlierCol": "Earlier job",
+    "gapCol": "Back",
+    "mechanicHint": "Cars each mechanic handed over in the period, and comebacks in the period on cars they worked on before.",
+    "plateCol": "Plate"
   }
 }
