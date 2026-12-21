@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { dailyReport, getJobByNo, listOpenJobs, searchVehicles } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { plateParam } from "@/server/validation";
+import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 const DEMO_TENANT = "Galmee Garage Demo";
 
@@ -197,6 +198,8 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
           {t("newJob")}
         </Link>
       </div>
+      {/* On a phone the header has no room: the screen theme sits at the end of home (the side bar has it on wide screens). */}
+      <ThemeSetting className="md:hidden" />
     </div>
   );
 }
