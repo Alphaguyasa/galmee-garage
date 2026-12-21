@@ -17,7 +17,8 @@
     "offlineBody": "Galmeen ofumaan deebi'ee wal qunnama.",
     "retry": "Irra deebi'ii yaali",
     "today": "Har'a",
-    "skipToContent": "Gara qabiyyeetti darbi"
+    "skipToContent": "Gara qabiyyeetti darbi",
+    "dayFrom": "{date} ykn sana booda filadhu."
   },
   "auth": {
     "loginTitle": "Seeni",

@@ -17,7 +17,8 @@
     "offlineBody": "ገልሜ በራሱ እንደገና ይገናኛል።",
     "retry": "እንደገና ይሞክሩ",
     "today": "ዛሬ",
-    "skipToContent": "ወደ ይዘቱ ይዝለሉ"
+    "skipToContent": "ወደ ይዘቱ ይዝለሉ",
+    "dayFrom": "{date} ወይም ከዚያ በኋላ ይምረጡ።"
   },
   "auth": {
     "loginTitle": "ይግቡ",

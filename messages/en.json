@@ -17,7 +17,8 @@
     "offlineBody": "Galmee will reconnect automatically.",
     "retry": "Try again",
     "today": "Today",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "dayFrom": "Pick {date} or later."
   },
   "auth": {
     "loginTitle": "Log in",

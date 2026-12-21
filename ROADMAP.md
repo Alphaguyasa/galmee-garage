@@ -2,6 +2,10 @@
 
 Build order: M-next first, then M-after, then the remaining open items below.
 
+## M-polish: everyday details
+
+- [x] The pay-back day on a job left on credit is picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box
+
 ## M-next: Tier 1 close-out
 
 - [x] Job invoice/receipt layout (parts and labour lines, 80 mm)
