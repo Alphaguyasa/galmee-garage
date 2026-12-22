@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Plate } from "@/components/garage/plate";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { SendServiceReminders } from "@/components/garage/send-service-reminders";
 import { nextServiceText } from "@/components/garage/service-plan";
 import { ServiceStateTag } from "@/components/garage/service-state-tag";
@@ -77,7 +78,7 @@ export default async function ServiceDuePage() {
                 {kmMonths === 0 && state !== "due" && p.phone && kmNow !== null ? (
                   <a
                     href={smsHref(p.phone, t("kmSms", { garage: tenant.name, name: p.customerName ?? "", plate: p.plate, km: kmNow.toLocaleString("en-US") }))}
-                    className={`${buttonVariants({ variant: "outline", size: "lg" })} justify-self-start bg-card`}
+                    className={cn(buttonVariants({ variant: "outline", size: "lg" }), "justify-self-start bg-card")}
                   >
                     <MessageSquareText aria-hidden />
                     {t("kmSmsButton")}

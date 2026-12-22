@@ -6,6 +6,7 @@ import { StatusTag } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
 import { ServicePlanSection } from "@/components/garage/service-plan";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
@@ -67,7 +68,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
       ) : null}
 
       {jobs.some((j) => j.status === "delivered") ? (
-        <Link href={`/vehicles/${vehicle.id}/history`} className={`${buttonVariants({ variant: "outline", size: "lg" })} bg-card md:max-w-sm`}>
+        <Link href={`/vehicles/${vehicle.id}/history`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card md:max-w-sm")}>
           <Printer aria-hidden />
           {tHistory("link")}
         </Link>

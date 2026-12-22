@@ -23,6 +23,7 @@ import { LabourFields } from "@/components/garage/labour-fields";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { StatusLinkShare } from "@/components/garage/status-link-share";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
@@ -179,27 +180,27 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         ) : null}
       </section>
 
-      <Link href={`/jobs/${job.id}/invoice`} className={`${buttonVariants({ variant: "outline", size: "lg" })} md:max-w-sm`}>
+      <Link href={`/jobs/${job.id}/invoice`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
         <Printer aria-hidden />
         {t("printInvoice")}
       </Link>
 
       {job.status === "open" || job.status === "in_progress" || job.status === "waiting_parts" ? (
-        <Link href={`/jobs/${job.id}/estimate`} className={`${buttonVariants({ variant: "outline", size: "lg" })} md:max-w-sm`}>
+        <Link href={`/jobs/${job.id}/estimate`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
           <FileSignature aria-hidden />
           {tWork("estimateLink")}
         </Link>
       ) : null}
 
       {job.status !== "delivered" ? (
-        <Link href={`/jobs/${job.id}/worksheet`} className={`${buttonVariants({ variant: "outline", size: "lg" })} md:max-w-sm`}>
+        <Link href={`/jobs/${job.id}/worksheet`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
           <ClipboardList aria-hidden />
           {tWork("link")}
         </Link>
       ) : null}
 
       {job.status === "ready" || job.status === "delivered" ? (
-        <Link href={`/jobs/${job.id}/sticker`} className={`${buttonVariants({ variant: "outline", size: "lg" })} md:max-w-sm`}>
+        <Link href={`/jobs/${job.id}/sticker`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
           <CalendarClock aria-hidden />
           {tSticker("link")}
         </Link>

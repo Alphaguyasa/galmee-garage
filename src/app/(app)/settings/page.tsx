@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { addMechanicAction, setMechanicActiveAction } from "@/actions/garage";
 import { ActionForm } from "@/components/garage/action-form";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { listMechanics } from "@/server/dal/garage";
@@ -23,15 +24,15 @@ export default async function SettingsPage() {
   return (
     <div className="grid max-w-md gap-5">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
-      <Link href="/reports" className={`${buttonVariants({ variant: "outline", size: "lg" })} h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal`}>
+      <Link href="/reports" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
         <BarChart3 aria-hidden />
         {tReports("link")}
       </Link>
-      <Link href="/vehicles/service" className={`${buttonVariants({ variant: "outline", size: "lg" })} h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal`}>
+      <Link href="/vehicles/service" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
         <CalendarClock aria-hidden />
         {tService("listLink")}
       </Link>
-      <Link href="/staff" className={`${buttonVariants({ variant: "outline", size: "lg" })} h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal`}>
+      <Link href="/staff" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
         <Users aria-hidden />
         {t("staffLink")}
       </Link>
