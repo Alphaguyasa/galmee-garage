@@ -19,6 +19,7 @@ import { ApprovalsSection } from "@/components/garage/approvals-section";
 import { DateField, SelectField } from "@/components/garage/fields";
 import { StatusTag } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
+import { JobPhotos } from "@/components/garage/job-photos";
 import { JobPaymentForm } from "@/components/garage/job-payment-form";
 import { LabourFields } from "@/components/garage/labour-fields";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
@@ -38,7 +39,9 @@ import { listApprovals } from "@/server/dal/approvals";
 import { listBays, listJobBookings } from "@/server/dal/bays";
 import { clockLabel, minutesOn } from "@/lib/bays";
 import { addisDay } from "@/lib/galmee/eth-calendar";
+import { listJobPhotos } from "@/server/dal/photos";
 import { getSession } from "@/server/dal/session";
+import { stageFor } from "@/lib/job-photos";
 import { getStatusLinkToken } from "@/server/dal/status-link";
 import { uuidParam, type JobStatus } from "@/server/validation";
 
@@ -69,7 +72,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [job, lines, mechanics, parts, { profile, tenant }, t, tBays, linkToken, tLink, commonLabour, approvals] = await Promise.all([
+  const [job, lines, mechanics, parts, { profile, tenant }, t, tBays, linkToken, tLink, commonLabour, approvals, photos] = await Promise.all([
     getJob(id),
     getJobLines(id, locale),
     listMechanics(),
@@ -82,6 +85,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     // Suggestions only; without them the form works as before.
     listCommonLabour().catch(() => []),
     listApprovals(id),
+    listJobPhotos(id),
   ]);
   if (!job) notFound();
   // The notes below hang on small look-ups that run together; a failing one only hides its note,
@@ -279,6 +283,15 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           )}
         </section>
       ) : null}
+
+      <JobPhotos
+        jobId={job.id}
+        tenantId={tenant.id}
+        photos={photos}
+        open={open}
+        canRemove={canManage && open && job.paidTotal === 0}
+        firstStage={stageFor(job.status)}
+      />
 
       <ApprovalsSection jobId={job.id} approvals={approvals} lines={lines} open={open} canManage={canManage} locale={locale} />
 

@@ -844,5 +844,24 @@
     "save": "Save the answer",
     "invoiceTitle": "Extra work agreed",
     "invoiceLine": "{body}: {amount} agreed ({note}, {date})"
+  },
+  "photos": {
+    "title": "Photos of the car",
+    "hint": "Take one of every scratch and dent when the car comes in. Later nobody has to argue about it.",
+    "before": "Before",
+    "during": "During the work",
+    "after": "After",
+    "photoName": "{stage}, photo {no}",
+    "noLink": "The photo could not be opened. Refresh the page.",
+    "remove": "Remove photo",
+    "refusedClosed": "A photo on this phone was not added: the job is closed.",
+    "refusedFull": "A photo on this phone was not added: this job already has 12 photos.",
+    "refusedOther": "A photo on this phone was not added. Try again.",
+    "sendAgain": "Try again",
+    "forget": "Delete it from this phone",
+    "full": "This job has {max} photos, that is the most.",
+    "stage": "When was it taken?",
+    "note": "What does it show? (optional)",
+    "notePlaceholder": "Scratch on the left door"
   }
 }

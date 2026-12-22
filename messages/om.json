@@ -844,5 +844,24 @@
     "save": "Deebii galmeessi",
     "invoiceTitle": "Hojii dabalataa walii galame",
     "invoiceLine": "{body}: {amount} walii galame ({note}, {date})"
+  },
+  "photos": {
+    "title": "Suuraa konkolaataa",
+    "hint": "Yeroo konkolaataan galu suuraa mancaatii fi tarsa'ii hundaa kaasaa. Booda falmiin hin jiraatu.",
+    "before": "Hojii dura",
+    "during": "Yeroo hojii",
+    "after": "Hojii booda",
+    "photoName": "{stage}, suuraa {no}",
+    "noLink": "Suuraan banamuu hin dandeenye. Fuula haaromsi.",
+    "remove": "Suuraa balleessi",
+    "refusedClosed": "Suuraan bilbila kana irra jiru tokko hin galle: hojiin cufameera.",
+    "refusedFull": "Suuraan bilbila kana irra jiru tokko hin galle: hojiin kun duraan suuraa 12 qaba.",
+    "refusedOther": "Suuraan bilbila kana irra jiru tokko hin galle. Irra deebi'ii yaali.",
+    "sendAgain": "Irra deebi'i yaali",
+    "forget": "Bilbila irraa haqi",
+    "full": "Hojiin kun suuraa {max} qaba; kana caaluu hin danda'u.",
+    "stage": "Yoom kaafame?",
+    "note": "Maal agarsiisa? (dirqama miti)",
+    "notePlaceholder": "Tarsa'ii balbala bitaa irra"
   }
 }
