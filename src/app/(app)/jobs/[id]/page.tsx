@@ -41,6 +41,7 @@ import { clockLabel, minutesOn } from "@/lib/bays";
 import { addisDay } from "@/lib/galmee/eth-calendar";
 import { listJobPhotos } from "@/server/dal/photos";
 import { getSession } from "@/server/dal/session";
+import { agreed, isOnJob } from "@/lib/approvals";
 import { stageFor } from "@/lib/job-photos";
 import { getStatusLinkToken } from "@/server/dal/status-link";
 import { uuidParam, type JobStatus } from "@/server/validation";
@@ -90,7 +91,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   if (!job) notFound();
   // The notes below hang on small look-ups that run together; a failing one only hides its note,
   // the job card itself must always open.
-  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady] = await Promise.all([
+  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, tApprovals] = await Promise.all([
     job.status === "cancelled" ? Promise.resolve([]) : lastHandOver(job.vehicle.id, job.openedAt).catch(() => []),
     // A reading below the car's last one is usually a typo (or a changed dashboard).
     job.odometerKm != null ? previousReading(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
@@ -102,6 +103,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     getTranslations("worksheet"),
     linkToken ? requestOrigin() : Promise.resolve(""),
     getTranslations("readyMessage"),
+    getTranslations("approvals"),
   ]);
   const comeback = findComeback<ComebackJobDTO>(
     {
@@ -120,6 +122,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const [bays, bookings] = open ? await Promise.all([listBays(false), listJobBookings(job.id)]) : [[], []];
   const vehicleName = [job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ");
   const nextSteps = NEXT[job.status];
+  const notCharged = agreed(approvals).filter((a) => !isOnJob(a, lines));
 
   return (
     <div className="grid grid-cols-1 gap-6">
@@ -436,6 +439,11 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
       {nextSteps.length > 0 ? (
         <section className="grid gap-3">
           <h2 className="text-lg font-semibold">{t("next")}</h2>
+          {notCharged.length > 0 ? (
+            <p role="note" className="rounded-md border border-warning/50 bg-warning/10 p-3 text-sm break-words md:max-w-xl">
+              {tApprovals("missing", { amount: formatBirr(notCharged.reduce((sum, a) => sum + a.amount, 0), locale), work: notCharged.map((a) => a.body).join(", ") })}
+            </p>
+          ) : null}
           {nextSteps.includes("ready") ? <p className="text-sm text-muted-foreground">{t("readyNote")}</p> : null}
           {nextSteps.includes("delivered") && job.balance > 0 ? <p className="text-sm text-muted-foreground">{t("creditNote")}</p> : null}
           <div className="grid gap-3">

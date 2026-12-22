@@ -843,7 +843,8 @@
     "notePlaceholder": "Saaraa, bilbilaan",
     "save": "Deebii galmeessi",
     "invoiceTitle": "Hojii dabalataa walii galame",
-    "invoiceLine": "{body}: {amount} walii galame ({note}, {date})"
+    "invoiceLine": "{body}: {amount} walii galame ({note}, {date})",
+    "missing": "Hojiin dabalataa {amount} maamilli itti walii gale ammaaf hojii irra hin jiru: {work}. Olitti hojii irra kaa'i, yoo ta'uu baate hin kaffalamu."
   },
   "photos": {
     "title": "Suuraa konkolaataa",
@@ -863,5 +864,21 @@
     "stage": "Yoom kaafame?",
     "note": "Maal agarsiisa? (dirqama miti)",
     "notePlaceholder": "Tarsa'ii balbala bitaa irra"
+  },
+  "quiet": {
+    "link": "Konkolaattota turan",
+    "title": "Konkolaattota erga dhufanii turan",
+    "hint": "Konkolaattota dhufaa turanii dhaaban: yeroo baratame dachaa lama kan darbe, ykn walakkaa waggaa kan guutan. Kan baay'ee kaffalan dursu. Guyyaa hojiin qabbanaa'e bilbiluun muraasa ni deebisa.",
+    "none": "Konkolaataan ture hin jiru.",
+    "count": "{count, plural, =1 {Konkolaataa 1} other {Konkolaattota #}}",
+    "countShown": "Konkolaattota {total}, {shown} jalqabaa ni mul'atu",
+    "open": "konkolaataa bani",
+    "last": "Kan dhumaa {date}, guyyaa {days} dura.",
+    "visits": "{count, plural, =1 {Si'a 1 dhufe.} other {Si'a # dhufe.}}",
+    "usual": "Si'a {count} dhufe, yeroo baay'ee guyyaa {days} keessatti.",
+    "call": "Bilbili",
+    "write": "SMS",
+    "noPhone": "Bilbilli abbaa hin jiru.",
+    "sms": "{garage}: Akkam {name}, konkolaataa keessan {plate} erga arginee tureera. Akka isa ilaallu barbaadduu? Nuuf bilbilaa ykn kottaa. Galatoomaa."
   }
 }

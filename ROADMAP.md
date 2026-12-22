@@ -53,6 +53,8 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Before, during and after photos on the job card: made small on the phone, kept there until the network is back, at most 12, removed by the owner or manager only while no money was taken
 - [x] Buying cost kept on each part line when it goes on the job, and corrected by the owner or manager for a part bought outside; the job card, the margin report and the full export use it (older lines show the part's cost today)
 
+- [x] Agreed work that is not on the job yet is named, with its amount, before the car is marked ready or handed over
+- [x] Cars not seen lately (owner and manager): cars past twice their usual time between visits or half a year, best customers first, with call and a ready SMS
 - [x] Cash of the day: what each person took in and how it was paid, to hand the money over in the evening and sign; owner and manager see everyone, staff their own; any earlier day, printable
 - [x] Subscription page: plan, what was paid until when, how to pay, and a note on every screen before a payment is due
 

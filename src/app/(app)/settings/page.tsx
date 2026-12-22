@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BarChart3, CalendarClock, CreditCard, FileUp, Users, Warehouse } from "lucide-react";
+import { BarChart3, CalendarClock, CarFront, CreditCard, FileUp, Users, Warehouse } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { addMechanicAction, resetDemoAction, setMechanicActiveAction } from "@/actions/garage";
 import { addBayAction, setBayActiveAction } from "@/actions/bays";
@@ -18,7 +18,7 @@ import { getSession } from "@/server/dal/session";
 export default async function SettingsPage() {
   const { profile, tenant } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const [t, tReports, tService, tImport, tBays, mechanics, bays, locale] = await Promise.all([
+  const [t, tReports, tService, tImport, tBays, mechanics, bays, locale, tQuiet] = await Promise.all([
     getTranslations("settings"),
     getTranslations("reports"),
     getTranslations("service"),
@@ -27,6 +27,7 @@ export default async function SettingsPage() {
     listMechanics(false),
     listBays(false),
     getLocale(),
+    getTranslations("quiet"),
   ]);
 
   return (
@@ -39,6 +40,10 @@ export default async function SettingsPage() {
       <Link href="/vehicles/service" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
         <CalendarClock aria-hidden />
         {tService("listLink")}
+      </Link>
+      <Link href="/vehicles/quiet" prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
+        <CarFront aria-hidden />
+        {tQuiet("link")}
       </Link>
       <Link href="/staff" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
         <Users aria-hidden />

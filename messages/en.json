@@ -843,7 +843,8 @@
     "notePlaceholder": "Sara, by phone",
     "save": "Save the answer",
     "invoiceTitle": "Extra work agreed",
-    "invoiceLine": "{body}: {amount} agreed ({note}, {date})"
+    "invoiceLine": "{body}: {amount} agreed ({note}, {date})",
+    "missing": "The customer agreed to {amount} of extra work that is not on the job yet: {work}. Put it on the job above, or it will not be charged."
   },
   "photos": {
     "title": "Photos of the car",
@@ -863,5 +864,21 @@
     "stage": "When was it taken?",
     "note": "What does it show? (optional)",
     "notePlaceholder": "Scratch on the left door"
+  },
+  "quiet": {
+    "link": "Cars not seen lately",
+    "title": "Cars not seen lately",
+    "hint": "Cars that used to come and stopped: past twice their usual time between visits, or past half a year. Those who spent most with you come first. A call on a slow day brings some of them back.",
+    "none": "No car has gone quiet.",
+    "count": "{count, plural, =1 {1 car} other {# cars}}",
+    "countShown": "{total} cars, the first {shown} are shown",
+    "open": "open the car",
+    "last": "Last here {date}, {days} days ago.",
+    "visits": "{count, plural, =1 {1 visit.} other {# visits.}}",
+    "usual": "{count} visits, usually every {days} days.",
+    "call": "Call",
+    "write": "SMS",
+    "noPhone": "No phone number for the owner.",
+    "sms": "{garage}: Hello {name}, it has been a while since we saw your car {plate}. Would you like us to check it? Call us or come by. Thank you."
   }
 }
