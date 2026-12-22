@@ -15,7 +15,7 @@ export const DAY_MINUTES = 1440;
 export const clock = (minutes: number) => `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
 
 const PART_OF_DAY = {
-  am: ["ሌሊት", "ጠዋት", "ከሰዓት", "ማታ"],
+  am: ["ሌሊት", "ጠዋት", "ከሰዓት", "ምሽት"],
   om: ["halkan", "ganama", "waaree booda", "galgala"],
 } as const;
 

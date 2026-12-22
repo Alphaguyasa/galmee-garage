@@ -9,7 +9,7 @@ describe("clocks", () => {
     expect(ethClock(6 * 60, "am")).toBe("12:00 ጠዋት");
     expect(ethClock(9 * 60, "am")).toBe("3:00 ጠዋት");
     expect(ethClock(12 * 60 + 30, "om")).toBe("6:30 waaree booda");
-    expect(ethClock(19 * 60, "am")).toBe("1:00 ማታ");
+    expect(ethClock(19 * 60, "am")).toBe("1:00 ምሽት");
     expect(ethClock(0, "om")).toBe("6:00 halkan");
     expect(ethClock(1440, "om")).toBe("6:00 halkan");
   });

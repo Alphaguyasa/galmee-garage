@@ -119,6 +119,8 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Job invoice as a text message from the invoice screen: car, km, parts and labour lines (long jobs summarised), totals and balance; sent by SMS to the customer's number, shared to Telegram, or copied
 - [x] Data import from Excel/CSV: parts list (name, code, unit, price, cost, reorder level, opening stock; header in English, Amharic or Afaan Oromo; parts already in the list are skipped)
 - [x] Data import from Excel/CSV: cars and their owners
+- [x] Lifts and bays: added in Setup, booked by the hour for a car or other work, free time per bay, no double booking; bookings shown on the job card
+- [x] Demo garage reset to its starting state from Setup (owner of the demo garage only)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps

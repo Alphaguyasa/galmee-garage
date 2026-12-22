@@ -28,7 +28,7 @@ export default async function SettingsPage() {
   ]);
 
   return (
-    <div className="grid max-w-md gap-5">
+    <div className="grid max-w-md grid-cols-1 gap-5">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
       <Link href="/reports" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
         <BarChart3 aria-hidden />
@@ -47,7 +47,7 @@ export default async function SettingsPage() {
         {tImport("link")}
       </Link>
       {profile.role === "owner" && tenant.name === DEMO_TENANT ? (
-        <section className="grid gap-2 rounded-md border bg-card p-4">
+        <section className="grid grid-cols-1 gap-2 rounded-md border bg-card p-4">
           <h2 className="text-lg font-semibold">{t("resetTitle")}</h2>
           <p className="text-sm text-muted-foreground">{t("resetHint")}</p>
           <details>

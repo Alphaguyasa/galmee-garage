@@ -342,7 +342,7 @@
     "resetTitle": "Demo garage",
     "resetHint": "Puts the demo garage back to its starting state: cars, jobs, parts and money. Everything typed into it is removed. Staff accounts stay.",
     "reset": "Reset the demo",
-    "resetConfirm": "Yes, remove everything and start again",
+    "resetConfirm": "Yes, remove everything",
     "resetDone": "The demo is back to its starting state."
   },
   "customers": {
