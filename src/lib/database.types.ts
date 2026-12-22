@@ -132,6 +132,130 @@ export type Database = {
           },
         ]
       }
+      billing_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          id: string
+          method: string
+          months: number
+          note: string | null
+          reference: string
+          status: string
+          submitted_by: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          method?: string
+          months: number
+          note?: string | null
+          reference: string
+          status?: string
+          submitted_by: string
+          tenant_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          method?: string
+          months?: number
+          note?: string | null
+          reference?: string
+          status?: string
+          submitted_by?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cf_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cl_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "wh_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+        ]
+      }
       bookings: {
         Row: {
           created_at: string
@@ -611,6 +735,166 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "wh_owner_summary"
             referencedColumns: ["tenant_id"]
+          },
+        ]
+      }
+      gr_approvals: {
+        Row: {
+          amount: number
+          body: string
+          cancelled_at: string | null
+          cancelled_by: string | null
+          client_ref: string | null
+          created_at: string
+          created_by: string | null
+          created_by_name: string | null
+          decided_at: string | null
+          id: string
+          job_id: string
+          labour_id: string | null
+          mode: string
+          note: string | null
+          part_id: string | null
+          status: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          body: string
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string | null
+          created_by_name?: string | null
+          decided_at?: string | null
+          id?: string
+          job_id: string
+          labour_id?: string | null
+          mode?: string
+          note?: string | null
+          part_id?: string | null
+          status: string
+          tenant_id?: string
+        }
+        Update: {
+          amount?: number
+          body?: string
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string | null
+          created_by_name?: string | null
+          decided_at?: string | null
+          id?: string
+          job_id?: string
+          labour_id?: string | null
+          mode?: string
+          note?: string | null
+          part_id?: string | null
+          status?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gr_approvals_labour_id_fkey"
+            columns: ["labour_id"]
+            isOneToOne: false
+            referencedRelation: "gr_job_labour"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_part_id_fkey"
+            columns: ["part_id"]
+            isOneToOne: false
+            referencedRelation: "gr_job_parts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cf_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cl_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "wh_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_approvals_tenant_id_job_id_fkey"
+            columns: ["tenant_id", "job_id"]
+            isOneToOne: false
+            referencedRelation: "gr_job_cards"
+            referencedColumns: ["tenant_id", "id"]
           },
         ]
       }
@@ -1169,6 +1453,8 @@ export type Database = {
       gr_job_parts: {
         Row: {
           client_ref: string | null
+          cost_set_at: string | null
+          cost_set_by: string | null
           created_at: string
           created_by: string | null
           id: string
@@ -1179,11 +1465,14 @@ export type Database = {
           reversed_at: string | null
           reversed_by: string | null
           tenant_id: string
+          unit_cost: number | null
           unit_price: number
         }
         ComputedFields: never
         Insert: {
           client_ref?: string | null
+          cost_set_at?: string | null
+          cost_set_by?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -1194,10 +1483,13 @@ export type Database = {
           reversed_at?: string | null
           reversed_by?: string | null
           tenant_id?: string
+          unit_cost?: number | null
           unit_price: number
         }
         Update: {
           client_ref?: string | null
+          cost_set_at?: string | null
+          cost_set_by?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -1208,6 +1500,7 @@ export type Database = {
           reversed_at?: string | null
           reversed_by?: string | null
           tenant_id?: string
+          unit_cost?: number | null
           unit_price?: number
         }
         Relationships: [
@@ -1440,6 +1733,131 @@ export type Database = {
           },
           {
             foreignKeyName: "gr_job_payments_tenant_id_job_id_fkey"
+            columns: ["tenant_id", "job_id"]
+            isOneToOne: false
+            referencedRelation: "gr_job_cards"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
+      gr_job_photos: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          deleted_by: string | null
+          id: string
+          job_id: string
+          note: string | null
+          path: string
+          stage: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          id?: string
+          job_id: string
+          note?: string | null
+          path: string
+          stage: string
+          tenant_id?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          deleted_by?: string | null
+          id?: string
+          job_id?: string
+          note?: string | null
+          path?: string
+          stage?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cf_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cl_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "wh_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_photos_tenant_id_job_id_fkey"
             columns: ["tenant_id", "job_id"]
             isOneToOne: false
             referencedRelation: "gr_job_cards"
@@ -2078,7 +2496,9 @@ export type Database = {
           created_at: string
           folded_into: string | null
           id: string
+          kind: string
           last_error: string | null
+          payload: Json | null
           persona: string | null
           retry_at: string | null
           sent_at: string | null
@@ -2096,7 +2516,9 @@ export type Database = {
           created_at?: string
           folded_into?: string | null
           id?: string
+          kind?: string
           last_error?: string | null
+          payload?: Json | null
           persona?: string | null
           retry_at?: string | null
           sent_at?: string | null
@@ -2113,7 +2535,9 @@ export type Database = {
           created_at?: string
           folded_into?: string | null
           id?: string
+          kind?: string
           last_error?: string | null
+          payload?: Json | null
           persona?: string | null
           retry_at?: string | null
           sent_at?: string | null
@@ -3485,6 +3909,24 @@ export type Database = {
         Args: { p_batch: string; p_new_qty: number; p_reason: string }
         Returns: undefined
       }
+      billing_decide_payment: {
+        Args: { p_approve: boolean; p_id: string; p_note?: string }
+        Returns: string
+      }
+      billing_status: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          days_left: number
+          grace_days: number
+          paid_until: string
+          plan: string
+          status: string
+        }[]
+      }
+      billing_submit_payment: {
+        Args: { p_amount: number; p_months: number; p_reference: string }
+        Returns: string
+      }
       create_tenant: {
         Args: {
           p_full_name: string
@@ -3492,6 +3934,15 @@ export type Database = {
           p_name: string
           p_phone: string
           p_vertical: Database["public"]["Enums"]["vertical"]
+        }
+        Returns: string
+      }
+      gr_add_job_photo: {
+        Args: {
+          p_job: string
+          p_note?: string
+          p_path: string
+          p_stage: string
         }
         Returns: string
       }
@@ -3525,6 +3976,7 @@ export type Database = {
         }
         Returns: string
       }
+      gr_cancel_approval: { Args: { p_approval: string }; Returns: undefined }
       gr_cancel_bay_booking: { Args: { p_id: string }; Returns: undefined }
       gr_daily_report: {
         Args: { p_from: string; p_to: string }
@@ -3536,6 +3988,7 @@ export type Database = {
           parts: number
         }[]
       }
+      gr_delete_job_photo: { Args: { p_photo: string }; Returns: string }
       gr_demo_reset: { Args: Record<PropertyKey, never>; Returns: number }
       gr_import_vehicle: {
         Args: {
@@ -3558,7 +4011,22 @@ export type Database = {
           mechanic_name: string
         }[]
       }
+      gr_link_approval: {
+        Args: { p_approval: string; p_labour?: string; p_part?: string }
+        Returns: undefined
+      }
       gr_load_demo_data: { Args: Record<PropertyKey, never>; Returns: number }
+      gr_log_approval: {
+        Args: {
+          p_amount: number
+          p_approved: boolean
+          p_body: string
+          p_client_ref?: string
+          p_job: string
+          p_note: string
+        }
+        Returns: string
+      }
       gr_open_job: {
         Args: {
           p_client_ref?: string
@@ -3587,6 +4055,10 @@ export type Database = {
       gr_queue_service_reminders: { Args: { p_days?: number }; Returns: number }
       gr_reverse_labour: { Args: { p_labour: string }; Returns: undefined }
       gr_reverse_part: { Args: { p_part: string }; Returns: undefined }
+      gr_set_part_cost: {
+        Args: { p_cost: number; p_part: string }
+        Returns: undefined
+      }
       gr_set_status: {
         Args: { p_due?: string; p_job: string; p_status: string }
         Returns: undefined
@@ -3790,4 +4262,3 @@ export const Constants = {
     },
   },
 } as const
-

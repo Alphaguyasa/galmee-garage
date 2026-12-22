@@ -111,7 +111,8 @@ const partName = (item: PartNames | undefined, lang: string) =>
 const LEVEL_ORDER: Record<MarginLevel, number> = { loss: 0, thin: 1, unknown: 2, ok: 3 };
 
 /**
- * One part line put on a job, with its margin at the part's buying cost today. `flagged` is 1 for
+ * One part line put on a job, with its margin at what the part cost when it went on the job (its cost today for
+ * lines from before that was kept). `flagged` is 1 for
  * a line sold below cost or on a thin margin, so the report can count them with a sum tile.
  */
 export function partMarginRow(
@@ -121,6 +122,7 @@ export function partMarginRow(
     qty: unknown;
     unit_price: unknown;
     line_total: unknown;
+    unit_cost?: unknown;
     items?: One<PartNames>;
     gr_job_cards?: One<{ job_no?: unknown; gr_vehicles?: One<{ plate?: string | null }> }>;
   },
@@ -131,7 +133,7 @@ export function partMarginRow(
   const job = first(r.gr_job_cards);
   const qty = num(r.qty);
   const price = num(r.unit_price);
-  const cost = num(item?.cost);
+  const cost = num(r.unit_cost ?? item?.cost);
   const m = lineMargin(qty, price, cost);
   return {
     id: r.id,
@@ -295,7 +297,7 @@ export const GARAGE_REPORTS: ReportDef[] = [
       { key: "part", label: L("Part", "ዕቃ", "Meeshaa") },
       { key: "qty", label: L("Qty", "ብዛት", "Baay'ina") },
       { key: "price", label: L("Price each", "የአንዱ ዋጋ", "Gatii tokkoo"), money: true },
-      { key: "cost", label: L("Cost today", "የዛሬ መግዣ", "Gatii bittaa har'aa"), money: true },
+      { key: "cost", label: L("Buying cost", "መግዣ", "Gatii bittaa"), money: true },
       { key: "margin", label: L("Margin", "ትርፍ", "Bu'aa"), money: true },
     ],
   },

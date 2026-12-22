@@ -18,6 +18,7 @@ import {
   mechanicIdSchema,
   mechanicSchema,
   newJobSchema,
+  partCostSchema,
   receiveSchema,
   reverseSchema,
   setStatusSchema,
@@ -73,6 +74,18 @@ export async function reversePartAction(_prev: ActionState, formData: FormData):
   const parsed = reverseSchema.safeParse(formToObject(formData, ["job", "id"]));
   if (!parsed.success) return { error: "form" };
   const result = await garage.reversePart(parsed.data.id);
+  if (!result.ok) return { error: result.error };
+  refreshJob(parsed.data.job);
+  return { done: true };
+}
+
+/** Owner or manager: the buying cost of one part line, also after hand-over (the supplier's bill often comes later). */
+export async function setPartCostAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const denied = await requireManager();
+  if (denied) return denied;
+  const parsed = partCostSchema.safeParse(formToObject(formData, ["job", "id", "cost"]));
+  if (!parsed.success) return { error: "bad_amount" };
+  const result = await garage.setPartCost(parsed.data.id, parsed.data.cost);
   if (!result.ok) return { error: result.error };
   refreshJob(parsed.data.job);
   return { done: true };

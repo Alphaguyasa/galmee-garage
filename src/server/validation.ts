@@ -46,6 +46,8 @@ export const JOB_STATUSES = ["open", "in_progress", "waiting_parts", "ready", "d
 export type JobStatus = (typeof JOB_STATUSES)[number];
 export const PAY_METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
 
+export const partCostSchema = z.object({ job: uuid, id: uuid, cost: money });
+
 export const newJobSchema = z.object({
   plate: z.string().trim().min(2).max(20),
   complaint: z.string().trim().min(2).max(1000),

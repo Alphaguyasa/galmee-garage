@@ -210,13 +210,19 @@
   "margin": {
     "loss": "ከመግዣ ዋጋ በታች (አንዱ {cost})",
     "thin": "ትንሽ ትርፍ፦ {share} (መግዣ {cost})",
-    "summary": "የዕቃ ትርፍ በዛሬው መግዣ ዋጋ",
+    "summary": "የዕቃ ትርፍ ከመግዣ ዋጋ በኋላ",
     "noCost": "ለእነዚህ ዕቃዎች የመግዣ ዋጋ ስላልተመዘገበ ትርፉ አይታይም።",
     "someNoCost": "{count, plural, =1 {1 ዕቃ የመግዣ ዋጋ ስለሌለው አልተቆጠረም።} other {# ዕቃዎች የመግዣ ዋጋ ስለሌላቸው አልተቆጠሩም።}}",
     "levelLoss": "ከመግዣ በታች",
     "levelThin": "ትንሽ ትርፍ",
     "levelNoCost": "መግዣ የለም",
-    "levelOk": "ደህና"
+    "levelOk": "ደህና",
+    "costKept": "መግዣ፦ አንዱ {cost}",
+    "costToday": "ለዚህ መስመር መግዣ አልተያዘም፤ ዛሬ አንዱ {cost} ነው",
+    "costNone": "የመግዣ ዋጋ አልተመዘገበም",
+    "setCost": "መግዣውን አስተካክል",
+    "costEach": "የአንዱ መግዣ ዋጋ (ብር)",
+    "saveCost": "መግዣውን መዝግብ"
   },
   "vehicle": {
     "visits": "{count, plural, =0 {ገና አልመጣም} other {# ጊዜ መጥቷል}}",

@@ -67,7 +67,7 @@ export function JobReportsView({ lang, today }: { lang: string; today: string })
           (a, b) =>
             supabase
               .from("gr_job_parts")
-              .select("id, created_at, qty, unit_price, line_total, items(name_en, name_am, name_om, cost), gr_job_cards!inner(job_no, status, gr_vehicles(plate))")
+              .select("id, created_at, qty, unit_price, line_total, unit_cost, items(name_en, name_am, name_om, cost), gr_job_cards!inner(job_no, status, gr_vehicles(plate))")
               .is("reversed_at", null)
               .neq("gr_job_cards.status", "cancelled")
               .gte("created_at", range.from).lt("created_at", range.to)

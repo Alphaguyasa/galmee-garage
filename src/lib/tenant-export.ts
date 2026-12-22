@@ -100,10 +100,10 @@ export function tenantExportSheets(
       key: "jobParts",
       table: data.jobParts,
       rows: [
-        head("jobNo", "jobId", "part", "partId", "qty", "price", "lineTotal", "added", "removed"),
+        head("jobNo", "jobId", "part", "partId", "qty", "price", "lineTotal", "cost", "added", "removed"),
         ...data.jobParts.rows.map((r) => [
           num(jobs.get(String(r.job_id))?.job_no), text(r.job_id), part(r.item_id), text(r.item_id), num(r.qty), money(r.unit_price),
-          money(r.line_total), text(r.created_at), text(r.reversed_at),
+          money(r.line_total), money(r.unit_cost), text(r.created_at), text(r.reversed_at),
         ]),
       ],
     },

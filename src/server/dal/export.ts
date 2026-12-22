@@ -87,7 +87,7 @@ export async function exportTenantData(): Promise<ExportResult> {
           "id, job_no, vehicle_id, customer_id, mechanic_id, complaint, work_done, odometer_km, status, parts_total, labour_total, total, paid_total, balance, debt_posted, created_by, opened_at, ready_at, delivered_at",
           "opened_at",
         ),
-        readAll("gr_job_parts", "id, job_id, item_id, qty, unit_price, line_total, created_at, reversed_at", "created_at"),
+        readAll("gr_job_parts", "id, job_id, item_id, qty, unit_price, line_total, unit_cost, created_at, reversed_at", "created_at"),
         readAll("gr_job_labour", "id, job_id, mechanic_id, description, amount, created_at, reversed_at", "created_at"),
         readAll("gr_job_payments", "id, job_id, amount, method, created_by, created_at, client_ref", "created_at"),
         readAll("customers", "id, name, phone, credit_limit, notes, created_at", "created_at"),

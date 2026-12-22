@@ -31,7 +31,7 @@ const data: TenantExportInput = {
     },
   ]),
   jobParts: table([
-    { id: "p1", job_id: "j1", item_id: "i1", qty: 2, unit_price: 425, line_total: 850, created_at: "2026-11-03T09:00:00Z", reversed_at: null },
+    { id: "p1", job_id: "j1", item_id: "i1", qty: 2, unit_price: 425, line_total: 850, unit_cost: "290.00", created_at: "2026-11-03T09:00:00Z", reversed_at: null },
   ]),
   jobLabour: table([
     { id: "l1", job_id: "j1", mechanic_id: null, description: "Brake pads fitted", amount: 400, created_at: "2026-11-03T10:00:00Z", reversed_at: "2026-11-03T10:05:00Z" },
@@ -82,7 +82,7 @@ describe("tenantExportSheets", () => {
   });
 
   it("links lines to their job number and names parts in the screen language", () => {
-    expect(sheet("Job parts")[1]).toEqual([17, "j1", "የፍሬን ሸራ", "i1", 2, 425, 850, "2026-11-03T09:00:00Z", null]);
+    expect(sheet("Job parts")[1]).toEqual([17, "j1", "የፍሬን ሸራ", "i1", 2, 425, 850, 290, "2026-11-03T09:00:00Z", null]);
     expect(sheet("Job labour")[1]).toEqual([17, "j1", null, "Brake pads fitted", 400, "2026-11-03T10:00:00Z", "2026-11-03T10:05:00Z"]);
     expect(sheet("Job payments")[1]).toEqual([17, "j1", "2026-11-03T11:00:00Z", 500, "Telebirr", "Hana M.", "r1"]);
     expect(sheet("Stock batches")[1].slice(1, 3)).toEqual(["የፍሬን ሸራ", "i1"]);

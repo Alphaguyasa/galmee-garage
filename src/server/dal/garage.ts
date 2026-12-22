@@ -154,7 +154,7 @@ export async function getJob(id: string): Promise<JobDTO | null> {
 }
 
 export type JobLines = {
-  parts: { id: string; name: string; qty: number; unitPrice: number; lineTotal: number; /** The part's buying cost today (0 when not recorded); for owner and manager screens only. */ unitCost: number }[];
+  parts: { id: string; name: string; qty: number; unitPrice: number; lineTotal: number; /** What the part cost when it went on the job; the cost today when none was kept, 0 when neither is known. Owner and manager screens only. */ unitCost: number; costKept: boolean }[];
   labour: { id: string; description: string; amount: number; mechanicName: string | null }[];
   payments: { id: string; amount: number; method: Enums<"pay_method">; createdAt: string }[];
 };
@@ -162,7 +162,7 @@ export type JobLines = {
 export async function getJobLines(jobId: string, locale: string): Promise<JobLines> {
   const supabase = await createClient();
   const [parts, labour, payments] = await Promise.all([
-    supabase.from("gr_job_parts").select("id, qty, unit_price, line_total, items(name_en, name_am, name_om, cost)").eq("job_id", jobId).is("reversed_at", null).order("created_at"),
+    supabase.from("gr_job_parts").select("id, qty, unit_price, line_total, unit_cost, items(name_en, name_am, name_om, cost)").eq("job_id", jobId).is("reversed_at", null).order("created_at"),
     supabase.from("gr_job_labour").select("id, description, amount, gr_mechanics(name)").eq("job_id", jobId).is("reversed_at", null).order("created_at"),
     supabase.from("gr_job_payments").select("id, amount, method, created_at").eq("job_id", jobId).order("created_at"),
   ]);
@@ -172,11 +172,18 @@ export async function getJobLines(jobId: string, locale: string): Promise<JobLin
   return {
     parts: parts.data.map((p) => ({
       id: p.id, name: p.items ? itemName(p.items, locale) : "", qty: p.qty, unitPrice: p.unit_price, lineTotal: Number(p.line_total),
-      unitCost: p.items?.cost ?? 0,
+      unitCost: Number(p.unit_cost ?? p.items?.cost ?? 0), costKept: p.unit_cost != null,
     })),
     labour: labour.data.map((l) => ({ id: l.id, description: l.description, amount: l.amount, mechanicName: l.gr_mechanics?.name ?? null })),
     payments: payments.data.map((p) => ({ id: p.id, amount: p.amount, method: p.method, createdAt: p.created_at })),
   };
+}
+
+/** Owner or manager: what this part really cost, e.g. one bought outside for this job. The database checks role and job again. */
+export async function setPartCost(part: string, cost: number): Promise<Result> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("gr_set_part_cost", { p_part: part, p_cost: cost });
+  return error ? { ok: false, error: garageErrorKey(error.message) } : { ok: true, data: undefined };
 }
 
 export type VehicleHistory = {

@@ -77,10 +77,16 @@ describe("parts margin review", () => {
     expect(rows.map((r) => r.id)).toEqual(["loss", "thin", "nocost", "ok"]);
   });
 
-  it("each line carries its margin at today's cost, in the reader's language", () => {
+  it("each line carries its margin at the buying cost, in the reader's language", () => {
     expect(rows[0]).toMatchObject({ job_no: 21, plate: "AA 3-B12345", part: "Brake pads", cost: 1000, margin: -100, check: "loss · -11%", flagged: 1 });
     expect(rows[3]).toMatchObject({ part: "የዘይት ማጣሪያ", margin: 300, check: "ok · 30%", flagged: 0 });
     expect(rows[1]).toMatchObject({ margin: 20, check: "thin · 5%", flagged: 1 });
+  });
+
+  it("a cost kept on the line wins over the part's cost today", () => {
+    const row = partMarginRow({ ...lines[1], unit_cost: "700" }, "en");
+    expect(row).toMatchObject({ cost: 700, margin: 200, level: "ok" });
+    expect(partMarginRow({ ...lines[1], unit_cost: null }, "en")).toMatchObject({ cost: 1000, level: "loss" });
   });
 
   it("a part with no buying cost shows no cost or margin and is not counted as a loss", () => {

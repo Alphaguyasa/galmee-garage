@@ -51,7 +51,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Work done most report: labour lines in the period added up per kind of work, with times, average charged, labour and share; CSV
 - [ ] Customer approvals on the job card and invoice: what was agreed, the amount, who said yes and when
 - [ ] Before, during and after photos on the job card
-- [ ] Buying cost captured per job line when the part is sourced for that job (today the margin uses the part's current cost)
+- [x] Buying cost kept on each part line when it goes on the job, and corrected by the owner or manager for a part bought outside; the job card, the margin report and the full export use it (older lines show the part's cost today)
 
 ## M0: Foundation (shared pattern for all Galmee products)
 

@@ -210,13 +210,19 @@
   "margin": {
     "loss": "Below cost ({cost} each)",
     "thin": "Thin margin: {share} (cost {cost})",
-    "summary": "Parts margin at today's cost",
+    "summary": "Parts margin after buying cost",
     "noCost": "No buying cost recorded for these parts, so the margin is not shown.",
     "someNoCost": "{count, plural, =1 {1 part has no buying cost and is left out.} other {# parts have no buying cost and are left out.}}",
     "levelLoss": "Below cost",
     "levelThin": "Thin",
     "levelNoCost": "No cost",
-    "levelOk": "OK"
+    "levelOk": "OK",
+    "costKept": "Buying cost {cost} each",
+    "costToday": "Buying cost not kept for this line; today it is {cost} each",
+    "costNone": "No buying cost recorded",
+    "setCost": "Correct the cost",
+    "costEach": "Buying cost, each (birr)",
+    "saveCost": "Save the cost"
   },
   "vehicle": {
     "visits": "{count, plural, =0 {No visits yet} one {# visit} other {# visits}}",

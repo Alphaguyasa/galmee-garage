@@ -29,6 +29,7 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
+import { PartCost } from "@/components/garage/part-cost";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
 import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listCommonLabour, listJobPayDates, listMechanics, listParts, previousReading } from "@/server/dal/garage";
@@ -284,13 +285,16 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           <ul>
             {lines.parts.map((p) => (
               <li key={p.id} className="flex items-start justify-between gap-3 border-b py-2">
-                <span className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1">
                   <span className="block font-medium break-words">{p.name}</span>
                   <span className="num text-sm text-muted-foreground">
                     {p.qty} × {formatBirr(p.unitPrice, locale)}
                   </span>
                   {canManage ? <PartMarginNote qty={p.qty} unitPrice={p.unitPrice} unitCost={p.unitCost} locale={locale} /> : null}
-                </span>
+                  {canManage ? (
+                    <PartCost jobId={job.id} part={p} locked={job.status === "cancelled"} locale={locale} />
+                  ) : null}
+                </div>
                 <span className="flex shrink-0 flex-col items-end gap-1">
                   <span className="num font-medium whitespace-nowrap">{formatBirr(p.lineTotal, locale)}</span>
                   {open ? (
