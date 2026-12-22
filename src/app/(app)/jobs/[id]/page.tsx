@@ -15,6 +15,7 @@ import {
   updateJobAction,
 } from "@/actions/garage";
 import { ActionForm } from "@/components/garage/action-form";
+import { ApprovalsSection } from "@/components/garage/approvals-section";
 import { DateField, SelectField } from "@/components/garage/fields";
 import { StatusTag } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
@@ -33,6 +34,7 @@ import { PartCost } from "@/components/garage/part-cost";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
 import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listCommonLabour, listJobPayDates, listMechanics, listParts, previousReading } from "@/server/dal/garage";
+import { listApprovals } from "@/server/dal/approvals";
 import { listBays, listJobBookings } from "@/server/dal/bays";
 import { clockLabel, minutesOn } from "@/lib/bays";
 import { addisDay } from "@/lib/galmee/eth-calendar";
@@ -67,7 +69,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [job, lines, mechanics, parts, { profile, tenant }, t, tBays, linkToken, tLink, commonLabour] = await Promise.all([
+  const [job, lines, mechanics, parts, { profile, tenant }, t, tBays, linkToken, tLink, commonLabour, approvals] = await Promise.all([
     getJob(id),
     getJobLines(id, locale),
     listMechanics(),
@@ -79,6 +81,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     getTranslations("statusLink"),
     // Suggestions only; without them the form works as before.
     listCommonLabour().catch(() => []),
+    listApprovals(id),
   ]);
   if (!job) notFound();
   // The notes below hang on small look-ups that run together; a failing one only hides its note,
@@ -276,6 +279,8 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           )}
         </section>
       ) : null}
+
+      <ApprovalsSection jobId={job.id} approvals={approvals} lines={lines} open={open} canManage={canManage} locale={locale} />
 
       <section className="grid gap-2">
         <h2 className="text-lg font-semibold">{t("partsTitle")}</h2>

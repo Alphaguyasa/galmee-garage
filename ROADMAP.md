@@ -49,7 +49,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Comebacks: a car back within 30 days of a hand-over is noted on its new job card with the earlier job, mechanic and work; Reports lists the period's comebacks and, per mechanic, cars handed over and cars back
 - [x] Best-selling parts report (Reports → jobs): parts sold in the period added up per part, biggest sales first, with quantity, jobs and share; CSV
 - [x] Work done most report: labour lines in the period added up per kind of work, with times, average charged, labour and share; CSV
-- [ ] Customer approvals on the job card and invoice: what was agreed, the amount, who said yes and when
+- [x] Customer approvals: extra work the customer was asked about is written on the job card with the price, yes or no, who said it and when; agreed work goes on the job as a labour line or is tied to a line in one step, and stands on the printed invoice and in the full export
 - [ ] Before, during and after photos on the job card
 - [x] Buying cost kept on each part line when it goes on the job, and corrected by the owner or manager for a part bought outside; the job card, the margin report and the full export use it (older lines show the part's cost today)
 

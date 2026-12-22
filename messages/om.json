@@ -99,7 +99,13 @@
     "bad_time": "Yeroon kun hin danda'amu. Har'a irraa eegalee filadhu, yoo baay'ate sa'aatii 12.",
     "bay_exists": "Iddoon maqaa kanaan duraan jira.",
     "owner_only": "Kana gochuu kan danda'u abbaa qabeenyaa qofa.",
-    "not_found": "Kun gidduutti jijjiirameera. Fuula haaromsii irra deebi'ii yaali."
+    "not_found": "Kun gidduutti jijjiirameera. Fuula haaromsii irra deebi'ii yaali.",
+    "note_required": "Eenyutu akkamitti akka dubbate barreessi.",
+    "bad_answer": "Eeyyee ykn lakki filadhu.",
+    "approval_not_found": "Galmeen kun amma hin jiru. Fuula haaromsi.",
+    "not_approved": "Kan maamilli itti walii gale qofatu hojii irra gala.",
+    "line_has_approval": "Sararri sun duraan deebii qaba. Kan biraa filadhu.",
+    "photo_locked": "Konkolaataan kennameera ykn kaffaltiin fudhatameera; kanaaf suuraaleen ni turu."
   },
   "status": {
     "open": "Eegaa jira",
@@ -473,7 +479,8 @@
       "parts": "Meeshaalee",
       "batches": "Galmee kuusaa",
       "payments": "Kaffaltii",
-      "ledger": "Galmee liqii"
+      "ledger": "Galmee liqii",
+      "approvals": "Deebii maamilaa"
     },
     "col": {
       "id": "Eenyummeessa",
@@ -537,7 +544,10 @@
       "refTable": "Gosa galmee walqabatee",
       "refId": "Eenyummeessa galmee walqabatee",
       "type": "Gosa",
-      "due": "Guyyaa kaffaltii"
+      "due": "Guyyaa kaffaltii",
+      "asked": "Waan gaafatame",
+      "spokeTo": "Kan dubbate",
+      "recordedBy": "Kan galmeesse"
     },
     "about": {
       "field": "Mata duree",
@@ -802,5 +812,37 @@
     "jobTitle": "Liiftii ykn iddoo",
     "jobBooking": "{bay}: {date}, {time}",
     "bookForJob": "Konkolaataa kanaaf iddoo qabsiisi"
+  },
+  "approvals": {
+    "title": "Hojii dabalataa walii galame",
+    "hint": "Hojii maamilli hin gaafanne hojjechuu dura bilbilaa; waan inni jedhe as barreessaa.",
+    "none": "Hanga ammaa wanti gaafatame hin jiru.",
+    "yes": "Walii galeera",
+    "no": "Hin fudhanne",
+    "cancelled": "Galmeen haqame",
+    "pending": "Deebii eegaa jira",
+    "expired": "Deebiin hin jiru",
+    "by": "{note}. Kan barreesse {name}, {date} {time}",
+    "byNobody": "{note}. {date} {time}",
+    "onJob": "Hojii irra jira",
+    "notOnJob": "Ammaaf hojii irra hin jiru",
+    "putOnJob": "Hojii irra kaa'i",
+    "line": "Eessa haa galu?",
+    "newLabour": "Sarara gatii hojii haaraa, {amount}",
+    "partLine": "Meeshaa: {name}",
+    "labourLine": "Gatii hojii: {name}",
+    "cancel": "Dogoggora, haqi",
+    "add": "Deebii barreessi",
+    "body": "Maal gaafatte?",
+    "bodyPlaceholder": "Sheraa fireenii fuulduraa",
+    "amount": "Gatii itti himte (birrii)",
+    "answer": "Maal jedhan?",
+    "answerYes": "Eeyyee, hojjedhaa",
+    "answerNo": "Lakki",
+    "note": "Eenyutu, akkamitti dubbate?",
+    "notePlaceholder": "Saaraa, bilbilaan",
+    "save": "Deebii galmeessi",
+    "invoiceTitle": "Hojii dabalataa walii galame",
+    "invoiceLine": "{body}: {amount} walii galame ({note}, {date})"
   }
 }

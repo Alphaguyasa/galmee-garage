@@ -12,6 +12,7 @@ export type TenantExportInput = {
   jobParts: Table;
   jobLabour: Table;
   jobPayments: Table;
+  approvals: Table;
   customers: Table;
   balances: Table;
   parts: Table;
@@ -25,7 +26,7 @@ export type TenantExportInput = {
 export type ExportT = (key: string, values?: Record<string, string | number>) => string;
 
 /** Labels the app already has elsewhere: job status and payment method, as shown on screen. */
-export type ExportLabels = { status: (code: string) => string; method: (code: string) => string };
+export type ExportLabels = { status: (code: string) => string; method: (code: string) => string; answer: (code: string) => string };
 
 const text = (v: unknown): XlsxCell => (v === null || v === undefined || v === "" ? null : String(v));
 const num = (v: unknown): XlsxCell => {
@@ -115,6 +116,17 @@ export function tenantExportSheets(
         ...data.jobLabour.rows.map((r) => [
           num(jobs.get(String(r.job_id))?.job_no), text(r.job_id), lookup(mechanics, r.mechanic_id, "name"), text(r.description),
           money(r.amount), text(r.created_at), text(r.reversed_at),
+        ]),
+      ],
+    },
+    {
+      key: "approvals",
+      table: data.approvals,
+      rows: [
+        head("jobNo", "jobId", "asked", "amount", "status", "spokeTo", "recordedBy", "created"),
+        ...data.approvals.rows.map((r) => [
+          num(jobs.get(String(r.job_id))?.job_no), text(r.job_id), text(r.body), money(r.amount), labels.answer(String(r.status)),
+          text(r.note), text(r.created_by_name), text(r.created_at),
         ]),
       ],
     },

@@ -5,13 +5,16 @@ import { tenantExportSheets } from "@/lib/tenant-export";
 import { buildXlsx } from "@/lib/xlsx";
 import { EXPORT_ROW_CAP, exportTenantData } from "@/server/dal/export";
 
+const ANSWERS: Record<string, string> = { approved: "yes", declined: "no" };
+
 /** Every record of this garage as one Excel workbook. Owner only (checked in the DAL). */
 export async function GET() {
-  const [result, t, ts, tj, locale] = await Promise.all([
+  const [result, t, ts, tj, ta, locale] = await Promise.all([
     exportTenantData(),
     getTranslations("export"),
     getTranslations("status"),
     getTranslations("job"),
+    getTranslations("approvals"),
     getLocale() as Promise<Locale>,
   ]);
   if (!result.ok) {
@@ -24,6 +27,7 @@ export async function GET() {
   const labels = {
     status: (code: string) => (ts.has(code) ? ts(code) : code),
     method: (code: string) => (tj.has(`methods.${code}`) ? tj(`methods.${code}`) : code),
+    answer: (code: string) => (ta.has(ANSWERS[code] ?? code) ? ta(ANSWERS[code] ?? code) : code),
   };
   const sheets = tenantExportSheets(result.data, (key, values) => t(key, values), labels, locale, new Date().toISOString(), EXPORT_ROW_CAP);
   const file = buildXlsx(sheets);

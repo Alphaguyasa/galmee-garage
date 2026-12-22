@@ -8,6 +8,9 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { buildInvoiceMessage } from "@/lib/invoice-message";
 import { formatBirr } from "@/lib/money";
+import { agreed } from "@/lib/approvals";
+import { addisDay } from "@/lib/galmee/eth-calendar";
+import { listApprovals } from "@/server/dal/approvals";
 import { getJob, getJobLines } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
@@ -21,7 +24,9 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [job, lines, { tenant }, t, ts] = await Promise.all([getJob(id), getJobLines(id, locale), getSession(), getTranslations("job"), getTranslations("invoiceShare")]);
+  const [job, lines, { tenant }, t, ts, approvals, ta] = await Promise.all([
+    getJob(id), getJobLines(id, locale), getSession(), getTranslations("job"), getTranslations("invoiceShare"), listApprovals(id), getTranslations("approvals"),
+  ]);
   if (!job) notFound();
 
   const birr = (n: number) => formatBirr(n, locale);
@@ -36,6 +41,12 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
     name: l.mechanicName ? `${l.description} (${l.mechanicName})` : l.description,
     qty: "",
     amount: birr(l.amount),
+  }));
+  // No amount column: what is charged stands in the lines above; here is only who agreed to it and when.
+  const agreedWork: ReceiptLine[] = agreed(approvals).map((a) => ({
+    name: ta("invoiceLine", { body: a.body, amount: birr(a.amount), note: a.note ?? "", date: formatEthiopianDate(addisDay(new Date(a.createdAt)), locale, { withEra: false }) }),
+    qty: "",
+    amount: "",
   }));
   const section = (label: string, rows: ReceiptLine[]): ReceiptLine[] => (rows.length ? [{ name: label, qty: "", amount: "" }, ...rows] : []);
   const date = formatEthiopianDate((job.deliveredAt ?? job.readyAt ?? job.openedAt).slice(0, 10), locale);
@@ -69,7 +80,7 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
         tenantName={tenant.name}
         title={t("invoiceTitle", { no: job.jobNo })}
         dateLabel={date}
-        lines={[...header, ...section(t("partsTitle"), parts), ...section(t("labourTitle"), labour)]}
+        lines={[...header, ...section(t("partsTitle"), parts), ...section(t("labourTitle"), labour), ...section(ta("invoiceTitle"), agreedWork)]}
         totals={totals}
         footer={footer}
       />

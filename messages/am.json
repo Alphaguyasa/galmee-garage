@@ -99,7 +99,13 @@
     "bad_time": "ይህ ሰዓት አይቻልም። ከዛሬ ጀምሮ ያለ ሰዓት ይምረጡ፣ ቢበዛ 12 ሰዓት።",
     "bay_exists": "በዚህ ስም ቦታ አስቀድሞ አለ።",
     "owner_only": "ይህን ማድረግ የሚችለው ባለቤቱ ብቻ ነው።",
-    "not_found": "ይህ በመሃል ተቀይሯል። ገጹን አድሰው እንደገና ይሞክሩ።"
+    "not_found": "ይህ በመሃል ተቀይሯል። ገጹን አድሰው እንደገና ይሞክሩ።",
+    "note_required": "ማን እና በምን እንደተናገረ ይጻፉ።",
+    "bad_answer": "አዎ ወይም አይ ይምረጡ።",
+    "approval_not_found": "ይህ ጽሑፍ አሁን የለም። ገጹን አድሱ።",
+    "not_approved": "ሥራው ላይ የሚገባው ደንበኛው የተስማማበት ብቻ ነው።",
+    "line_has_approval": "ያ መስመር ቀድሞ መልስ ተያይዞለታል። ሌላ ይምረጡ።",
+    "photo_locked": "መኪናው ተረክቧል ወይም ክፍያ ተቀብሏል፤ ስለዚህ ፎቶዎቹ ይቆያሉ።"
   },
   "status": {
     "open": "በመጠባበቅ ላይ",
@@ -473,7 +479,8 @@
       "parts": "ዕቃዎች",
       "batches": "የክምችት ጭነቶች",
       "payments": "ክፍያዎች",
-      "ledger": "የዱቤ መዝገብ"
+      "ledger": "የዱቤ መዝገብ",
+      "approvals": "የደንበኛ መልሶች"
     },
     "col": {
       "id": "መለያ",
@@ -537,7 +544,10 @@
       "refTable": "የተያያዘ መዝገብ ዓይነት",
       "refId": "የተያያዘ መዝገብ መለያ",
       "type": "ዓይነት",
-      "due": "የሚከፈልበት ቀን"
+      "due": "የሚከፈልበት ቀን",
+      "asked": "የተጠየቀው",
+      "spokeTo": "የተናገረው",
+      "recordedBy": "የመዘገበው"
     },
     "about": {
       "field": "ርዕስ",
@@ -802,5 +812,37 @@
     "jobTitle": "ሊፍት ወይም ቦታ",
     "jobBooking": "{bay}፦ {date}፣ {time}",
     "bookForJob": "ለዚህ መኪና ቦታ ያስይዙ"
+  },
+  "approvals": {
+    "title": "የተስማሙበት ተጨማሪ ሥራ",
+    "hint": "ደንበኛው ያልጠየቀውን ሥራ ከመሥራትዎ በፊት ይደውሉ፤ ያሉትንም እዚህ ይጻፉ።",
+    "none": "እስካሁን የተጠየቀ የለም።",
+    "yes": "ተስማምተዋል",
+    "no": "አልተስማሙም",
+    "cancelled": "የተሰረዘ ጽሑፍ",
+    "pending": "መልስ በመጠበቅ ላይ",
+    "expired": "መልስ የለም",
+    "by": "{note}። የጻፈው፦ {name}፣ {date} {time}",
+    "byNobody": "{note}። {date} {time}",
+    "onJob": "ሥራው ላይ ገብቷል",
+    "notOnJob": "ሥራው ላይ ገና አልገባም",
+    "putOnJob": "ሥራው ላይ አስገባ",
+    "line": "የት ይግባ?",
+    "newLabour": "አዲስ የእጅ ዋጋ መስመር፣ {amount}",
+    "partLine": "ዕቃ፦ {name}",
+    "labourLine": "የእጅ ዋጋ፦ {name}",
+    "cancel": "ስህተት ነው፣ ሰርዝ",
+    "add": "መልሱን ጻፍ",
+    "body": "ምን ጠየቁ?",
+    "bodyPlaceholder": "የፊት ፍሬን ሸራ",
+    "amount": "የነገሯቸው ዋጋ (ብር)",
+    "answer": "ምን አሉ?",
+    "answerYes": "አዎ፣ ይሠራ",
+    "answerNo": "አይ",
+    "note": "ማን፣ በምን ተናገረ?",
+    "notePlaceholder": "ሣራ፣ በስልክ",
+    "save": "መልሱን መዝግብ",
+    "invoiceTitle": "የተስማሙበት ተጨማሪ ሥራ",
+    "invoiceLine": "{body}፦ {amount} ተስማምተዋል ({note}፣ {date})"
   }
 }

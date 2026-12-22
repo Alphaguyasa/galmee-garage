@@ -310,10 +310,11 @@ export async function reversePart(id: string): Promise<Result> {
   return error ? failure(error.message) : { ok: true, data: undefined };
 }
 
-export async function addLabour(input: { job: string; description: string; amount: number; mechanic?: string; clientRef: string }): Promise<Result> {
+/** Answers with the new line's id; the same `clientRef` twice gives the same line. */
+export async function addLabour(input: { job: string; description: string; amount: number; mechanic?: string; clientRef: string }): Promise<Result<string>> {
   const supabase = await createClient();
-  const { error } = await supabase.rpc("gr_add_labour", { p_job: input.job, p_description: input.description, p_amount: input.amount, p_mechanic: input.mechanic, p_client_ref: input.clientRef });
-  return error ? failure(error.message) : { ok: true, data: undefined };
+  const { data, error } = await supabase.rpc("gr_add_labour", { p_job: input.job, p_description: input.description, p_amount: input.amount, p_mechanic: input.mechanic, p_client_ref: input.clientRef });
+  return error ? failure(error.message) : { ok: true, data };
 }
 
 export async function reverseLabour(id: string): Promise<Result> {

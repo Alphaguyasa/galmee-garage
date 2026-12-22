@@ -15,6 +15,7 @@ function t(key: string, values?: Record<string, string | number>): string {
 const labels = {
   status: (code: string) => (en.status as Record<string, string>)[code] ?? code,
   method: (code: string) => (en.job.methods as Record<string, string>)[code] ?? code,
+  answer: (code: string) => (code === "approved" ? "Agreed" : code),
 };
 
 const data: TenantExportInput = {
@@ -39,6 +40,9 @@ const data: TenantExportInput = {
   jobPayments: table([
     { id: "jp1", job_id: "j1", amount: 500, method: "telebirr", created_by: "u1", created_at: "2026-11-03T11:00:00Z", client_ref: "r1" },
   ]),
+  approvals: table([
+    { id: "a1", job_id: "j1", body: "Front brake pads", amount: "1800.00", status: "approved", note: "Sara, by phone", created_by_name: "Hana M.", created_at: "2026-11-03T08:30:00Z" },
+  ]),
   customers: table([
     { id: "c1", name: "Kebede T.", phone: "0911000000", credit_limit: 2000, notes: "=cmd", created_at: "2026-11-01T09:00:00Z" },
     { id: "c2", name: "Almaz G.", phone: null, credit_limit: 0, notes: null, created_at: "2026-11-01T09:05:00Z" },
@@ -61,13 +65,17 @@ const sheet = (name: string) => sheets.find((s) => s.name === name)!.rows;
 describe("tenantExportSheets", () => {
   it("starts with an About sheet, then one sheet per kind of record", () => {
     expect(sheets.map((s) => s.name)).toEqual([
-      "About", "Job cards", "Job parts", "Job labour", "Job payments", "Cars", "Customers", "Mechanics", "Parts", "Stock batches", "Payments", "Credit ledger",
+      "About", "Job cards", "Job parts", "Job labour", "Approvals", "Job payments", "Cars", "Customers", "Mechanics", "Parts", "Stock batches", "Payments", "Credit ledger",
     ]);
     const about = sheet("About");
     expect(about[1]).toEqual(["Garage", "Bekele Garage"]);
     expect(about).toContainEqual(["Customers", 2, null]);
     expect(about).toContainEqual(["Credit ledger", 0, null]);
     expect(about).toContainEqual(["Stock batches", 1, "Only the first 50000 rows; ask for a full copy"]);
+  });
+
+  it("keeps what each customer agreed to, with who said it", () => {
+    expect(sheet("Approvals")[1]).toEqual([17, "j1", "Front brake pads", 1800, "Agreed", "Sara, by phone", "Hana M.", "2026-11-03T08:30:00Z"]);
   });
 
   it("every row has as many cells as its header", () => {

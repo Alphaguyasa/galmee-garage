@@ -99,7 +99,13 @@
     "bad_time": "That time is not possible. Pick a time from today on, 12 hours at most.",
     "bay_exists": "A bay with that name already exists.",
     "owner_only": "Only the owner can do this.",
-    "not_found": "This was changed in the meantime. Refresh the page and try again."
+    "not_found": "This was changed in the meantime. Refresh the page and try again.",
+    "note_required": "Write who said it and how.",
+    "bad_answer": "Choose yes or no.",
+    "approval_not_found": "This entry is no longer there. Refresh the page.",
+    "not_approved": "Only work the customer agreed to can go on the job.",
+    "line_has_approval": "That line already has an answer tied to it. Choose another line.",
+    "photo_locked": "The car is handed over or money was taken, so its photos stay."
   },
   "status": {
     "open": "Waiting",
@@ -473,7 +479,8 @@
       "parts": "Parts",
       "batches": "Stock batches",
       "payments": "Payments",
-      "ledger": "Credit ledger"
+      "ledger": "Credit ledger",
+      "approvals": "Approvals"
     },
     "col": {
       "id": "ID",
@@ -537,7 +544,10 @@
       "refTable": "Linked record type",
       "refId": "Linked record ID",
       "type": "Type",
-      "due": "Due date"
+      "due": "Due date",
+      "asked": "What was asked",
+      "spokeTo": "Who said it",
+      "recordedBy": "Recorded by"
     },
     "about": {
       "field": "Item",
@@ -802,5 +812,37 @@
     "jobTitle": "Lift or bay",
     "jobBooking": "{bay}: {date}, {time}",
     "bookForJob": "Book a bay for this car"
+  },
+  "approvals": {
+    "title": "Extra work agreed",
+    "hint": "Before you do work the customer did not ask for: call, then write down what they said.",
+    "none": "Nothing asked yet.",
+    "yes": "Agreed",
+    "no": "Said no",
+    "cancelled": "Entry cancelled",
+    "pending": "Waiting for an answer",
+    "expired": "No answer",
+    "by": "{note}. Written down by {name}, {date} {time}",
+    "byNobody": "{note}. {date} {time}",
+    "onJob": "On the job",
+    "notOnJob": "Not on the job yet",
+    "putOnJob": "Put it on the job",
+    "line": "Where does it go?",
+    "newLabour": "New labour line for {amount}",
+    "partLine": "Part: {name}",
+    "labourLine": "Labour: {name}",
+    "cancel": "Wrong entry, cancel it",
+    "add": "Write down an answer",
+    "body": "What did you ask for?",
+    "bodyPlaceholder": "Front brake pads",
+    "amount": "Price you told them (birr)",
+    "answer": "What did they say?",
+    "answerYes": "Yes, do it",
+    "answerNo": "No",
+    "note": "Who said it, and how?",
+    "notePlaceholder": "Sara, by phone",
+    "save": "Save the answer",
+    "invoiceTitle": "Extra work agreed",
+    "invoiceLine": "{body}: {amount} agreed ({note}, {date})"
   }
 }

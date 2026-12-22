@@ -48,6 +48,26 @@ export const PAY_METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as 
 
 export const partCostSchema = z.object({ job: uuid, id: uuid, cost: money });
 
+export const approvalSchema = z.object({
+  job: uuid,
+  body: z.string().trim().min(3).max(200),
+  amount: money,
+  answer: z.enum(["yes", "no"]),
+  note: z.string().trim().min(2).max(200),
+  clientRef: uuid,
+});
+
+/** Where an approval goes on the job: a new labour line, or a part or labour line that is already there. */
+export const approvalLineSchema = z.object({
+  job: uuid,
+  id: uuid,
+  line: z.union([
+    z.literal("new"),
+    z.string().regex(/^(part|labour):[0-9a-f-]{36}$/).refine((v) => uuid.safeParse(v.split(":")[1]).success),
+  ]),
+  clientRef: uuid,
+});
+
 export const newJobSchema = z.object({
   plate: z.string().trim().min(2).max(20),
   complaint: z.string().trim().min(2).max(1000),

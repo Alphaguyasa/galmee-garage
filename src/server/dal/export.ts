@@ -12,7 +12,7 @@ type Table =
   | "gr_job_cards"
   | "gr_job_parts"
   | "gr_job_labour"
-  | "gr_job_payments"
+  | "gr_job_payments" | "gr_approvals"
   | "customers"
   | "customer_balances"
   | "items"
@@ -41,6 +41,7 @@ export type TenantExportDTO = {
   parts: ExportTable;
   batches: ExportTable;
   payments: ExportTable;
+  approvals: ExportTable;
   ledger: ExportTable;
   staff: ExportTable;
 };
@@ -78,7 +79,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [vehicles, mechanics, jobs, jobParts, jobLabour, jobPayments, customers, balances, parts, batches, payments, ledger, staff] =
+    const [vehicles, mechanics, jobs, jobParts, jobLabour, jobPayments, approvals, customers, balances, parts, batches, payments, ledger, staff] =
       await Promise.all([
         readAll("gr_vehicles", "id, plate, customer_id, make, model, year, color, notes, created_at", "created_at"),
         readAll("gr_mechanics", "id, name, phone, active, created_at", "created_at"),
@@ -90,6 +91,7 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("gr_job_parts", "id, job_id, item_id, qty, unit_price, line_total, unit_cost, created_at, reversed_at", "created_at"),
         readAll("gr_job_labour", "id, job_id, mechanic_id, description, amount, created_at, reversed_at", "created_at"),
         readAll("gr_job_payments", "id, job_id, amount, method, created_by, created_at, client_ref", "created_at"),
+        readAll("gr_approvals", "id, job_id, body, amount, status, note, created_by_name, created_at", "created_at"),
         readAll("customers", "id, name, phone, credit_limit, notes, created_at", "created_at"),
         readAll("customer_balances", "customer_id, balance, oldest_debt_at", "customer_id"),
         readAll("items", "id, sku, name_en, name_am, name_om, unit, category, price, cost, reorder_level, active, created_at", "created_at"),
@@ -100,7 +102,7 @@ export async function exportTenantData(): Promise<ExportResult> {
       ]);
     return {
       ok: true,
-      data: { tenantName: session.tenant.name, vehicles, mechanics, jobs, jobParts, jobLabour, jobPayments, customers, balances, parts, batches, payments, ledger, staff },
+      data: { tenantName: session.tenant.name, vehicles, mechanics, jobs, jobParts, jobLabour, jobPayments, approvals, customers, balances, parts, batches, payments, ledger, staff },
     };
   } catch {
     return { ok: false, code: "generic" };
