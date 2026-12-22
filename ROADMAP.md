@@ -49,6 +49,8 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Comebacks: a car back within 30 days of a hand-over is noted on its new job card with the earlier job, mechanic and work; Reports lists the period's comebacks and, per mechanic, cars handed over and cars back
 - [x] Best-selling parts report (Reports → jobs): parts sold in the period added up per part, biggest sales first, with quantity, jobs and share; CSV
 - [x] Work done most report: labour lines in the period added up per kind of work, with times, average charged, labour and share; CSV
+- [ ] Customer approvals on the job card and invoice: what was agreed, the amount, who said yes and when
+- [ ] Before, during and after photos on the job card
 - [ ] Buying cost captured per job line when the part is sourced for that job (today the margin uses the part's current cost)
 
 ## M0: Foundation (shared pattern for all Galmee products)
