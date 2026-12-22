@@ -1,4 +1,5 @@
 import "server-only";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { garageErrorKey } from "@/lib/garage-errors";
 import { plateKey } from "@/lib/plate";
@@ -169,7 +170,7 @@ export async function getJobLines(jobId: string, locale: string): Promise<JobLin
   if (payments.error) throw payments.error;
   return {
     parts: parts.data.map((p) => ({
-      id: p.id, name: p.items ? itemName(p.items, locale) : "", qty: p.qty, unitPrice: p.unit_price, lineTotal: p.line_total,
+      id: p.id, name: p.items ? itemName(p.items, locale) : "", qty: p.qty, unitPrice: p.unit_price, lineTotal: Number(p.line_total),
       unitCost: p.items?.cost ?? 0,
     })),
     labour: labour.data.map((l) => ({ id: l.id, description: l.description, amount: l.amount, mechanicName: l.gr_mechanics?.name ?? null })),
@@ -227,15 +228,13 @@ export async function partStockForecasts(parts: readonly { id: string; onHand: n
   const today = addisToday();
   const since = new Date(Date.parse(`${today}T00:00:00+03:00`) - 91 * 86_400_000).toISOString();
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("gr_job_parts")
-    .select("item_id, qty, created_at")
-    .is("reversed_at", null)
-    .gte("created_at", since)
-    .limit(20000);
-  if (error || !data) return {};
+  const read = await readPages(
+    (from, to) => supabase.from("gr_job_parts").select("item_id, qty, created_at").is("reversed_at", null).gte("created_at", since).order("id").range(from, to),
+    100_000,
+  ).catch(() => null);
+  if (!read) return {};
   const sold = new Map<string, Map<string, number>>();
-  for (const m of data) {
+  for (const m of read.rows) {
     const q = Number(m.qty);
     if (!(q > 0) || !m.item_id) continue;
     const day = addisToday(Date.parse(m.created_at));
@@ -364,8 +363,7 @@ export async function addPartItem(input: { name: string; sku?: string; unit: str
 /** Every part the garage has (active or not), by each of its names and its code, so an import skips them. */
 export async function listKnownParts(): Promise<KnownPart[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("items").select("sku, name_en, name_am, name_om").limit(10_000);
-  if (error) throw error;
+  const { rows: data } = await readPages((from, to) => supabase.from("items").select("sku, name_en, name_am, name_om").order("id").range(from, to), 50_000);
   return data.flatMap((i) =>
     [i.name_en, i.name_am, i.name_om].filter((n): n is string => !!n).map((name, k) => ({ name, sku: k === 0 ? i.sku : null })),
   );
@@ -442,13 +440,17 @@ export async function listCustomers(search?: string, owingOnly = false): Promise
 /** Totals and hand-over dates of the customer's finished jobs, for their history line. */
 export async function listCustomerHandedOver(customerId: string): Promise<{ total: number; deliveredAt: string | null }[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("gr_job_cards")
-    .select("total, delivered_at")
-    .eq("customer_id", customerId)
-    .eq("status", "delivered")
-    .limit(2000);
-  if (error) throw error;
+  const { rows: data } = await readPages(
+    (from, to) =>
+      supabase
+        .from("gr_job_cards")
+        .select("total, delivered_at")
+        .eq("customer_id", customerId)
+        .eq("status", "delivered")
+        .order("id")
+        .range(from, to),
+    20_000,
+  );
   return data.map((j) => ({ total: Number(j.total), deliveredAt: j.delivered_at }));
 }
 
@@ -497,15 +499,19 @@ export async function dailyReport(from: string, to: string): Promise<ReportDayDT
 /** Labour lines booked in the range (UTC timestamps), with mechanic, job number and plate; for the mechanic pay sheet. */
 export async function listLabourLines(fromTs: string, toTs: string): Promise<LabourLine[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("gr_job_labour")
-    .select("id, created_at, description, amount, mechanic_id, job_id, gr_mechanics(name), gr_job_cards(job_no, gr_vehicles(plate))")
-    .is("reversed_at", null)
-    .gte("created_at", fromTs)
-    .lt("created_at", toTs)
-    .order("created_at")
-    .limit(5000);
-  if (error) throw new Error("report_unavailable");
+  const { rows: data } = await readPages(
+    (from, to) =>
+      supabase
+        .from("gr_job_labour")
+        .select("id, created_at, description, amount, mechanic_id, job_id, gr_mechanics(name), gr_job_cards(job_no, gr_vehicles(plate))")
+        .is("reversed_at", null)
+        .gte("created_at", fromTs)
+        .lt("created_at", toTs)
+        .order("created_at")
+        .order("id")
+        .range(from, to),
+    50_000,
+  );
   return data.map((l) => ({
     id: l.id,
     createdAt: l.created_at,
@@ -576,15 +582,19 @@ export async function previousReading(vehicleId: string, beforeIso: string): Pro
 export async function listJobsForComebacks(fromTs: string, toTs: string): Promise<ComebackJobDTO[]> {
   const since = new Date(Date.parse(fromTs) - COMEBACK_DAYS * 86_400_000).toISOString();
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("gr_job_cards")
-    .select(COMEBACK_COLUMNS)
-    .neq("status", "cancelled")
-    .lt("opened_at", toTs)
-    .or(`opened_at.gte.${since},delivered_at.gte.${since}`)
-    .order("opened_at")
-    .limit(5000);
-  if (error) throw new Error("report_unavailable");
+  const { rows: data } = await readPages(
+    (from, to) =>
+      supabase
+        .from("gr_job_cards")
+        .select(COMEBACK_COLUMNS)
+        .neq("status", "cancelled")
+        .lt("opened_at", toTs)
+        .or(`opened_at.gte.${since},delivered_at.gte.${since}`)
+        .order("opened_at")
+        .order("id")
+        .range(from, to),
+    50_000,
+  );
   return (data as unknown as ComebackRow[]).map(toComebackJob);
 }
 
@@ -658,14 +668,18 @@ export async function getServicePlan(vehicleId: string): Promise<ServicePlanDTO 
 /** Every odometer reading on the garage's job cards (cancelled jobs left out), for the km estimates. */
 export async function listOdometerReadings(): Promise<{ vehicleId: string; at: string; km: number }[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("gr_job_cards")
-    .select("vehicle_id, opened_at, odometer_km")
-    .not("odometer_km", "is", null)
-    .neq("status", "cancelled")
-    .order("opened_at", { ascending: false })
-    .limit(10000);
-  if (error) throw error;
+  const { rows: data } = await readPages(
+    (from, to) =>
+      supabase
+        .from("gr_job_cards")
+        .select("vehicle_id, opened_at, odometer_km")
+        .not("odometer_km", "is", null)
+        .neq("status", "cancelled")
+        .order("opened_at", { ascending: false })
+        .order("id")
+        .range(from, to),
+    50_000,
+  );
   return data.flatMap((r) => (r.odometer_km != null ? [{ vehicleId: r.vehicle_id, at: r.opened_at, km: r.odometer_km }] : []));
 }
 
