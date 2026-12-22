@@ -68,7 +68,7 @@ export default async function StatusPage({ params }: { params: Promise<{ token: 
                   className={cn(
                     "flex size-8 shrink-0 items-center justify-center rounded-full border-2",
                     step.state === "done" && "border-foreground bg-foreground text-background",
-                    step.state === "current" && "border-foreground bg-plate text-foreground",
+                    step.state === "current" && "border-on-plate bg-plate text-on-plate",
                     step.state === "todo" && "border-border text-muted-foreground",
                   )}
                   aria-hidden

@@ -36,6 +36,8 @@
 
   /* Garage's one bold thing: the plate field and "ready" tag, black on plate yellow. */
   --plate: #f4c430;
+  /* The plate keeps its yellow in the dark theme, so the ink and edge on it stay black there too (not --foreground). */
+  --on-plate: #141414;
 
   --radius: 0.375rem;
   --background: var(--paper);
@@ -133,6 +135,7 @@
   --color-urgent: var(--urgent);
   --color-sync: var(--sync);
   --color-plate: var(--plate);
+  --color-on-plate: var(--on-plate);
   --color-shelf: var(--rule);
   --color-rule: var(--rule);
   --color-border: var(--border);

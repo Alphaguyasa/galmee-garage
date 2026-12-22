@@ -112,8 +112,10 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     <div className="grid grid-cols-1 gap-6">
       <header className="grid gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Link href={`/vehicles/${job.vehicle.id}`} aria-label={t("history")}>
+          {/* The plate is the visible name; screen readers also hear where it goes (label in name). */}
+          <Link href={`/vehicles/${job.vehicle.id}`}>
             <Plate plate={job.vehicle.plate} className="text-xl" />
+            <span className="sr-only">, {t("history")}</span>
           </Link>
           <StatusTag status={job.status} />
         </div>

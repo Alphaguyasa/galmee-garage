@@ -33,7 +33,7 @@ export function StatusTag({ status }: { status: JobStatus }) {
     <StatusBadge
       tone={TONES[status] ?? "neutral"}
       icon={ICONS[status] ?? CircleDashed}
-      className={status === "ready" ? "bg-plate text-foreground" : undefined}
+      className={status === "ready" ? "bg-plate text-on-plate" : undefined}
     >
       {t(status)}
     </StatusBadge>
