@@ -32,6 +32,7 @@ npm run dev
 | `NEXT_PUBLIC_SUPABASE_URL` | app | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | app | Publishable key only; the service-role key is never used here |
 | `SENTRY_DSN` | server, optional | Sends server errors to Sentry; never `NEXT_PUBLIC_` |
+| `GALMEE_PAY_TO` | Vercel (server, optional) | The name and Telebirr number subscriptions are paid to, shown on the subscription page. Unset means the page shows no payment steps |
 
 SMS and Telegram credentials live only in Supabase Edge Function secrets.
 

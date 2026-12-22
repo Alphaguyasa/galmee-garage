@@ -40,6 +40,7 @@ const optionalUuid = z.union([z.literal(""), uuid]).transform((v) => v || undefi
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const uuidParam = uuid;
+export const dayParam = day;
 export const plateParam = z.string().trim().max(24);
 
 export const JOB_STATUSES = ["open", "in_progress", "waiting_parts", "ready", "delivered", "cancelled"] as const;

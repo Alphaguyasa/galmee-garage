@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BarChart3, CalendarClock, FileUp, Users, Warehouse } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { BarChart3, CalendarClock, CreditCard, FileUp, Users, Warehouse } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
 import { addMechanicAction, resetDemoAction, setMechanicActiveAction } from "@/actions/garage";
 import { addBayAction, setBayActiveAction } from "@/actions/bays";
 import { ActionForm } from "@/components/garage/action-form";
 import { buttonVariants } from "@/components/ui/button";
+import { subscriptionStrings } from "@/lib/galmee/billing-payments";
 import { DEMO_TENANT } from "@/lib/demo";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
@@ -17,7 +18,7 @@ import { getSession } from "@/server/dal/session";
 export default async function SettingsPage() {
   const { profile, tenant } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const [t, tReports, tService, tImport, tBays, mechanics, bays] = await Promise.all([
+  const [t, tReports, tService, tImport, tBays, mechanics, bays, locale] = await Promise.all([
     getTranslations("settings"),
     getTranslations("reports"),
     getTranslations("service"),
@@ -25,6 +26,7 @@ export default async function SettingsPage() {
     getTranslations("bays"),
     listMechanics(false),
     listBays(false),
+    getLocale(),
   ]);
 
   return (
@@ -45,6 +47,10 @@ export default async function SettingsPage() {
       <Link href="/vehicles/import" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
         <FileUp aria-hidden />
         {tImport("link")}
+      </Link>
+      <Link href="/subscription" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
+        <CreditCard aria-hidden />
+        {subscriptionStrings(locale).title}
       </Link>
       {profile.role === "owner" && tenant.name === DEMO_TENANT ? (
         <section className="grid grid-cols-1 gap-2 rounded-md border bg-card p-4">

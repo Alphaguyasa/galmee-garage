@@ -1,21 +1,23 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { Warehouse, Wrench } from "lucide-react";
+import { Banknote, Warehouse, Wrench } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListSheet } from "@/components/galmee/list-row";
 import { JobRow } from "@/components/garage/job-row";
 import { SelectField } from "@/components/garage/fields";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { STALE_AFTER_DAYS, YARD_ORDER, daysInYard } from "@/lib/yard-board";
 import { listBays } from "@/server/dal/bays";
 import { listMechanics, listOpenJobs } from "@/server/dal/garage";
+import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ mechanic?: string }> }) {
   const { mechanic } = await searchParams;
   const selected = uuidParam.safeParse(mechanic).success ? mechanic : undefined;
-  const [t, tJobs, mechanics, jobs, bays] = await Promise.all([getTranslations("work"), getTranslations("jobs"), listMechanics(), listOpenJobs(selected), listBays()]);
+  const [t, tJobs, mechanics, jobs, bays, { profile }, locale] = await Promise.all([getTranslations("work"), getTranslations("jobs"), listMechanics(), listOpenJobs(selected), listBays(), getSession(), getLocale()]);
 
   // Grouped by mechanic so each person sees their own column of work: what needs hands first
   // (yard board order), oldest first, with cars past the yard limit flagged.
@@ -34,6 +36,13 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   return (
     <div className="grid grid-cols-1 gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+      {/* Owner and manager find it under Reports. */}
+      {profile.role === "staff" ? (
+        <Link href="/cash" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card md:max-w-sm")}>
+          <Banknote aria-hidden />
+          {cashDayStrings(locale).linkMine}
+        </Link>
+      ) : null}
       {bays.length > 0 ? (
         <Link href="/bays" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card md:max-w-sm")}>
           <Warehouse aria-hidden />

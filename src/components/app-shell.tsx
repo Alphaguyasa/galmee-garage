@@ -16,6 +16,8 @@ type ShellProps = {
   roleLabel: string;
   canManage: boolean;
   role: string;
+  /** A note under the header on every screen, such as a payment that is due. */
+  notice?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -37,10 +39,10 @@ function TenantBadge({
   );
 }
 
-export async function AppShell({ tenantName, logoUrl, userName, roleLabel, canManage, role, children }: ShellProps) {
+export async function AppShell({ tenantName, logoUrl, userName, roleLabel, canManage, role, notice, children }: ShellProps) {
   const [t, tCommon] = await Promise.all([getTranslations("auth"), getTranslations("common")]);
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr] print:block">
+    <div className="min-h-dvh md:grid md:grid-cols-[17rem_1fr] print:block">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-foreground"
@@ -51,7 +53,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, canMa
         <TenantBadge tenantName={tenantName} logoUrl={logoUrl} />
         <OfflineSync role={role} />
         <AppNav variant="side" canManage={canManage} />
-        <div className="mt-auto grid gap-3">
+        <div className="mt-auto grid grid-cols-1 gap-3">
           <div className="text-sm">
             <div className="truncate font-medium">{userName}</div>
             <div className="text-muted-foreground">{roleLabel}</div>
@@ -86,6 +88,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, canMa
           </div>
         </header>
         <OfflineBanner label={tCommon("offline")} className="print:hidden" />
+        <div className="print:hidden">{notice}</div>
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-24 md:p-8 print:m-0 print:p-0">{children}</main>
       </div>
 

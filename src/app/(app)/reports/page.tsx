@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ClipboardList, Download, RotateCcw, Wallet } from "lucide-react";
+import { Banknote, ClipboardList, Download, RotateCcw, Wallet } from "lucide-react";
 import { DataList } from "@/components/galmee/data-list";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { formatBirr } from "@/lib/money";
 import { REPORT_RANGES, addisToday, parseReportRange, reportRangeDates, type ReportRange } from "@/lib/report-range";
 import { cn } from "@/lib/utils";
@@ -52,6 +53,10 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           {t("export")}
         </a>
       </nav>
+      <Link href="/cash" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal md:max-w-md")}>
+        <Banknote aria-hidden />
+        {cashDayStrings(locale).link}
+      </Link>
       <Link href="/reports/jobs" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal md:max-w-md")}>
         <ClipboardList aria-hidden />
         {t("jobsLink")}
