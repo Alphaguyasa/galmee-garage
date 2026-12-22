@@ -62,7 +62,10 @@ export async function ServicePlanSection({
             <p className="text-muted-foreground">{t("noLast")}</p>
           )}
           {next ? <p className="font-semibold">{t("next", { when: next })}</p> : null}
-          {kmMonths !== null && Number.isFinite(kmMonths) ? (
+          {plan.nextKm != null && plan.currentKm != null ? (
+            <p className="num text-muted-foreground">{t("nowKm", { km: plan.currentKm.toLocaleString("en-US") })}</p>
+          ) : null}
+          {kmMonths !== null && Number.isFinite(kmMonths) && serviceState(plan, today) !== "due" ? (
             <p className="text-muted-foreground">{kmMonths === 0 ? t("kmDueNow") : t("kmInMonths", { months: kmMonths })}</p>
           ) : null}
         </div>

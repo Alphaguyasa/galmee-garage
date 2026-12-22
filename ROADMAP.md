@@ -26,7 +26,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Staff invite
 - [x] Per-mechanic labour report
 - [x] Mechanic pay sheet: each mechanic's labour lines in the period and, at the share the owner types in, what each one is owed; labour with no mechanic shown apart; printable
-- [ ] Service-due reminders (by km or months) queued as SMS: plan per car on its page, the service-due list and the send button are in and work by months; reminding by km needs a database change (the km due check only sees the odometer of the last service itself)
+- [x] Service-due reminders (by km or months) queued as SMS: plan per car on its page, the service-due list and the send button; a car counts as due by date or by its newest odometer reading, whichever comes first
 - [x] Export all tenant data to Excel
 - [x] Car page: how far the car is driven a month and its estimated km today, from the odometer readings on its job cards; the service plan says in about how many months the km service falls due
 - [x] Service due list: each car's km service estimated from its odometer readings; cars probably past it are listed with the due ones and get a reminder SMS from the garage's phone
@@ -118,7 +118,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt (80 mm job invoice done; invoice sent as a text message from the garage's phone by SMS or Telegram done; automatic Telegram copy from the garage's bot open)
 - [x] Job invoice as a text message from the invoice screen: car, km, parts and labour lines (long jobs summarised), totals and balance; sent by SMS to the customer's number, shared to Telegram, or copied
 - [x] Data import from Excel/CSV: parts list (name, code, unit, price, cost, reorder level, opening stock; header in English, Amharic or Afaan Oromo; parts already in the list are skipped)
-- [ ] Data import from Excel/CSV: cars and their owners
+- [x] Data import from Excel/CSV: cars and their owners
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps

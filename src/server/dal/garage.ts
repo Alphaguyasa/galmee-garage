@@ -9,6 +9,7 @@ import { commonLabour, type CommonLabour } from "@/lib/common-labour";
 import { addisToday } from "@/lib/report-range";
 import { LEAD_DAYS, forecastStockOut, type StockForecast } from "@/lib/stock-forecast";
 import type { KnownPart, PartImportRow } from "@/lib/part-import";
+import { byOwner, type VehicleImportRow } from "@/lib/vehicle-import";
 import type { JobStatus } from "@/server/validation";
 import type { Database, Enums } from "@/lib/database.types";
 import { getSession } from "@/server/dal/session";
@@ -103,7 +104,7 @@ export async function getJobByNo(jobNo: number): Promise<JobDTO | null> {
 
 export async function listOpenJobs(mechanicId?: string): Promise<JobDTO[]> {
   const supabase = await createClient();
-  let q = supabase.from("gr_job_cards").select(JOB_COLUMNS).in("status", OPEN_STATUSES).order("opened_at").limit(100);
+  let q = supabase.from("gr_job_cards").select(JOB_COLUMNS).in("status", OPEN_STATUSES).order("opened_at").limit(500);
   if (mechanicId) q = q.eq("mechanic_id", mechanicId);
   const { data, error } = await q;
   if (error) throw error;
@@ -360,6 +361,43 @@ export async function addPartItem(input: { name: string; sku?: string; unit: str
   return { ok: true, data: undefined };
 }
 
+/** Every plate the garage has, so an import skips the cars already there. */
+export async function listKnownPlates(): Promise<string[]> {
+  const supabase = await createClient();
+  const { rows } = await readPages((from, to) => supabase.from("gr_vehicles").select("plate").order("id").range(from, to), 50_000);
+  return rows.map((v) => v.plate);
+}
+
+/**
+ * Adds imported cars and their owners through `gr_import_vehicle`, a few owners at a time; one owner's cars go one
+ * after the other so they share one customer. A plate added by someone else in the meantime counts as `existing`.
+ */
+export async function importVehicles(rows: VehicleImportRow[]): Promise<{ added: number; existing: number; failed: number }> {
+  const supabase = await createClient();
+  const count = { added: 0, existing: 0, failed: 0 };
+  const groups = byOwner(rows);
+  const worker = async () => {
+    for (let group = groups.shift(); group; group = groups.shift()) {
+      for (const r of group) {
+        const { data, error } = await supabase.rpc("gr_import_vehicle", {
+          p_plate: r.plate,
+          p_customer_name: r.owner,
+          p_customer_phone: r.phone ?? undefined,
+          p_make: r.make ?? undefined,
+          p_model: r.model ?? undefined,
+          p_year: r.year ?? undefined,
+          p_color: r.color ?? undefined,
+        });
+        if (error) count.failed++;
+        else if (data === "exists") count.existing++;
+        else count.added++;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  return count;
+}
+
 /** Every part the garage has (active or not), by each of its names and its code, so an import skips them. */
 export async function listKnownParts(): Promise<KnownPart[]> {
   const supabase = await createClient();
@@ -412,6 +450,13 @@ export async function receiveStock(input: { item: string; qty: number; cost: num
   if (!requireManager(profile.role)) return { ok: false, error: "not_allowed" };
   const supabase = await createClient();
   const { error } = await supabase.rpc("receive_stock", { p_item: input.item, p_qty: input.qty, p_cost: input.cost });
+  return error ? failure(error.message) : { ok: true, data: undefined };
+}
+
+/** Back to the scripted demo state; the database refuses anyone but the owner of the demo garage. */
+export async function resetDemo(): Promise<Result> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("gr_demo_reset");
   return error ? failure(error.message) : { ok: true, data: undefined };
 }
 
@@ -638,6 +683,8 @@ export type ServicePlanDTO = {
   lastDate: string | null;
   nextKm: number | null;
   nextDate: string | null;
+  /** The newest odometer reading on any of the car's job cards, open ones too. */
+  currentKm: number | null;
   remindedAt: string | null;
 };
 
@@ -653,9 +700,10 @@ const toPlan = (r: ServiceDueRow): ServicePlanDTO => ({
   lastDate: r.last_date,
   nextKm: r.next_km,
   nextDate: r.next_date,
+  currentKm: r.current_km,
   remindedAt: r.reminded_at,
 });
-const SERVICE_COLUMNS = "vehicle_id, plate, customer_name, phone, every_km, every_months, last_km, last_date, next_km, next_date, reminded_at";
+const SERVICE_COLUMNS = "vehicle_id, plate, customer_name, phone, every_km, every_months, last_km, last_date, next_km, next_date, current_km, reminded_at";
 
 /** The car's service plan with its last service and next due point, or null when it has none. */
 export async function getServicePlan(vehicleId: string): Promise<ServicePlanDTO | null> {
@@ -686,14 +734,18 @@ export async function listOdometerReadings(): Promise<{ vehicleId: string; at: s
 /** Every car with a service plan, soonest due first (cars never handed over last). */
 export async function listServicePlans(): Promise<ServicePlanDTO[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("gr_service_due")
-    .select(SERVICE_COLUMNS)
-    .order("next_date", { ascending: true, nullsFirst: false })
-    .order("plate")
-    .limit(500);
-  if (error) throw error;
-  return (data as ServiceDueRow[]).map(toPlan);
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("gr_service_due")
+        .select(SERVICE_COLUMNS)
+        .order("next_date", { ascending: true, nullsFirst: false })
+        .order("plate")
+        .order("vehicle_id")
+        .range(from, to),
+    10_000,
+  );
+  return (rows as ServiceDueRow[]).map(toPlan);
 }
 
 /** Owner/manager (RLS): set or change the car's plan. */

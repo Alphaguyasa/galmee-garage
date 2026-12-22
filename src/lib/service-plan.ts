@@ -21,18 +21,23 @@ export function parseServicePlan(km: string, months: string): ServicePlanInput {
   return { ok: true, everyKm: k, everyMonths: m };
 }
 
-export type ServiceDueRow = { nextDate: string | null; nextKm: number | null; lastKm: number | null; lastDate: string | null };
+export type ServiceDueRow = { nextDate: string | null; nextKm: number | null; lastKm: number | null; lastDate: string | null; currentKm?: number | null };
+
+/** The database queues a km reminder from this many km before the service, so the list says "soon" from there too. */
+export const SOON_KM = 500;
 
 /**
- * How close the next service is: "due" when the date has come, "soon" within the days given,
- * "ok" when later, "unknown" when the car has no handed-over job yet (nothing to count from).
+ * How close the next service is, by date or by the newest odometer reading, whichever comes first: "due" when
+ * reached, "soon" within the days given or the last 500 km, "ok" when later, "unknown" when the car has no handed-over job yet (nothing to count from).
  */
 export function serviceState(row: ServiceDueRow, today: string, soonDays = 7): "due" | "soon" | "ok" | "unknown" {
   if (!row.nextDate && row.nextKm == null) return "unknown";
+  const kmLeft = row.nextKm != null && row.currentKm != null ? row.nextKm - row.currentKm : null;
+  if (kmLeft !== null && kmLeft <= 0) return "due";
   if (row.nextDate) {
     if (row.nextDate <= today) return "due";
     const days = (Date.parse(`${row.nextDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000;
     if (days <= soonDays) return "soon";
   }
-  return "ok";
+  return kmLeft !== null && kmLeft <= SOON_KM ? "soon" : "ok";
 }

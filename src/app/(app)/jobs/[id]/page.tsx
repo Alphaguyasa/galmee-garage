@@ -2,7 +2,7 @@ import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { CalendarClock, ClipboardList, FileSignature, Printer, RotateCcw } from "lucide-react";
+import { CalendarClock, ClipboardList, FileSignature, Printer, RotateCcw, Warehouse } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   addLabourAction,
@@ -32,6 +32,9 @@ import { formatBirr } from "@/lib/money";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
 import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listCommonLabour, listJobPayDates, listMechanics, listParts, previousReading } from "@/server/dal/garage";
+import { listBays, listJobBookings } from "@/server/dal/bays";
+import { clockLabel, minutesOn } from "@/lib/bays";
+import { addisDay } from "@/lib/galmee/eth-calendar";
 import { getSession } from "@/server/dal/session";
 import { getStatusLinkToken } from "@/server/dal/status-link";
 import { uuidParam, type JobStatus } from "@/server/validation";
@@ -63,13 +66,14 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [job, lines, mechanics, parts, { profile, tenant }, t, linkToken, tLink, commonLabour] = await Promise.all([
+  const [job, lines, mechanics, parts, { profile, tenant }, t, tBays, linkToken, tLink, commonLabour] = await Promise.all([
     getJob(id),
     getJobLines(id, locale),
     listMechanics(),
     listParts(locale),
     getSession(),
     getTranslations("job"),
+    getTranslations("bays"),
     getStatusLinkToken(id),
     getTranslations("statusLink"),
     // Suggestions only; without them the form works as before.
@@ -105,6 +109,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const linkOpen = job.status !== "cancelled" && !(job.status === "delivered" && !linkToken);
   const open = job.status !== "delivered" && job.status !== "cancelled";
   const canManage = profile.role !== "staff";
+  const [bays, bookings] = open ? await Promise.all([listBays(false), listJobBookings(job.id)]) : [[], []];
   const vehicleName = [job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ");
   const nextSteps = NEXT[job.status];
 
@@ -192,6 +197,34 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           <FileSignature aria-hidden />
           {tWork("estimateLink")}
         </Link>
+      ) : null}
+
+      {bays.some((b) => b.active) || bookings.length > 0 ? (
+        <section className="grid gap-2 rounded-md border bg-card p-4 md:max-w-sm" aria-labelledby="bay-title">
+          <h2 id="bay-title" className="text-lg font-semibold">{tBays("jobTitle")}</h2>
+          {bookings.length > 0 ? (
+            <ul className="grid gap-1">
+              {bookings.map((b) => {
+                const day = addisDay(new Date(b.startsAt));
+                return (
+                  <li key={b.id}>
+                    <Link href={`/bays?day=${day}`} className="inline-flex min-h-8 items-center underline underline-offset-4">
+                      {tBays("jobBooking", {
+                        bay: bays.find((x) => x.id === b.bayId)?.name ?? "",
+                        date: formatEthiopianDate(day, locale, { withEra: false }),
+                        time: clockLabel(minutesOn(day, b.startsAt, b.endsAt).from, locale),
+                      })}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+          <Link href={`/bays?job=${job.id}#book`} className={buttonVariants({ variant: "outline", size: "lg" })}>
+            <Warehouse aria-hidden />
+            {tBays("bookForJob")}
+          </Link>
+        </section>
       ) : null}
 
       {job.status !== "delivered" ? (

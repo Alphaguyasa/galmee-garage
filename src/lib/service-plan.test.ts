@@ -29,4 +29,15 @@ describe("serviceState", () => {
     expect(serviceState(row(null), today)).toBe("unknown");
     expect(serviceState(row(null, 85000), today)).toBe("ok");
   });
+  it("counts the newest odometer reading: soon in the last 500 km, due when reached", () => {
+    const at = (currentKm: number | null, nextDate: string | null = null) => serviceState({ ...row(nextDate, 85000), currentKm }, today);
+    expect(at(null)).toBe("ok");
+    expect(at(84499)).toBe("ok");
+    expect(at(84500)).toBe("soon");
+    expect(at(85000)).toBe("due");
+    // Whichever comes first wins.
+    expect(at(85001, "2027-06-01")).toBe("due");
+    expect(at(84600, "2027-06-01")).toBe("soon");
+    expect(at(80000, "2026-12-01")).toBe("due");
+  });
 });

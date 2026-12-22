@@ -1,24 +1,30 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BarChart3, CalendarClock, Users } from "lucide-react";
+import { BarChart3, CalendarClock, FileUp, Users, Warehouse } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { addMechanicAction, setMechanicActiveAction } from "@/actions/garage";
+import { addMechanicAction, resetDemoAction, setMechanicActiveAction } from "@/actions/garage";
+import { addBayAction, setBayActiveAction } from "@/actions/bays";
 import { ActionForm } from "@/components/garage/action-form";
 import { buttonVariants } from "@/components/ui/button";
+import { DEMO_TENANT } from "@/lib/demo";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { listBays } from "@/server/dal/bays";
 import { listMechanics } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 
 export default async function SettingsPage() {
-  const { profile } = await getSession();
+  const { profile, tenant } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const [t, tReports, tService, mechanics] = await Promise.all([
+  const [t, tReports, tService, tImport, tBays, mechanics, bays] = await Promise.all([
     getTranslations("settings"),
     getTranslations("reports"),
     getTranslations("service"),
+    getTranslations("vehicleImport"),
+    getTranslations("bays"),
     listMechanics(false),
+    listBays(false),
   ]);
 
   return (
@@ -36,6 +42,20 @@ export default async function SettingsPage() {
         <Users aria-hidden />
         {t("staffLink")}
       </Link>
+      <Link href="/vehicles/import" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
+        <FileUp aria-hidden />
+        {tImport("link")}
+      </Link>
+      {profile.role === "owner" && tenant.name === DEMO_TENANT ? (
+        <section className="grid gap-2 rounded-md border bg-card p-4">
+          <h2 className="text-lg font-semibold">{t("resetTitle")}</h2>
+          <p className="text-sm text-muted-foreground">{t("resetHint")}</p>
+          <details>
+            <summary className="inline-flex min-h-10 cursor-pointer items-center font-medium underline underline-offset-4">{t("reset")}</summary>
+            <ActionForm action={resetDemoAction} submitLabel={t("resetConfirm")} doneLabel={t("resetDone")} variant="destructive" />
+          </details>
+        </section>
+      ) : null}
       <section className="grid gap-2">
         <h2 className="text-lg font-semibold">{t("mechanics")}</h2>
         {mechanics.length === 0 ? (
@@ -64,6 +84,38 @@ export default async function SettingsPage() {
           <div className="grid gap-2">
             <Label htmlFor="phone">{t("phone")}</Label>
             <Input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="off" maxLength={16} />
+          </div>
+        </ActionForm>
+      </section>
+      <section id="bays" className="grid scroll-mt-20 gap-2">
+        <h2 className="text-lg font-semibold">{tBays("setupTitle")}</h2>
+        <p className="text-sm text-muted-foreground">{tBays("setupHint")}</p>
+        {bays.length > 0 ? (
+          <>
+            <ul>
+              {bays.map((b) => (
+                <li key={b.id} className="flex items-center justify-between gap-3 border-b py-2">
+                  <span className="min-w-0">
+                    <span className="block font-medium break-words">{b.name}</span>
+                    {b.active ? null : <span className="text-sm text-muted-foreground">{tBays("off")}</span>}
+                  </span>
+                  <ActionForm action={setBayActiveAction} submitLabel={b.active ? tBays("switchOff") : tBays("switchOn")} variant="outline" className="inline">
+                    <input type="hidden" name="bay" value={b.id} />
+                    <input type="hidden" name="active" value={b.active ? "false" : "true"} />
+                  </ActionForm>
+                </li>
+              ))}
+            </ul>
+            <Link href="/bays" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card")}>
+              <Warehouse aria-hidden />
+              {tBays("open")}
+            </Link>
+          </>
+        ) : null}
+        <ActionForm action={addBayAction} submitLabel={tBays("add")} doneLabel={tBays("added")}>
+          <div className="grid gap-2">
+            <Label htmlFor="bayName">{tBays("name")}</Label>
+            <Input id="bayName" name="bayName" required maxLength={40} autoComplete="off" />
           </div>
         </ActionForm>
       </section>

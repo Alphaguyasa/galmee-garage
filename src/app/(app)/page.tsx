@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Hourglass, Plus, Search, Wrench } from "lucide-react";
+import { DEMO_TENANT } from "@/lib/demo";
 import { loadDemoDataAction } from "@/actions/garage";
 import { ActionForm } from "@/components/garage/action-form";
 import { EmptyState } from "@/components/galmee/empty-state";
@@ -23,8 +24,6 @@ import { dailyReport, getJobByNo, listOpenJobs, searchVehicles } from "@/server/
 import { getSession } from "@/server/dal/session";
 import { plateParam } from "@/server/validation";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
-
-const DEMO_TENANT = "Galmee Garage Demo";
 
 export default async function PlatePage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;

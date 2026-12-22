@@ -95,6 +95,17 @@ export const mechanicSchema = z.object({
 });
 export const mechanicIdSchema = z.object({ mechanic: uuid, active: z.enum(["true", "false"]) });
 
+export const baySchema = z.object({ bayName: z.string().trim().min(1).max(40) });
+export const bayActiveSchema = z.object({ bay: uuid, active: z.enum(["true", "false"]) });
+export const bookBaySchema = z.object({
+  bay: uuid,
+  day,
+  start: z.coerce.number().int().min(0).max(1439),
+  length: z.coerce.number().int().min(15).max(720),
+  job: optionalUuid,
+  note: optionalText(120),
+});
+
 export const itemSchema = z.object({
   name: z.string().trim().min(2).max(120),
   sku: optionalText(40),

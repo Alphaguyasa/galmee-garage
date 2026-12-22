@@ -52,7 +52,7 @@ export default async function ServiceDuePage() {
       ) : (
         <>
           <SendServiceReminders />
-          {rows.some((r) => r.kmMonths === 0 && r.state !== "due") ? <p className="text-sm text-muted-foreground">{t("listKmNote")}</p> : null}
+          {rows.some((r) => r.kmMonths === 0 && r.state === "ok") ? <p className="text-sm text-muted-foreground">{t("listKmNote")}</p> : null}
           <ul className="grid gap-2">
             {rows.map(({ p, state, next, kmMonths, kmNow }) => (
               <li key={p.vehicleId} className="grid gap-2">
@@ -66,7 +66,10 @@ export default async function ServiceDuePage() {
                     {p.phone ? ` · ${p.phone}` : ` · ${t("noPhone")}`}
                   </span>
                   {next ? <span className="text-sm font-semibold">{t("next", { when: next })}</span> : null}
-                  {kmMonths !== null && Number.isFinite(kmMonths) ? (
+                  {p.nextKm != null && p.currentKm != null ? (
+                    <span className="num text-sm text-muted-foreground">{t("nowKm", { km: p.currentKm.toLocaleString("en-US") })}</span>
+                  ) : null}
+                  {state !== "due" && kmMonths !== null && Number.isFinite(kmMonths) ? (
                     <span className={`text-sm ${kmMonths === 0 ? "font-semibold text-warn" : "text-muted-foreground"}`}>
                       {kmMonths === 0 ? t("kmDueNow") : t("kmInMonths", { months: kmMonths })}
                     </span>
@@ -75,7 +78,7 @@ export default async function ServiceDuePage() {
                     <span className="text-xs text-muted-foreground">{t("reminded", { date: formatEthiopianDate(p.remindedAt.slice(0, 10), locale, { withEra: false }) })}</span>
                   ) : null}
                 </Link>
-                {kmMonths === 0 && state !== "due" && p.phone && kmNow !== null ? (
+                {kmMonths === 0 && state === "ok" && p.phone && kmNow !== null ? (
                   <a
                     href={smsHref(p.phone, t("kmSms", { garage: tenant.name, name: p.customerName ?? "", plate: p.plate, km: kmNow.toLocaleString("en-US") }))}
                     className={cn(buttonVariants({ variant: "outline", size: "lg" }), "justify-self-start bg-card")}

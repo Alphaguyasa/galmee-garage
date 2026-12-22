@@ -7,6 +7,8 @@ import * as statusLink from "@/server/dal/status-link";
 import { getSession, getUserId } from "@/server/dal/session";
 import { parseServicePlan } from "@/lib/service-plan";
 import { MAX_IMPORT_CHARS, planPartImport } from "@/lib/part-import";
+import { planVehicleImport } from "@/lib/vehicle-import";
+import { addisToday } from "@/lib/report-range";
 import { getTranslations } from "next-intl/server";
 import {
   addLabourSchema,
@@ -167,6 +169,23 @@ export async function importPartsAction(_prev: PartImportState, formData: FormDa
   return { added, skipped: plan.problems.length, failed, stockFailed };
 }
 
+export type VehicleImportState = { error?: string; added?: number; skipped?: number; failed?: number } | undefined;
+
+/** Adds the cars and owners of a CSV file; planned again here from the text, like the parts import. */
+export async function importVehiclesAction(_prev: VehicleImportState, formData: FormData): Promise<VehicleImportState> {
+  const denied = await requireManager();
+  if (denied) return { error: "errorRole" };
+  const csv = formData.get("csv");
+  if (typeof csv !== "string" || csv.trim() === "") return { error: "errorEmpty" };
+  if (csv.length > MAX_IMPORT_CHARS) return { error: "errorTooBig" };
+  const plan = planVehicleImport(csv, await garage.listKnownPlates(), Number(addisToday().slice(0, 4)));
+  if (plan.rows.length === 0) return { error: "errorNothing" };
+  const { added, existing, failed } = await garage.importVehicles(plan.rows);
+  if (added === 0 && existing === 0) return { error: "errorSave" };
+  revalidatePath("/");
+  return { added, skipped: plan.problems.length + existing, failed };
+}
+
 export async function receiveStockAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const denied = await requireManager();
   if (denied) return denied;
@@ -184,6 +203,15 @@ export async function loadDemoDataAction(): Promise<ActionState> {
   if (!result.ok) return { error: result.error };
   revalidatePath("/");
   revalidatePath("/parts");
+  return { done: true };
+}
+
+/** The demo garage only: back to the scripted state. The database checks the owner and the business name again. */
+export async function resetDemoAction(): Promise<ActionState> {
+  await requireLogin();
+  const result = await garage.resetDemo();
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/", "layout");
   return { done: true };
 }
 
