@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Printer } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { StatusTag } from "@/components/garage/job-row";
+import { CorrectVehicle } from "@/components/garage/correct-details";
 import { PhotoThumb } from "@/components/garage/photo-thumb";
 import { Plate } from "@/components/garage/plate";
 import { ServicePlanSection } from "@/components/garage/service-plan";
@@ -55,9 +56,16 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
           {vehicle.color ? ` · ${vehicle.color}` : ""}
         </p>
         <p className="text-sm text-muted-foreground">
-          {vehicle.ownerName ?? tJobs("noOwner")}
+          {vehicle.customerId && vehicle.ownerName ? (
+            <Link href={`/customers/${vehicle.customerId}`} className="underline underline-offset-4">
+              {vehicle.ownerName}
+            </Link>
+          ) : (
+            tJobs("noOwner")
+          )}
           {vehicle.ownerPhone ? ` · ${vehicle.ownerPhone}` : ""}
         </p>
+        {vehicle.notes ? <p className="rounded-md border bg-card p-3 text-sm break-words md:max-w-md">{vehicle.notes}</p> : null}
         <p className="text-sm text-muted-foreground">{t("visits", { count: jobs.length })}</p>
         {km ? (
           <p className="text-sm">
@@ -90,6 +98,10 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
         today={addisToday()}
         kmEstimate={km}
       />
+
+      {profile.role !== "staff" ? (
+        <CorrectVehicle vehicle={{ id: vehicle.id, plate: vehicle.plate, make: vehicle.make, model: vehicle.model, year: vehicle.year, color: vehicle.color, notes: vehicle.notes }} />
+      ) : null}
 
       {fitted.length > 0 ? (
         <details className="group rounded-md border bg-card p-3">

@@ -106,7 +106,9 @@
     "not_approved": "Only work the customer agreed to can go on the job.",
     "line_has_approval": "That line already has an answer tied to it. Choose another line.",
     "photo_locked": "The car is handed over or money was taken, so its photos stay.",
-    "nothing_ticked": "Tick at least one line."
+    "nothing_ticked": "Tick at least one line.",
+    "plate_exists": "Another car already has that plate.",
+    "bad_year": "That year does not look right."
   },
   "status": {
     "open": "Waiting",
@@ -900,5 +902,18 @@
     "gone": "No longer on the parts list",
     "short": "Not enough in stock ({onHand} left)",
     "add": "Add to this job"
+  },
+  "correct": {
+    "customer": "Correct name or phone",
+    "vehicle": "Correct the car's details",
+    "year": "Year",
+    "color": "Colour",
+    "notes": "Note about this car",
+    "notesPlaceholder": "Alarm switch under the seat",
+    "newOwner": "The car has a new owner",
+    "newOwnerHint": "Only the car moves. Earlier jobs, and what is owed on them, stay with the owner before.",
+    "changeOwner": "Change owner",
+    "save": "Save",
+    "saved": "Saved."
   }
 }

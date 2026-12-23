@@ -17,10 +17,10 @@ import { getSession } from "@/server/dal/session";
 export type Result<T = void> = { ok: true; data: T } | { ok: false; error: string };
 
 type Names = { name_en: string; name_am: string | null; name_om: string | null };
-export type VehicleRef = { id: string; plate: string; make: string | null; model: string | null };
+export type VehicleRef = { id: string; plate: string; make: string | null; model: string | null; notes?: string | null };
 
 const JOB_COLUMNS =
-  "id, job_no, status, complaint, work_done, odometer_km, parts_total, labour_total, total, paid_total, balance, opened_at, ready_at, delivered_at, mechanic_id, gr_vehicles(id, plate, make, model), customers(id, name, phone), gr_mechanics(id, name)" as const;
+  "id, job_no, status, complaint, work_done, odometer_km, parts_total, labour_total, total, paid_total, balance, opened_at, ready_at, delivered_at, mechanic_id, gr_vehicles(id, plate, make, model, notes), customers(id, name, phone), gr_mechanics(id, name)" as const;
 
 export type JobDTO = {
   id: string;
@@ -217,7 +217,7 @@ export async function setPartCost(part: string, cost: number): Promise<Result> {
 }
 
 export type VehicleHistory = {
-  vehicle: VehicleRef & { color: string | null; year: number | null; ownerName: string | null; ownerPhone: string | null };
+  vehicle: VehicleRef & { color: string | null; notes: string | null; customerId: string | null; year: number | null; ownerName: string | null; ownerPhone: string | null };
   jobs: (JobDTO & { lines: JobLines })[];
 };
 
@@ -225,7 +225,7 @@ export type VehicleHistory = {
 export async function getVehicleHistory(id: string, locale: string): Promise<VehicleHistory | null> {
   const supabase = await createClient();
   const [vehicle, jobs] = await Promise.all([
-    supabase.from("gr_vehicles").select("id, plate, make, model, color, year, customers(name, phone)").eq("id", id).maybeSingle(),
+    supabase.from("gr_vehicles").select("id, plate, make, model, color, year, notes, customer_id, customers(name, phone)").eq("id", id).maybeSingle(),
     supabase.from("gr_job_cards").select(JOB_COLUMNS).eq("vehicle_id", id).neq("status", "cancelled").order("opened_at", { ascending: false }).limit(100),
   ]);
   if (vehicle.error) throw vehicle.error;
@@ -236,7 +236,7 @@ export async function getVehicleHistory(id: string, locale: string): Promise<Veh
   return {
     vehicle: {
       id: vehicle.data.id, plate: vehicle.data.plate, make: vehicle.data.make, model: vehicle.data.model,
-      color: vehicle.data.color, year: vehicle.data.year,
+      color: vehicle.data.color, notes: vehicle.data.notes, customerId: vehicle.data.customer_id, year: vehicle.data.year,
       ownerName: vehicle.data.customers?.name ?? null, ownerPhone: vehicle.data.customers?.phone ?? null,
     },
     jobs: list.map((j) => ({ ...j, lines: lines.get(j.id) ?? { parts: [], labour: [], payments: [] } })),

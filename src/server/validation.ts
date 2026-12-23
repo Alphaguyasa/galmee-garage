@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { plateKey } from "@/lib/plate";
 
 export const MIN_PASSWORD = 10;
 
@@ -68,6 +69,27 @@ export const approvalLineSchema = z.object({
   ]),
   clientRef: uuid,
 });
+
+const orNull = (max: number) => z.string().trim().max(max).transform((v) => v || null);
+
+export const customerDetailsSchema = z.object({
+  id: uuid,
+  name: z.string().trim().min(2).max(120),
+  phone: z.union([z.literal(""), phoneSchema]).transform((v) => v || null),
+});
+
+export const vehicleDetailsSchema = z.object({
+  id: uuid,
+  // At least two characters the plate search knows, as when a job is opened.
+  plate: z.string().trim().max(20).refine((v) => plateKey(v).length >= 2).transform((v) => v.toUpperCase()),
+  make: orNull(60),
+  model: orNull(60),
+  year: z.union([z.literal(""), z.coerce.number().int().min(1950).max(new Date().getFullYear() + 1)]).transform((v) => (v === "" ? null : v)),
+  color: orNull(40),
+  notes: orNull(400),
+});
+
+export const changeOwnerSchema = z.object({ id: uuid, name: z.string().trim().min(2).max(120), phone: phoneSchema });
 
 export const newJobSchema = z.object({
   plate: z.string().trim().min(2).max(20),

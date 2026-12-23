@@ -106,7 +106,9 @@
     "not_approved": "Kan maamilli itti walii gale qofatu hojii irra gala.",
     "line_has_approval": "Sararri sun duraan deebii qaba. Kan biraa filadhu.",
     "photo_locked": "Konkolaataan kennameera ykn kaffaltiin fudhatameera; kanaaf suuraaleen ni turu.",
-    "nothing_ticked": "Yoo xiqqaate sarara tokko filadhu."
+    "nothing_ticked": "Yoo xiqqaate sarara tokko filadhu.",
+    "plate_exists": "Konkolaataan biraa gabatee kana qaba.",
+    "bad_year": "Barri sun sirrii hin fakkaatu."
   },
   "status": {
     "open": "Eegaa jira",
@@ -900,5 +902,18 @@
     "gone": "Tarree meeshaalee keessa hin jiru",
     "short": "Kuusaa keessa gahaan hin jiru ({onHand} hafe)",
     "add": "Hojii kanatti dabali"
+  },
+  "correct": {
+    "customer": "Maqaa ykn bilbila sirreessi",
+    "vehicle": "Odeeffannoo konkolaataa sirreessi",
+    "year": "Bara oomishaa",
+    "color": "Halluu",
+    "notes": "Yaadannoo waa'ee konkolaataa",
+    "notesPlaceholder": "Furtuun alaarmii teessoo jala jira",
+    "newOwner": "Konkolaatichi abbaa haaraa qaba",
+    "newOwnerHint": "Kan darbu konkolaaticha qofa. Hojiiwwan darbanii fi idaan isaanii maqaa abbaa duraatiin turu.",
+    "changeOwner": "Abbaa jijjiiri",
+    "save": "Olkaa'i",
+    "saved": "Olkaa'ameera."
   }
 }

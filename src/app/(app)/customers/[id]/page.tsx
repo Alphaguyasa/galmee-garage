@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ListSheet } from "@/components/galmee/list-row";
+import { CorrectCustomer } from "@/components/garage/correct-details";
 import { JobRow } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
 import type { Locale } from "@/i18n/config";
@@ -56,6 +57,8 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
           </p>
         ) : null}
       </header>
+
+      {profile.role !== "staff" ? <CorrectCustomer customer={customer} /> : null}
 
       <section className="grid gap-2">
         <h2 className="text-lg font-semibold">{t("vehicles")}</h2>

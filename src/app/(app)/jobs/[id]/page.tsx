@@ -163,6 +163,8 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         </p>
       </header>
 
+      {job.vehicle.notes ? <p className="rounded-md border bg-card p-3 text-sm break-words md:max-w-xl">{job.vehicle.notes}</p> : null}
+
       {kmBelowEarlier ? (
         <p role="note" className="rounded-md border border-warning/50 bg-warning/10 p-3 text-sm md:max-w-xl">
           {t("kmBelowEarlier", { km: (job.odometerKm ?? 0).toLocaleString("en-US"), earlier: kmBelowEarlier.km.toLocaleString("en-US") })}{" "}
