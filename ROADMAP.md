@@ -178,3 +178,7 @@ Not planned for now: vehicle photos, and saved quotes (estimates are on the job 
 - [x] A proforma for an insurance, an office or an NGO: from a job card with its parts and work, or empty with the garage's own prices to pick from; VAT left out, added or already in the price, valid for some days, TIN and conditions remembered; on A4 in any of the three languages, as PDF or as text
 - [x] Reports, the mechanics' pay sheet and comebacks for any earlier Ethiopian month, not only the last days
 - [x] The days of a report for the accountant as an Excel file: cars, labour and parts beside the money that came in by way of paying, and every payment with its job and plate, money taken back as minus
+
+## M-shelf: the parts store in order
+
+- [x] Count the whole shelf on the phone: part after part without showing what the book says, kept for three days; at the end the differences with what is missing in birr, saved together, and a part that went onto a job meanwhile is asked for again

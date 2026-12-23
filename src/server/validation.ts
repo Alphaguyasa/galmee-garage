@@ -183,6 +183,11 @@ export const countStockSchema = z.object({
   reason: z.enum(COUNT_REASONS),
 });
 
+const pieces = z.number().min(0).max(1_000_000);
+export const partsCountSchema = z.object({
+  lines: z.array(z.object({ item: uuid, expected: z.number().min(0), counted: pieces })).min(1).max(2000),
+});
+
 export const receiveSchema = z.object({
   item: uuid,
   qty: typed(z.coerce.number().positive().max(1_000_000)),

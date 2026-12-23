@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarClock, FileUp, TriangleAlert } from "lucide-react";
+import { CalendarClock, ClipboardCheck, FileUp, TriangleAlert } from "lucide-react";
 import { addItemAction } from "@/actions/garage";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { ActionForm } from "@/components/garage/action-form";
@@ -203,6 +203,13 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
               </div>
             </div>
           </ActionForm>
+          <Link
+            href="/parts/count"
+            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}
+          >
+            <ClipboardCheck aria-hidden />
+            {t("countLink")}
+          </Link>
           <Link
             href="/parts/import"
             className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}

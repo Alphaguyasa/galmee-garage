@@ -334,7 +334,8 @@
     "offLink": "Parts not in use",
     "offHint": "These parts are not on the parts list.",
     "offBack": "Back to all parts",
-    "offNone": "Every part is in use."
+    "offNone": "Every part is in use.",
+    "countLink": "Count the shelf (all parts)"
   },
   "partImport": {
     "title": "Import parts",
@@ -1072,5 +1073,32 @@
     "signGarage": "Signature of the garage",
     "follow": "Scan to follow the job",
     "noLink": "Make the status link on the job card first and a code to follow the repair is printed on this paper."
+  },
+  "partsCount": {
+    "title": "Count the shelf",
+    "intro": "Search for a part, count it, go to the next. The stock changes only when you save the differences at the end. The count stays on this phone for three days.",
+    "progress": "{done} of {total} parts counted",
+    "searchLabel": "Find the part to count",
+    "noMatch": "No part matches.",
+    "doneBadge": "Counted",
+    "zeroHint": "Type 0 when there is none left. Parts already written on a job card are not counted.",
+    "record": "Counted, next",
+    "cancel": "Cancel",
+    "errorQty": "Type a number, for example 24. Type 0 when there is none left.",
+    "counted": "{name} counted.",
+    "againTitle": "Count again",
+    "againHint": "These went onto a job or were received after you counted them.",
+    "differences": "Differences",
+    "noDifferences": "So far the shelf matches the book.",
+    "short": "Missing, at cost",
+    "over": "Extra, at cost",
+    "bookShelf": "Book {book}, counted {found}",
+    "save": "{count, plural, one {Save # difference} other {Save # differences}}",
+    "finish": "Finish the count",
+    "left": "{count, plural, one {# not counted yet} other {# not counted yet}}",
+    "saved": "{count, plural, one {# correction saved.} other {# corrections saved.}}",
+    "someChanged": "Saved: {count}. The rest went onto a job or was received meanwhile; count those again.",
+    "errorSave": "Saved: {count}. The rest could not be saved. Check your connection and save again.",
+    "onShelf": "Pieces on the shelf"
   }
 }

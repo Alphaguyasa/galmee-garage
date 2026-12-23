@@ -334,7 +334,8 @@
     "offLink": "Meeshaalee itti hin fayyadamne",
     "offHint": "Meeshaaleen kun tarree meeshaalee keessa hin jiran.",
     "offBack": "Gara meeshaalee hundaatti deebi'i",
-    "offNone": "Meeshaaleen hundi itti fayyadamaa jiru."
+    "offNone": "Meeshaaleen hundi itti fayyadamaa jiru.",
+    "countLink": "Kuusaa lakkaa'i (meeshaalee hunda)"
   },
   "partImport": {
     "title": "Meeshaalee galchi",
@@ -1072,5 +1073,32 @@
     "signGarage": "Mallattoo gaaraajii",
     "follow": "Hojii hordofuuf iskaanii godhi",
     "noLink": "Dura kaardii hojii irratti liinkii haala hojii uumaa; sana booda koodiin suphaa ittiin hordofan waraqaa kana irratti maxxanfama."
+  },
+  "partsCount": {
+    "title": "Kuusaa lakkaa'i",
+    "intro": "Meeshaa barbaadi, lakkaa'i, gara itti aanuutti darbi. Kuusaan kan jijjiiramu dhuma irratti garaagarummaa yoo galmeessite qofa. Lakkoofsi bilbila kana irra guyyaa sadii tura.",
+    "progress": "Meeshaalee {total} keessaa {done} lakkaa'aman",
+    "searchLabel": "Meeshaa lakkaa'amu barbaadi",
+    "noMatch": "Meeshaan wal fakkaatu hin jiru.",
+    "doneBadge": "Lakkaa'ame",
+    "zeroHint": "Yoo homtuu hin hafne 0 galchi. Meeshaaleen kaardii hojii irratti galmaa'an hin lakkaa'aman.",
+    "record": "Lakkaa'ame, itti aanu",
+    "cancel": "Dhiisi",
+    "errorQty": "Lakkoofsa galchi, fakkeenyaaf 24. Yoo homtuu hin hafne 0 galchi.",
+    "counted": "{name} lakkaa'ameera.",
+    "againTitle": "Irra deebi'ii lakkaa'i",
+    "againHint": "Isaan kun erga lakkoofteen booda hojiif ba'aniiru yookaan galaniiru.",
+    "differences": "Garaagarummaa",
+    "noDifferences": "Hanga ammaatti kuusaan galmee waliin walsima.",
+    "short": "Kan hir'ate, gatii bittaatiin",
+    "over": "Kan caale, gatii bittaatiin",
+    "bookShelf": "Galmee {book}, kan lakkaa'ame {found}",
+    "save": "{count, plural, one {Garaagarummaa # galmeessi} other {Garaagarummaa # galmeessi}}",
+    "finish": "Lakkoofsa xumuri",
+    "left": "{count, plural, one {# ammallee hin lakkaa'amne} other {# ammallee hin lakkaa'amne}}",
+    "saved": "{count, plural, one {Sirreeffamni # galmaa'eera.} other {Sirreeffamoonni # galmaa'aniiru.}}",
+    "someChanged": "Kan galmaa'e: {count}. Kan hafan gidduutti hojiif ba'an yookaan galan; isaan irra deebi'ii lakkaa'i.",
+    "errorSave": "Kan galmaa'e: {count}. Kan hafan galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii galmeessi.",
+    "onShelf": "Baay'ina kuusaa keessa jiru"
   }
 }
