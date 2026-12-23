@@ -103,3 +103,15 @@ export function formatEthiopianDate(
 export function daysBetween(to: Date | string, from: Date | string = new Date()): number {
   return gregorianToJdn(parseGregorian(to)) - gregorianToJdn(parseGregorian(from));
 }
+
+/** Sunday first, like Date.getUTCDay(). */
+const WEEKDAYS: Record<Locale, readonly string[]> = {
+  am: ["እሑድ", "ሰኞ", "ማክሰኞ", "ረቡዕ", "ሐሙስ", "ዓርብ", "ቅዳሜ"],
+  om: ["Dilbata", "Wiixata", "Kibxata", "Roobii", "Kamisa", "Jimaata", "Sanbata"],
+  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+};
+
+/** The name of a day given as 'YYYY-MM-DD'. */
+export function weekdayName(day: string, locale: Locale): string {
+  return WEEKDAYS[locale][new Date(`${day}T00:00:00Z`).getUTCDay()];
+}

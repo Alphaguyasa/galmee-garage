@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bayDay, bookingTimes, clock, clockLabel, ethClock, firstFreeStart, freeSpans, minutesOn } from "./bays";
+import { bayDay, bookingTimes, clock, clockLabel, ethClock, firstFreeStart, freeSpans, minutesOn, nextFreeSlots } from "./bays";
 
 describe("clocks", () => {
   it("writes the 24-hour clock", () => {
@@ -55,5 +55,38 @@ describe("bayDay", () => {
   it("falls back to today", () => {
     for (const bad of [undefined, "", "x", "2026-02-31", "1999-01-01", "2030-01-01"]) expect(bayDay(bad, "2026-12-22")).toBe("2026-12-22");
     expect(bayDay("2026-12-24", "2026-12-22")).toBe("2026-12-24");
+  });
+});
+
+describe("nextFreeSlots", () => {
+  const book = (bayId: string, day: string, start: number, length: number) => {
+    const { starts, ends } = bookingTimes(day, start, length);
+    return { bayId, startsAt: starts, endsAt: ends };
+  };
+  const at = { today: "2026-12-22", nowMinutes: 0 };
+
+  it("offers the bay that is free first, one time a day", () => {
+    const bookings = [book("a", "2026-12-22", 480, 240), book("b", "2026-12-22", 480, 60)];
+    expect(nextFreeSlots(["a", "b"], bookings, { ...at, length: 120, max: 2 })).toEqual([
+      { day: "2026-12-22", bayId: "b", start: 540 },
+      { day: "2026-12-23", bayId: "a", start: 480 },
+    ]);
+  });
+  it("skips gaps the job does not fit in and days that are full", () => {
+    const bookings = [book("a", "2026-12-22", 540, 480), book("a", "2026-12-23", 360, 720)];
+    expect(nextFreeSlots(["a"], bookings, { ...at, length: 120, max: 1 })).toEqual([{ day: "2026-12-24", bayId: "a", start: 480 }]);
+    expect(nextFreeSlots(["a"], bookings, { ...at, length: 60, max: 1 })).toEqual([{ day: "2026-12-22", bayId: "a", start: 480 }]);
+  });
+  it("does not offer time already past, and starts on a half hour", () => {
+    expect(nextFreeSlots(["a"], [], { ...at, nowMinutes: 605, length: 60, max: 1 })[0].start).toBe(630);
+    expect(nextFreeSlots(["a"], [], { ...at, nowMinutes: 1070, length: 60, max: 1 })[0].day).toBe("2026-12-23");
+    expect(nextFreeSlots(["a"], [book("a", "2026-12-22", 480, 75)], { ...at, length: 60, max: 1 })[0].start).toBe(570);
+  });
+  it("counts a booking that runs over midnight on both days", () => {
+    expect(nextFreeSlots(["a"], [book("a", "2026-12-22", 1020, 1020)], { ...at, nowMinutes: 1000, length: 60, max: 1 })).toEqual([{ day: "2026-12-23", bayId: "a", start: 600 }]);
+  });
+  it("gives up when the job is longer than a working day or there is no bay", () => {
+    expect(nextFreeSlots(["a"], [], { ...at, length: 720 })).toEqual([]);
+    expect(nextFreeSlots([], [], { ...at, length: 60 })).toEqual([]);
   });
 });

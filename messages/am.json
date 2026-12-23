@@ -811,7 +811,10 @@
     "open": "የዛሬን ቦታዎች ይመልከቱ",
     "jobTitle": "ሊፍት ወይም ቦታ",
     "jobBooking": "{bay}፦ {date}፣ {time}",
-    "bookForJob": "ለዚህ መኪና ቦታ ያስይዙ"
+    "bookForJob": "ለዚህ መኪና ቦታ ያስይዙ",
+    "nextFree": "ቀጣይ ክፍት ጊዜ",
+    "nextFreeHint": "ሥራው ምን ያህል ይወስዳል? ለማስያዝ ጊዜውን ይጫኑ።",
+    "nextFreeNone": "በሚቀጥሉት {days} ቀናት ይህን ያህል ክፍት ጊዜ የለም።"
   },
   "approvals": {
     "title": "የተስማሙበት ተጨማሪ ሥራ",

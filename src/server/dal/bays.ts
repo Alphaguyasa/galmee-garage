@@ -37,14 +37,14 @@ const toBooking = (b: BookingRow): BayBookingDTO => ({
   job: b.gr_job_cards ? { id: b.gr_job_cards.id, jobNo: b.gr_job_cards.job_no, plate: b.gr_job_cards.gr_vehicles?.plate ?? "" } : null,
 });
 
-/** Live bookings that touch `day` (Addis Ababa), also those that started the evening before. */
-export async function listBayBookings(day: string): Promise<BayBookingDTO[]> {
+/** Live bookings that touch `day` (Addis Ababa) or the `days` that start there, also those that started the evening before. */
+export async function listBayBookings(day: string, days = 1): Promise<BayBookingDTO[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("gr_bay_bookings")
     .select(BOOKING_COLUMNS)
     .is("cancelled_at", null)
-    .lt("starts_at", dayStartUtc(shiftDay(day, 1)))
+    .lt("starts_at", dayStartUtc(shiftDay(day, days)))
     .gt("ends_at", dayStartUtc(day))
     .order("starts_at")
     .limit(1000);

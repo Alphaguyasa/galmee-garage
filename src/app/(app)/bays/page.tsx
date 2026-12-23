@@ -11,8 +11,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
-import { BAY_LENGTHS, START_TIMES, bayDay, clock, clockLabel, firstFreeStart, freeSpans, minutesOn } from "@/lib/bays";
-import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { BAY_LENGTHS, LOOK_AHEAD_DAYS, START_TIMES, bayDay, clock, clockLabel, firstFreeStart, freeSpans, minutesOn, nextFreeSlots } from "@/lib/bays";
+import { formatEthiopianDate, weekdayName } from "@/lib/ethiopian-date";
 import { shiftDay } from "@/lib/galmee/eth-calendar";
 import { addisToday } from "@/lib/report-range";
 import { cn } from "@/lib/utils";
@@ -21,15 +21,20 @@ import { listOpenJobs } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
+/** The lengths worth looking ahead for, in minutes. */
+const SEARCH_LENGTHS = [60, 120, 240, 480];
+
 /** One day of the garage's lifts and bays: what is booked, what is free, and the form to book. */
-export default async function BaysPage({ searchParams }: { searchParams: Promise<{ day?: string; job?: string }> }) {
-  const { day: rawDay, job: rawJob } = await searchParams;
+export default async function BaysPage({ searchParams }: { searchParams: Promise<{ day?: string; job?: string; bay?: string; start?: string; fit?: string }> }) {
+  const { day: rawDay, job: rawJob, bay: rawBay, start: rawStart, fit: rawFit } = await searchParams;
   const today = addisToday();
   const day = bayDay(rawDay, today);
-  const [{ profile }, bays, bookings, jobs, t, locale] = await Promise.all([
+  const fit = SEARCH_LENGTHS.find((n) => String(n) === rawFit);
+  const [{ profile }, bays, bookings, ahead, jobs, t, locale] = await Promise.all([
     getSession(),
     listBays(false),
     listBayBookings(day),
+    fit ? listBayBookings(today, LOOK_AHEAD_DAYS) : Promise.resolve([]),
     listOpenJobs(),
     getTranslations("bays"),
     getLocale() as Promise<Locale>,
@@ -40,6 +45,12 @@ export default async function BaysPage({ searchParams }: { searchParams: Promise
 
   const { from: nowMinutes } = minutesOn(day, new Date().toISOString(), new Date().toISOString());
   const active = bays.filter((b) => b.active);
+  const now = new Date().toISOString();
+  const slots = fit ? nextFreeSlots(active.map((b) => b.id), ahead, { today, nowMinutes: minutesOn(today, now, now).from, length: fit }) : [];
+  const duration = (m: number) => (m < 60 ? t("minutes", { n: m }) : t("hours", { n: m / 60 }));
+  // A free time that was tapped arrives in the address and fills the form.
+  const pickedBay = active.some((b) => b.id === rawBay) ? rawBay : undefined;
+  const pickedStart = START_TIMES.some((m) => String(m) === rawStart) ? rawStart : undefined;
   // A bay that was switched off stays in view on the days it still has bookings, so nobody turns up to a surprise.
   const shown = bays
     .filter((b) => b.active || bookings.some((k) => k.bayId === b.id))
@@ -57,7 +68,9 @@ export default async function BaysPage({ searchParams }: { searchParams: Promise
             <ChevronLeft aria-hidden />
           </Link>
           <p className="min-w-0 text-center">
-            <span className="block font-semibold">{formatEthiopianDate(day, locale)}</span>
+            <span className="block font-semibold">
+              {weekdayName(day, locale)}, {formatEthiopianDate(day, locale)}
+            </span>
             {day === today ? (
               <span className="text-sm text-muted-foreground">{t("today")}</span>
             ) : (
@@ -136,25 +149,65 @@ export default async function BaysPage({ searchParams }: { searchParams: Promise
         </div>
       )}
 
+      {active.length > 0 ? (
+        <section id="next-free" aria-labelledby="next-free-title" className="grid scroll-mt-20 gap-3 rounded-md border bg-card p-4 md:max-w-md">
+          <h2 id="next-free-title" className="text-lg font-semibold">{t("nextFree")}</h2>
+          <p className="text-sm text-muted-foreground">{t("nextFreeHint")}</p>
+          <ul className="flex flex-wrap gap-2">
+            {SEARCH_LENGTHS.map((m) => (
+              <li key={m}>
+                <Link
+                  href={`${link(day)}&fit=${m}#next-free`}
+                  aria-current={m === fit ? "true" : undefined}
+                  className={buttonVariants({ variant: m === fit ? "default" : "outline", size: "lg" })}
+                >
+                  {duration(m)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {fit && slots.length === 0 ? <p role="status" className="text-sm">{t("nextFreeNone", { days: LOOK_AHEAD_DAYS })}</p> : null}
+          {slots.length > 0 ? (
+            <ul className="grid gap-2">
+              {slots.map((s) => (
+                <li key={s.day}>
+                  <Link
+                    href={`${link(s.day)}&fit=${fit}&bay=${s.bayId}&start=${s.start}#book`}
+                    className="grid min-h-12 content-center gap-0.5 rounded-md border px-3 py-2 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <span className="num font-semibold">
+                      {s.day === today ? t("today") : weekdayName(s.day, locale)}, {clockLabel(s.start, locale)}
+                    </span>
+                    <span className="text-sm break-words text-muted-foreground">
+                      {formatEthiopianDate(s.day, locale, { withEra: false })} · {active.find((b) => b.id === s.bayId)?.name}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
+
       {active.length > 0 && day >= today ? (
         <section id="book" aria-labelledby="book-title" className="grid scroll-mt-20 gap-3 rounded-md border bg-card p-4 md:max-w-md">
           <h2 id="book-title" className="text-lg font-semibold">{t("bookTitle")}</h2>
-          <p className="text-sm text-muted-foreground">{t("bookDay", { date: formatEthiopianDate(day, locale) })}</p>
+          <p className="text-sm text-muted-foreground">{t("bookDay", { date: `${weekdayName(day, locale)}, ${formatEthiopianDate(day, locale, { withEra: false })}` })}</p>
           {/* A new day gets a fresh form, so its first free time is the one offered. */}
-          <ActionForm key={day} action={bookBayAction} submitLabel={t("book")} doneLabel={t("booked")}>
+          <ActionForm key={`${day} ${pickedBay} ${pickedStart} ${fit}`} action={bookBayAction} submitLabel={t("book")} doneLabel={t("booked")}>
             <input type="hidden" name="day" value={day} />
-            <SelectField name="bay" label={t("bay")} options={active.map((b) => ({ value: b.id, label: b.name }))} />
+            <SelectField name="bay" label={t("bay")} defaultValue={pickedBay} options={active.map((b) => ({ value: b.id, label: b.name }))} />
             <SelectField
               name="start"
               label={t("start")}
-              defaultValue={String(firstFreeStart(shown.map((s) => s.free)))}
+              defaultValue={pickedStart ?? String(firstFreeStart(shown.map((s) => s.free)))}
               options={START_TIMES.map((m) => ({ value: String(m), label: clockLabel(m, locale) }))}
             />
             <SelectField
               name="length"
               label={t("length")}
-              defaultValue="60"
-              options={BAY_LENGTHS.map((m) => ({ value: String(m), label: m < 60 ? t("minutes", { n: m }) : t("hours", { n: m / 60 }) }))}
+              defaultValue={String(fit ?? 60)}
+              options={BAY_LENGTHS.map((m) => ({ value: String(m), label: duration(m) }))}
             />
             <SelectField
               name="job"

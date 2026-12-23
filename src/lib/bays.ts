@@ -72,3 +72,33 @@ export function bayDay(raw: string | undefined, today: string): string {
   if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw) || Number.isNaN(Date.parse(raw)) || new Date(raw).toISOString().slice(0, 10) !== raw) return today;
   return raw >= shiftDay(today, -366) && raw <= shiftDay(today, 366) ? raw : today;
 }
+
+export type FreeSlot = { day: string; bayId: string; start: number };
+
+/** How far ahead the next free times are looked for. */
+export const LOOK_AHEAD_DAYS = 14;
+
+/**
+ * The earliest free time of each day that fits a job of `length` minutes in working hours, on whichever bay is
+ * free first; at most `max` days, counted from `today` and never before `nowMinutes` on that day.
+ */
+export function nextFreeSlots(
+  bayIds: readonly string[],
+  bookings: readonly { bayId: string; startsAt: string; endsAt: string }[],
+  { today, nowMinutes, length, max = 3 }: { today: string; nowMinutes: number; length: number; max?: number },
+): FreeSlot[] {
+  const found: FreeSlot[] = [];
+  for (let i = 0; i < LOOK_AHEAD_DAYS && found.length < max; i++) {
+    const day = shiftDay(today, i);
+    let best: FreeSlot | null = null;
+    for (const bayId of bayIds) {
+      const taken = bookings.filter((b) => b.bayId === bayId).map((b) => minutesOn(day, b.startsAt, b.endsAt)).filter((s) => s.to > s.from);
+      for (const span of freeSpans(taken, i === 0 ? nowMinutes : 0)) {
+        const start = Math.ceil(span.from / 30) * 30;
+        if (start + length <= span.to && (!best || start < best.start)) best = { day, bayId, start };
+      }
+    }
+    if (best) found.push(best);
+  }
+  return found;
+}

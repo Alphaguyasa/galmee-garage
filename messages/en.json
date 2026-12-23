@@ -811,7 +811,10 @@
     "open": "See today's bays",
     "jobTitle": "Lift or bay",
     "jobBooking": "{bay}: {date}, {time}",
-    "bookForJob": "Book a bay for this car"
+    "bookForJob": "Book a bay for this car",
+    "nextFree": "Next free time",
+    "nextFreeHint": "How long does the job take? Tap a time to book it.",
+    "nextFreeNone": "Nothing free that long in the next {days} days."
   },
   "approvals": {
     "title": "Extra work agreed",

@@ -811,7 +811,10 @@
     "open": "Iddoowwan har'aa ilaali",
     "jobTitle": "Liiftii ykn iddoo",
     "jobBooking": "{bay}: {date}, {time}",
-    "bookForJob": "Konkolaataa kanaaf iddoo qabsiisi"
+    "bookForJob": "Konkolaataa kanaaf iddoo qabsiisi",
+    "nextFree": "Yeroo bilisaa itti aanu",
+    "nextFreeHint": "Hojichi hammam fudhata? Qabsiisuuf yeroo tuqi.",
+    "nextFreeNone": "Guyyoota {days} itti aanan keessatti yeroon bilisaa hammana dheeratu hin jiru."
   },
   "approvals": {
     "title": "Hojii dabalataa walii galame",
