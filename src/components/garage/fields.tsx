@@ -10,7 +10,7 @@ import { fieldsToDay } from "@/lib/galmee/period-picker";
 import { Label } from "@/components/ui/label";
 
 export const selectClass =
-  "h-12 w-full rounded-md border border-input bg-card px-3 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
+  "h-12 w-full min-w-0 rounded-md border border-input bg-card px-3 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
 /**
  * A day picked in the Ethiopian calendar (day, month, year selects from the shared kit), with the full Ethiopian
@@ -23,7 +23,7 @@ export function DateField({ name, label, defaultValue, min }: { name: string; la
   const [value, setValue] = useState(/^\d{4}-\d{2}-\d{2}$/.test(defaultValue) ? defaultValue : (min ?? addisDay()));
   const early = Boolean(min && value < min);
   return (
-    <div className="grid gap-2">
+    <div className="grid grid-cols-1 gap-2">
       <input type="hidden" name={name} value={value} />
       <EthDateFields legend={label} lang={locale} today={shiftDay(addisDay(), 366)} value={isoToEth(value)} onChange={(e) => setValue(fieldsToDay(e))} />
       <p className={`num text-sm ${early ? "font-semibold text-destructive" : "text-muted-foreground"}`} aria-live="polite">
@@ -48,7 +48,7 @@ export function SelectField({
   options: { value: string; label: string }[];
 }) {
   return (
-    <div className="grid gap-2">
+    <div className="grid grid-cols-1 gap-2">
       <Label htmlFor={id}>{label}</Label>
       <select id={id} name={name} defaultValue={defaultValue} className={selectClass}>
         {options.map((o) => (

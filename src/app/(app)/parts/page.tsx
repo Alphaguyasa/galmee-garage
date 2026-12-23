@@ -88,7 +88,7 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
             return (
               <li key={p.id} className="grid gap-1 border-b py-3">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="min-w-0 truncate font-medium">{p.name}</span>
+                  <span className="min-w-0 font-medium break-words">{p.name}</span>
                   <span className="num shrink-0">{formatBirr(p.price, locale)}</span>
                 </div>
                 <p className="num flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
