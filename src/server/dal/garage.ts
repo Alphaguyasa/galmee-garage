@@ -1,5 +1,5 @@
 import "server-only";
-import { readPages } from "@/lib/read-pages";
+import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { garageErrorKey } from "@/lib/garage-errors";
 import { plateKey } from "@/lib/plate";
@@ -160,23 +160,33 @@ export type JobLines = {
 };
 
 export async function getJobLines(jobId: string, locale: string): Promise<JobLines> {
+  return (await listJobLines([jobId], locale)).get(jobId) ?? { parts: [], labour: [], payments: [] };
+}
+
+/** The lines of many jobs, read together: a car with fifty visits takes the same three requests as one with two. */
+export async function listJobLines(jobIds: readonly string[], locale: string): Promise<Map<string, JobLines>> {
+  const lines = new Map<string, JobLines>(jobIds.map((id) => [id, { parts: [], labour: [], payments: [] }]));
+  if (jobIds.length === 0) return lines;
   const supabase = await createClient();
   const [parts, labour, payments] = await Promise.all([
-    supabase.from("gr_job_parts").select("id, qty, unit_price, line_total, unit_cost, items(name_en, name_am, name_om, cost)").eq("job_id", jobId).is("reversed_at", null).order("created_at"),
-    supabase.from("gr_job_labour").select("id, description, amount, gr_mechanics(name)").eq("job_id", jobId).is("reversed_at", null).order("created_at"),
-    supabase.from("gr_job_payments").select("id, amount, method, created_at").eq("job_id", jobId).order("created_at"),
+    readByIds(jobIds, (ids, from, to) =>
+      supabase.from("gr_job_parts").select("id, job_id, qty, unit_price, line_total, unit_cost, items(name_en, name_am, name_om, cost)").in("job_id", ids).is("reversed_at", null).order("created_at").order("id").range(from, to),
+    ),
+    readByIds(jobIds, (ids, from, to) =>
+      supabase.from("gr_job_labour").select("id, job_id, description, amount, gr_mechanics(name)").in("job_id", ids).is("reversed_at", null).order("created_at").order("id").range(from, to),
+    ),
+    readByIds(jobIds, (ids, from, to) =>
+      supabase.from("gr_job_payments").select("id, job_id, amount, method, created_at").in("job_id", ids).order("created_at").order("id").range(from, to),
+    ),
   ]);
-  if (parts.error) throw parts.error;
-  if (labour.error) throw labour.error;
-  if (payments.error) throw payments.error;
-  return {
-    parts: parts.data.map((p) => ({
+  for (const p of parts)
+    lines.get(p.job_id)?.parts.push({
       id: p.id, name: p.items ? itemName(p.items, locale) : "", qty: p.qty, unitPrice: p.unit_price, lineTotal: Number(p.line_total),
       unitCost: Number(p.unit_cost ?? p.items?.cost ?? 0), costKept: p.unit_cost != null,
-    })),
-    labour: labour.data.map((l) => ({ id: l.id, description: l.description, amount: l.amount, mechanicName: l.gr_mechanics?.name ?? null })),
-    payments: payments.data.map((p) => ({ id: p.id, amount: p.amount, method: p.method, createdAt: p.created_at })),
-  };
+    });
+  for (const l of labour) lines.get(l.job_id)?.labour.push({ id: l.id, description: l.description, amount: l.amount, mechanicName: l.gr_mechanics?.name ?? null });
+  for (const p of payments) lines.get(p.job_id)?.payments.push({ id: p.id, amount: p.amount, method: p.method, createdAt: p.created_at });
+  return lines;
 }
 
 /** Owner or manager: what this part really cost, e.g. one bought outside for this job. The database checks role and job again. */
@@ -202,14 +212,14 @@ export async function getVehicleHistory(id: string, locale: string): Promise<Veh
   if (jobs.error) throw jobs.error;
   if (!vehicle.data) return null;
   const list = (jobs.data as unknown as JobRow[]).map(toJob);
-  const lines = await Promise.all(list.map((j) => getJobLines(j.id, locale)));
+  const lines = await listJobLines(list.map((j) => j.id), locale);
   return {
     vehicle: {
       id: vehicle.data.id, plate: vehicle.data.plate, make: vehicle.data.make, model: vehicle.data.model,
       color: vehicle.data.color, year: vehicle.data.year,
       ownerName: vehicle.data.customers?.name ?? null, ownerPhone: vehicle.data.customers?.phone ?? null,
     },
-    jobs: list.map((j, i) => ({ ...j, lines: lines[i] })),
+    jobs: list.map((j) => ({ ...j, lines: lines.get(j.id) ?? { parts: [], labour: [], payments: [] } })),
   };
 }
 
