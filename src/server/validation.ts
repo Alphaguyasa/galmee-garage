@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { plateKey } from "@/lib/plate";
 import { COUNT_REASONS } from "@/lib/stock-count";
+import { plainTyped } from "@/lib/galmee/typed-number";
+
+/** Numbers as people type them: "1,250.50" and "12,5". */
+const typed = <T extends z.ZodType>(number: T) => z.preprocess(plainTyped, number);
 
 export const MIN_PASSWORD = 10;
 
@@ -31,7 +35,7 @@ export function formToObject(formData: FormData, keys: readonly string[]) {
 }
 
 const uuid = z.string().uuid();
-const money = z.coerce.number().positive().max(100_000_000);
+const money = typed(z.coerce.number().positive().max(100_000_000));
 const optionalText = (max: number) =>
   z
     .string()
@@ -50,7 +54,7 @@ export type JobStatus = (typeof JOB_STATUSES)[number];
 export const PAY_METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
 
 /** An emptied amount takes the discount away, as zero does. */
-export const discountSchema = z.object({ job: uuid, amount: z.coerce.number().min(0).max(100_000_000), reason: z.string().trim().max(200).transform((v) => (v.length >= 3 ? v : undefined)) });
+export const discountSchema = z.object({ job: uuid, amount: typed(z.coerce.number().min(0).max(100_000_000)), reason: z.string().trim().max(200).transform((v) => (v.length >= 3 ? v : undefined)) });
 export const takeBackSchema = z.object({ payment: uuid, reason: z.string().trim().min(3).max(200) });
 
 export const partCostSchema = z.object({ job: uuid, id: uuid, cost: money });
@@ -104,15 +108,15 @@ export const newJobSchema = z.object({
   make: optionalText(60),
   model: optionalText(60),
   mechanic: optionalUuid,
-  odometer: z.union([z.literal(""), z.coerce.number().int().min(0).max(5_000_000)]).transform((v) => (v === "" ? undefined : v)),
+  odometer: z.union([z.literal(""), typed(z.coerce.number().int().min(0).max(5_000_000))]).transform((v) => (v === "" ? undefined : v)),
   clientRef: uuid,
 });
 
 export const addPartSchema = z.object({
   job: uuid,
   item: uuid,
-  qty: z.coerce.number().positive().max(100_000),
-  unitPrice: z.union([z.literal(""), z.coerce.number().min(0).max(100_000_000)]).transform((v) => (v === "" ? undefined : v)),
+  qty: typed(z.coerce.number().positive().max(100_000)),
+  unitPrice: z.union([z.literal(""), typed(z.coerce.number().min(0).max(100_000_000))]).transform((v) => (v === "" ? undefined : v)),
   clientRef: uuid,
 });
 
@@ -133,7 +137,7 @@ export const updateJobSchema = z.object({
   job: uuid,
   mechanic: optionalUuid,
   workDone: optionalText(2000),
-  odometer: z.union([z.literal(""), z.coerce.number().int().min(0).max(5_000_000)]).transform((v) => (v === "" ? undefined : v)),
+  odometer: z.union([z.literal(""), typed(z.coerce.number().int().min(0).max(5_000_000))]).transform((v) => (v === "" ? undefined : v)),
 });
 
 export const setStatusSchema = z.object({
@@ -163,17 +167,17 @@ export const itemSchema = z.object({
   name: z.string().trim().min(2).max(120),
   sku: optionalText(40),
   unit: z.string().trim().min(1).max(12),
-  price: z.coerce.number().min(0).max(100_000_000),
-  cost: z.coerce.number().min(0).max(100_000_000),
-  reorder: z.coerce.number().min(0).max(1_000_000),
-  openingQty: z.union([z.literal(""), z.coerce.number().positive().max(1_000_000)]).transform((v) => (v === "" ? undefined : v)),
+  price: typed(z.coerce.number().min(0).max(100_000_000)),
+  cost: typed(z.coerce.number().min(0).max(100_000_000)),
+  reorder: typed(z.coerce.number().min(0).max(1_000_000)),
+  openingQty: z.union([z.literal(""), typed(z.coerce.number().positive().max(1_000_000))]).transform((v) => (v === "" ? undefined : v)),
 });
 
 export const partDetailsSchema = itemSchema.omit({ openingQty: true }).extend({ item: uuid });
 export const partActiveSchema = z.object({ item: uuid, active: z.enum(["true", "false"]) });
 export const countStockSchema = z.object({
   item: uuid,
-  expected: z.coerce.number().min(0),
+  expected: typed(z.coerce.number().min(0)),
   // An empty box is not a count of zero.
   counted: z.string().trim().min(1).transform(Number).pipe(z.number().min(0).max(1_000_000)),
   reason: z.enum(COUNT_REASONS),
@@ -181,6 +185,6 @@ export const countStockSchema = z.object({
 
 export const receiveSchema = z.object({
   item: uuid,
-  qty: z.coerce.number().positive().max(1_000_000),
-  cost: z.coerce.number().min(0).max(100_000_000),
+  qty: typed(z.coerce.number().positive().max(1_000_000)),
+  cost: typed(z.coerce.number().min(0).max(100_000_000)),
 });
