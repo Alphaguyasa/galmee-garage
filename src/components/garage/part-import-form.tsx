@@ -5,6 +5,7 @@ import { useActionState, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CircleCheck, FileUp, TriangleAlert } from "lucide-react";
 import { importPartsAction } from "@/actions/garage";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
@@ -58,7 +59,7 @@ export function PartImportForm({ known }: { known: KnownPart[] }) {
   }
 
   return (
-    <form action={formAction} className="grid gap-4">
+    <KeptForm action={formAction} className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="file">{t("file")}</Label>
         <input
@@ -128,6 +129,6 @@ export function PartImportForm({ known }: { known: KnownPart[] }) {
         <FileUp className="size-5" aria-hidden />
         {plan && plan.rows.length > 0 ? t("add", { count: plan.rows.length }) : t("addNone")}
       </Button>
-    </form>
+    </KeptForm>
   );
 }
