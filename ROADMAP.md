@@ -25,6 +25,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] A page for each part: change its price or details, correct the stock after counting the shelf (with the reason), stop using it, and see every movement with the job, the person and the day
 - [x] Reorder-level low-stock list
 - [x] Parts that will run out within two weeks at the pace they go onto jobs (last 90 days) are flagged with the figures behind it and join the "to buy" list, soonest first
+- [x] The "to buy" list as a message to a seller, with suggested quantities that can be changed before it goes out; shared to Telegram or copied
 - [x] Staff invite
 - [x] Per-mechanic labour report
 - [x] Mechanic pay sheet: each mechanic's labour lines in the period and, at the share the owner types in, what each one is owed; labour with no mechanic shown apart; printable

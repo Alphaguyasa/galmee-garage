@@ -4,10 +4,12 @@ import { CalendarClock, FileUp, TriangleAlert } from "lucide-react";
 import { addItemAction } from "@/actions/garage";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { ActionForm } from "@/components/garage/action-form";
+import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
+import { buyListText } from "@/lib/buy-list";
 import { formatBirr } from "@/lib/money";
 import { listParts, partStockForecasts } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
@@ -26,9 +28,10 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
   const show = z.coerce.number().int().min(ROWS).max(10_000).safeParse(rawShow).data ?? ROWS;
   const query = searchSchema.safeParse(q ?? "").data ?? "";
   const locale = (await getLocale()) as Locale;
-  const [t, tImport, allParts, { profile }] = await Promise.all([
+  const [t, tImport, tBuy, allParts, { profile, tenant }] = await Promise.all([
     getTranslations("partsPage"),
     getTranslations("partImport"),
+    getTranslations("buyList"),
     listParts(locale, query, !offOnly),
     getSession(),
   ]);
@@ -47,6 +50,13 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
             a.onHand - a.reorderLevel - (b.onHand - b.reorderLevel),
         )
     : allParts;
+  const buyText = lowOnly
+    ? buyListText(parts.map((p) => ({ ...p, perDay: forecasts[p.id]?.perDay })), {
+        heading: tBuy("heading", { garage: tenant.name }),
+        closing: tBuy("closing"),
+        more: (count) => tBuy("more", { count }),
+      })
+    : "";
   const filterHref = (lowView: boolean, rows?: number) => {
     const params = new URLSearchParams();
     if (query) params.set("q", query);
@@ -142,6 +152,14 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
         <Link href={filterHref(lowOnly, show + ROWS)} scroll={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card md:max-w-sm")}>
           {t("showMore", { count: parts.length - show })}
         </Link>
+      ) : null}
+
+      {lowOnly && parts.length > 0 ? (
+        <section aria-labelledby="buy-title" className="grid gap-2 rounded-md border bg-card p-4 md:max-w-md">
+          <h2 id="buy-title" className="text-lg font-semibold">{tBuy("title")}</h2>
+          <p className="text-sm text-muted-foreground">{tBuy("hint")}</p>
+          <PaymentReminder key={buyText} ns="buyList" phone={null} text={buyText} editable />
+        </section>
       ) : null}
 
       {canManage && !offOnly ? (

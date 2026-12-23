@@ -971,5 +971,17 @@
       "own_use": "Gaaraajii keessatti itti fayyadame",
       "sent_back": "Gurguraatti deebi'e"
     }
+  },
+  "buyList": {
+    "title": "Meeshaalee kana gurguraa gaafadhu",
+    "hint": "Baay'inni yaada qofa: hojii ji'a tokkoo ykn dachaa sadarkaa ajajaa. Osoo hin ergin dura kan barbaadde jijjiiri.",
+    "preview": "Ergaa",
+    "sms": "SMS",
+    "share": "Qoodi",
+    "copy": "Garagalchi",
+    "copied": "Garagalfameera",
+    "heading": "{garage} meeshaalee kana barbaada:",
+    "closing": "Ni qabduu? Gatiin isaanii hoo meeqa?",
+    "more": "fi meeshaalee {count} biroo"
   }
 }

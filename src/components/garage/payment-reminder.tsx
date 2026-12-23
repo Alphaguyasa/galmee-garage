@@ -8,11 +8,14 @@ import { smsHref, telegramShareHref } from "@/lib/payment-reminder";
 
 /**
  * A ready message with send-by-SMS (from the phone's own SMS app), share and copy. Used for the
- * payment reminder and for the job invoice sent as text; `ns` picks the button labels.
+ * payment reminder, the job invoice sent as text and the buying list; `ns` picks the button labels.
+ * With `editable` the text can be changed before it goes out; give it a `key` so a new text replaces the old one.
  */
-export function PaymentReminder({ text, phone, ns = "reminder" }: { text: string; phone: string | null; ns?: "reminder" | "invoiceShare" }) {
+export function PaymentReminder({ text: ready, phone, ns = "reminder", editable = false }: { text: string; phone: string | null; ns?: "reminder" | "invoiceShare" | "buyList"; editable?: boolean }) {
   const t = useTranslations(ns);
   const fieldId = `${ns}-text`;
+  const [edited, setEdited] = useState(ready);
+  const text = editable ? edited : ready;
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -42,10 +45,11 @@ export function PaymentReminder({ text, phone, ns = "reminder" }: { text: string
       </label>
       <textarea
         id={fieldId}
-        readOnly
+        readOnly={!editable}
+        onChange={editable ? (e) => setEdited(e.target.value) : undefined}
         value={text}
         rows={ns === "reminder" ? 4 : 8}
-        className="w-full min-w-0 resize-none rounded-md border border-input bg-muted px-3 py-2 text-sm"
+        className={`w-full min-w-0 resize-none rounded-md border border-input px-3 py-2 ${editable ? "bg-card text-base" : "bg-muted text-sm"}`}
       />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {phone ? (

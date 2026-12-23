@@ -971,5 +971,17 @@
       "own_use": "Used in the garage",
       "sent_back": "Sent back to the seller"
     }
+  },
+  "buyList": {
+    "title": "Ask a seller for these parts",
+    "hint": "The quantities are a suggestion: a month of jobs, or twice the reorder level. Change what you like before you send it.",
+    "preview": "Message",
+    "sms": "SMS",
+    "share": "Share",
+    "copy": "Copy",
+    "copied": "Copied",
+    "heading": "{garage} needs these parts:",
+    "closing": "Do you have them, and at what price?",
+    "more": "{count, plural, one {and # more part} other {and # more parts}}"
   }
 }
