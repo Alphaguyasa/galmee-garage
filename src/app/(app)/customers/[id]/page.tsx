@@ -12,6 +12,7 @@ import { customerStats } from "@/lib/customer-stats";
 import { ledgerToCeilingEntries, suggestCeiling } from "@/lib/credit-ceiling";
 import { getCustomerDetail, listCustomerHandedOver } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
+import { PayJobsForm } from "@/components/garage/pay-jobs-form";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { platesLine } from "@/lib/payment-reminder";
 import { uuidParam } from "@/server/validation";
@@ -102,6 +103,16 @@ export default async function CustomerPage({ params, searchParams }: { params: P
               <JobRow key={job.id} job={job} showOwes />
             ))}
           </ListSheet>
+          {unpaidJobs.length > 1 ? (
+            <details className="mt-2 rounded-md border bg-card px-4 md:max-w-md">
+              <summary className="flex min-h-12 cursor-pointer items-center font-semibold">{t("payAllTitle")}</summary>
+              <div className="border-t py-4">
+                <PayJobsForm
+                  jobs={[...unpaidJobs].sort((x, y) => x.openedAt.localeCompare(y.openedAt)).map((j) => ({ id: j.id, jobNo: j.jobNo, plate: j.vehicle.plate, balance: j.balance }))}
+                />
+              </div>
+            </details>
+          ) : null}
         </section>
       ) : null}
 

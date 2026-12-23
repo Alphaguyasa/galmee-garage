@@ -419,7 +419,12 @@
     "account": "Ibsa herregaa maxxansuuf",
     "firstOnly": "Kun maqaan warra jalqabaa {count}.",
     "showAll": "Hunda agarsiisi",
-    "showAllLines": "Sarara {count} hunda agarsiisi"
+    "showAllLines": "Sarara {count} hunda agarsiisi",
+    "payAllTitle": "Hojii hedduu al tokkotti kaffali",
+    "payAllHint": "Dura hojii isa duraa kaffalama, sana booda kan itti aanu.",
+    "payAllSplit": "Akka maallaqni itti qoodame",
+    "payAllJob": "Hojii {no}, {plate}",
+    "payAllLeft": "ammas {amount} hafe"
   },
   "reports": {
     "title": "Gabaasa",

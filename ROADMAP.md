@@ -171,3 +171,4 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Messages to send today: cars that are ready, unpaid work per customer, service that is due; each opens in the SMS app of the garage's phone with the number and the words filled in, and the list remembers which were opened
 - [x] A payment on a job: all that is open in one tap, and the change to give back for cash
 - [x] A form that is refused (a part out of stock, a wrong phone) keeps what was typed; a second part or job from a page kept on the phone is never taken for the first one
+- [x] A customer with several unpaid jobs pays them in one go: the oldest first, with the division shown before it is recorded; without a connection it waits on the phone

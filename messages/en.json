@@ -419,7 +419,12 @@
     "account": "Statement of account for printing",
     "firstOnly": "These are the first {count} by name.",
     "showAll": "Show everyone",
-    "showAllLines": "Show all {count} lines"
+    "showAllLines": "Show all {count} lines",
+    "payAllTitle": "Pay several jobs at once",
+    "payAllHint": "The oldest job is paid off first, then the next.",
+    "payAllSplit": "How the money is divided",
+    "payAllJob": "Job {no}, {plate}",
+    "payAllLeft": "{amount} still open"
   },
   "reports": {
     "title": "Reports",

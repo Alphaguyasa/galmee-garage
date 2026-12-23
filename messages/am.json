@@ -419,7 +419,12 @@
     "account": "ለህትመት የሂሳብ መግለጫ",
     "firstOnly": "እነዚህ በስም ቅደም ተከተል የመጀመሪያዎቹ {count} ናቸው።",
     "showAll": "ሁሉንም አሳይ",
-    "showAllLines": "ሁሉንም {count} መስመሮች አሳይ"
+    "showAllLines": "ሁሉንም {count} መስመሮች አሳይ",
+    "payAllTitle": "ብዙ ሥራዎችን በአንድ ጊዜ ክፈል",
+    "payAllHint": "መጀመሪያ የቆየው ሥራ ይከፈላል፤ ከዚያ ቀጣዩ።",
+    "payAllSplit": "ገንዘቡ የተከፋፈለበት",
+    "payAllJob": "ሥራ {no}፣ {plate}",
+    "payAllLeft": "ገና {amount} ይቀራል"
   },
   "reports": {
     "title": "ሪፖርቶች",
