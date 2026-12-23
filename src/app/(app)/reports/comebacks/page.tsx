@@ -2,14 +2,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { DataList } from "@/components/galmee/data-list";
-import { buttonVariants } from "@/components/ui/button";
+import { ReportDaysNav } from "@/components/report-days-nav";
 import type { Locale } from "@/i18n/config";
 import { addisDayRange } from "@/lib/commission-sheet";
 import { comebackReport } from "@/lib/comebacks";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { addisDay } from "@/lib/service-sticker";
-import { REPORT_RANGES, addisToday, parseReportRange, reportRangeDates, type ReportRange } from "@/lib/report-range";
-import { cn } from "@/lib/utils";
+import { addisToday, reportDays } from "@/lib/report-range";
 import { listJobsForComebacks } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
 
@@ -17,12 +16,12 @@ import { getSession } from "@/server/dal/session";
  * Comebacks (owner and manager): cars that came back within 30 days of a hand-over in the
  * period, closest first, and per mechanic of the earlier job how many of their cars came back.
  */
-export default async function ComebacksPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
+export default async function ComebacksPage({ searchParams }: { searchParams: Promise<{ range?: string; month?: string }> }) {
   const sp = await searchParams;
   const { profile } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const range = sp.range ? parseReportRange(sp.range) : "month";
-  const { from, to } = reportRangeDates(range, addisToday());
+  const period = reportDays(sp, addisToday(), "month");
+  const { from, to } = period;
   const { fromTs, toTs } = addisDayRange(from, to);
   const [jobs, t, tr, tj, locale] = await Promise.all([
     listJobsForComebacks(fromTs, toTs),
@@ -46,18 +45,7 @@ export default async function ComebacksPage({ searchParams }: { searchParams: Pr
         <p className="text-sm text-muted-foreground">{t("hint")}</p>
       </div>
 
-      <nav className="flex flex-wrap gap-2" aria-label={tr("range")}>
-        {REPORT_RANGES.map((r) => (
-          <Link
-            key={r}
-            href={`/reports/comebacks?range=${r}`}
-            aria-current={r === range ? "page" : undefined}
-            className={cn(buttonVariants({ variant: r === range ? "default" : "outline" }), r !== range && "bg-card")}
-          >
-            {rangeLabel(r, tr)}
-          </Link>
-        ))}
-      </nav>
+      <ReportDaysNav path="/reports/comebacks" days={period} />
 
       {comebacks.length === 0 ? (
         <p className="rounded-md border bg-card p-4">{t("none")}</p>
@@ -119,11 +107,4 @@ export default async function ComebacksPage({ searchParams }: { searchParams: Pr
       ) : null}
     </div>
   );
-}
-
-function rangeLabel(range: ReportRange, t: (key: string, values?: Record<string, number>) => string) {
-  if (range === "today") return t("today");
-  if (range === "week") return t("thisWeek");
-  if (range === "month") return t("thisMonth");
-  return t("lastDays", { days: Number(range) });
 }

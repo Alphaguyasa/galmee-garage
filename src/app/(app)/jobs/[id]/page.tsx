@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { CalendarClock, ClipboardList, FileSignature, Printer, RotateCcw, Warehouse } from "lucide-react";
+import { CalendarClock, ClipboardList, FileSignature, FileText, Printer, RotateCcw, Warehouse } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   addLabourAction,
@@ -34,6 +34,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { proformaStrings } from "@/lib/galmee/proforma";
 import { formatBirr } from "@/lib/money";
 import { PartCost } from "@/components/garage/part-cost";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
@@ -254,6 +255,11 @@ export default async function JobPage({ params, searchParams }: { params: Promis
           {tWork("estimateLink")}
         </Link>
       ) : null}
+
+      <Link href={`/proforma?job=${job.id}`} prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal md:max-w-sm")}>
+        <FileText aria-hidden />
+        {proformaStrings(locale).title}
+      </Link>
 
       {bays.some((b) => b.active) || bookings.length > 0 ? (
         <section className="grid gap-2 rounded-md border bg-card p-4 md:max-w-sm" aria-labelledby="bay-title">

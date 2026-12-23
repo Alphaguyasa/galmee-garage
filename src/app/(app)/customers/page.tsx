@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { FileText } from "lucide-react";
 import { z } from "zod";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
+import { proformaStrings } from "@/lib/galmee/proforma";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { listCustomers } from "@/server/dal/garage";
@@ -27,7 +29,13 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   };
   return (
     <div className="grid grid-cols-1 gap-4">
-      <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+        <Link href="/proforma" prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-primary underline-offset-4 hover:underline">
+          <FileText className="size-4 shrink-0" aria-hidden />
+          {proformaStrings(locale).title}
+        </Link>
+      </div>
       <form action="/customers" className="flex items-end gap-2">
         {owingOnly ? <input type="hidden" name="owing" value="1" /> : null}
         <div className="grid min-w-0 flex-1 gap-2">

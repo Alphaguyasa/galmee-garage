@@ -450,7 +450,13 @@
     "mechanicJobs": "Hojii {count}",
     "jobsLink": "Hojii xumurame, kaffaltii hojii, bu'aa meeshaa, meeshaalee fi hojiiwwan baay'ee, ji'a Itoophiyaatiin ykn guyyoota filatteen",
     "discounts": "Hir'inni gatii {amount} hir'ateera.",
-    "cancelled": "Kaffaltii {count} haqame, waliigala {amount}; kan walitti qabame isaan malee."
+    "cancelled": "Kaffaltii {count} haqame, waliigala {amount}; kan walitti qabame isaan malee.",
+    "months": "Ji'oota darban",
+    "bookJob": "Hojii {no}",
+    "bookOther": "Liqii duraa ykn kan deebi'e",
+    "bookCars": "Konkolaattota kennaman",
+    "bookLabour": "Hojii harkaa (birrii)",
+    "bookParts": "Meeshaa (birrii)"
   },
   "statusLink": {
     "title": "Liinkii haala maamilaaf",

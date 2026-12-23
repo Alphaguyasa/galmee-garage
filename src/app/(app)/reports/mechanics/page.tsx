@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { DataList } from "@/components/galmee/data-list";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { PrintButton } from "@/components/print-button";
+import { ReportDaysNav } from "@/components/report-days-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,7 +12,7 @@ import { addisDayRange, buildCommissionSheet, parseShare } from "@/lib/commissio
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { addisDay } from "@/lib/service-sticker";
-import { REPORT_RANGES, addisToday, parseReportRange, reportRangeDates, type ReportRange } from "@/lib/report-range";
+import { addisToday, reportDays } from "@/lib/report-range";
 import { cn } from "@/lib/utils";
 import { listLabourLines } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
@@ -21,13 +21,13 @@ import { getSession } from "@/server/dal/session";
  * Mechanic pay sheet (owner and manager): each mechanic's labour lines in the period and, at the
  * share the owner types in, what each one is owed. Printable, so the mechanic can check every line.
  */
-export default async function MechanicPayPage({ searchParams }: { searchParams: Promise<{ range?: string; share?: string }> }) {
+export default async function MechanicPayPage({ searchParams }: { searchParams: Promise<{ range?: string; month?: string; share?: string }> }) {
   const sp = await searchParams;
   const { profile, tenant } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const range = sp.range ? parseReportRange(sp.range) : "month";
+  const days = reportDays(sp, addisToday(), "month");
   const share = parseShare(sp.share);
-  const { from, to } = reportRangeDates(range, addisToday());
+  const { from, to } = days;
   const { fromTs, toTs } = addisDayRange(from, to);
   const [lines, t, tr, locale] = await Promise.all([
     listLabourLines(fromTs, toTs),
@@ -52,21 +52,10 @@ export default async function MechanicPayPage({ searchParams }: { searchParams: 
         <p className="text-sm text-muted-foreground">{periodLabel}</p>
       </div>
 
-      <nav className="flex flex-wrap gap-2 print:hidden" aria-label={tr("range")}>
-        {REPORT_RANGES.map((r) => (
-          <Link
-            key={r}
-            href={`/reports/mechanics?range=${r}${shareParam}`}
-            aria-current={r === range ? "page" : undefined}
-            className={cn(buttonVariants({ variant: r === range ? "default" : "outline" }), r !== range && "bg-card")}
-          >
-            {rangeLabel(r, tr)}
-          </Link>
-        ))}
-      </nav>
+      <ReportDaysNav path="/reports/mechanics" days={days} more={shareParam} />
 
       <form action="/reports/mechanics" className="flex flex-wrap items-end gap-2 print:hidden">
-        <input type="hidden" name="range" value={range} />
+        {days.range ? <input type="hidden" name="range" value={days.range} /> : <input type="hidden" name="month" value={days.query.replace("month=", "")} />}
         <div className="grid gap-1">
           <Label htmlFor="share">{t("shareLabel")}</Label>
           <Input id="share" name="share" inputMode="decimal" defaultValue={share ?? ""} placeholder="30" className="num h-12 w-28 text-lg" />
@@ -121,11 +110,4 @@ export default async function MechanicPayPage({ searchParams }: { searchParams: 
       )}
     </div>
   );
-}
-
-function rangeLabel(range: ReportRange, t: (key: string, values?: Record<string, number>) => string) {
-  if (range === "today") return t("today");
-  if (range === "week") return t("thisWeek");
-  if (range === "month") return t("thisMonth");
-  return t("lastDays", { days: Number(range) });
 }

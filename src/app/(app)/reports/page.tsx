@@ -5,22 +5,24 @@ import { Banknote, ClipboardList, Download, RotateCcw, Wallet } from "lucide-rea
 import { DataList } from "@/components/galmee/data-list";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
+import { ReportDaysNav } from "@/components/report-days-nav";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cashDayStrings } from "@/lib/galmee/cash-day";
+import { moneyBookStrings } from "@/lib/galmee/money-book";
 import { formatBirr } from "@/lib/money";
-import { REPORT_RANGES, addisToday, parseReportRange, reportRangeDates, type ReportRange } from "@/lib/report-range";
+import { addisToday, reportDays } from "@/lib/report-range";
 import { cn } from "@/lib/utils";
 import { dailyReport, labourByMechanic } from "@/server/dal/garage";
 import { dailyCorrections } from "@/server/dal/money-fixes";
 import { getSession } from "@/server/dal/session";
 
-export default async function ReportsPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
-  const range = parseReportRange((await searchParams).range);
+export default async function ReportsPage({ searchParams }: { searchParams: Promise<{ range?: string; month?: string }> }) {
+  const period = reportDays(await searchParams, addisToday());
   const { profile } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const { from, to } = reportRangeDates(range, addisToday());
+  const { from, to } = period;
   const [days, mechanics, corrections, t, tx, tp, tb, locale] = await Promise.all([
     dailyReport(from, to),
     labourByMechanic(from, to),
@@ -42,22 +44,16 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   return (
     <div className="grid max-w-3xl grid-cols-1 gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
-      <nav className="flex flex-wrap gap-2" aria-label={t("range")}>
-        {REPORT_RANGES.map((r) => (
-          <Link
-            key={r}
-            href={`/reports?range=${r}`}
-            aria-current={r === range ? "page" : undefined}
-            className={cn(buttonVariants({ variant: r === range ? "default" : "outline" }), r !== range && "bg-card")}
-          >
-            {rangeLabel(r, t)}
-          </Link>
-        ))}
-        <a href={`/reports/export?range=${range}`} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
+      <ReportDaysNav path="/reports" days={period}>
+        <a href={`/reports/book?${period.query}`} download className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 bg-card whitespace-normal")}>
+          <Download aria-hidden />
+          {moneyBookStrings(locale).download}
+        </a>
+        <a href={`/reports/export?${period.query}`} className={cn(buttonVariants({ variant: "outline" }), "bg-card")}>
           <Download aria-hidden />
           {t("export")}
         </a>
-      </nav>
+      </ReportDaysNav>
       <Link href="/cash" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal md:max-w-md")}>
         <Banknote aria-hidden />
         {cashDayStrings(locale).link}
@@ -132,11 +128,4 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       ) : null}
     </div>
   );
-}
-
-function rangeLabel(range: ReportRange, t: (key: string, values?: Record<string, number>) => string) {
-  if (range === "today") return t("today");
-  if (range === "week") return t("thisWeek");
-  if (range === "month") return t("thisMonth");
-  return t("lastDays", { days: Number(range) });
 }

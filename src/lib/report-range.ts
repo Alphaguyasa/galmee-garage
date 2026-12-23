@@ -69,3 +69,34 @@ export function ethiopianMonthDates(m: EthiopianMonth, today: string): { from: s
   if (fromJdn > todayJdn) return null;
   return { from: isoFromJdn(fromJdn), to: isoFromJdn(Math.min(fromJdn + length - 1, todayJdn)) };
 }
+
+const pad = (n: number) => String(n).padStart(2, "0");
+export const formatEthiopianMonth = ({ year, month }: EthiopianMonth): string => `${year}-${pad(month)}`;
+
+/** "2019-02" from the address, or null when it is not a month. */
+export function parseEthiopianMonth(value: string | null | undefined): EthiopianMonth | null {
+  const m = /^(\d{4})-(\d{2})$/.exec(value ?? "");
+  const month = Number(m?.[2]);
+  return m && Number(m[1]) >= 1990 && month >= 1 && month <= 13 ? { year: Number(m[1]), month } : null;
+}
+
+export type ReportDays = {
+  /** The range chosen, or null for an earlier month. */
+  range: ReportRange | null;
+  /** The month shown when the report is about one month. */
+  month: EthiopianMonth | null;
+  from: string;
+  to: string;
+  /** The same days for a link: `range=7` or `month=2019-02`. */
+  query: string;
+};
+
+/** What a report page is about: a range ending today, or any Ethiopian month that has started. */
+export function reportDays(asked: { range?: string | null; month?: string | null }, today: string, fallback: ReportRange = DEFAULT_REPORT_RANGE): ReportDays {
+  const current = currentEthiopianMonth(today);
+  const month = parseEthiopianMonth(asked.month);
+  const dates = month && formatEthiopianMonth(month) !== formatEthiopianMonth(current) ? ethiopianMonthDates(month, today) : null;
+  if (month && dates) return { range: null, month, ...dates, query: `month=${formatEthiopianMonth(month)}` };
+  const range = month && !dates && formatEthiopianMonth(month) === formatEthiopianMonth(current) ? "month" : asked.range ? parseReportRange(asked.range) : fallback;
+  return { range, month: range === "month" ? current : null, ...reportRangeDates(range, today), query: `range=${range}` };
+}

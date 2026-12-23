@@ -239,3 +239,18 @@
     display: table-header-group;
   }
 }
+
+/* Proforma: A4 with room for a stapler, page numbers when it is long. */
+@page galmee-proforma {
+  size: A4 portrait;
+  margin: 16mm 14mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-size: 9pt;
+  }
+}
+@media print {
+  .galmee-proforma {
+    page: galmee-proforma;
+  }
+}

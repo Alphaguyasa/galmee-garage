@@ -450,7 +450,13 @@
     "mechanicJobs": "{count} ሥራ",
     "jobsLink": "የተዘጉ ሥራዎች፣ የሥራ ክፍያዎች፣ የዕቃ ትርፍ፣ በብዛት የተሸጡ ዕቃዎችና በብዛት የተሠሩ ሥራዎች፣ በኢትዮጵያ ወር ወይም በመረጡት ቀኖች",
     "discounts": "{amount} ቅናሽ ተቀንሷል።",
-    "cancelled": "{count} ክፍያ ተሰርዟል፣ በድምሩ {amount}፤ የተሰበሰበው ያለ እነዚህ ነው።"
+    "cancelled": "{count} ክፍያ ተሰርዟል፣ በድምሩ {amount}፤ የተሰበሰበው ያለ እነዚህ ነው።",
+    "months": "ያለፉ ወራት",
+    "bookJob": "ሥራ {no}",
+    "bookOther": "የቆየ ዕዳ ወይም የተመለሰ",
+    "bookCars": "የተረከቡ መኪኖች",
+    "bookLabour": "የእጅ ሥራ (ብር)",
+    "bookParts": "መለዋወጫ (ብር)"
   },
   "statusLink": {
     "title": "ለደንበኛው የሁኔታ ሊንክ",

@@ -450,7 +450,13 @@
     "mechanicJobs": "{count, plural, one {# job} other {# jobs}}",
     "jobsLink": "Jobs closed, job payments, parts margin, best-selling parts and work done most, by Ethiopian month or any days",
     "discounts": "{amount} in discounts is already taken off.",
-    "cancelled": "{count, plural, one {1 payment} other {# payments}} taken back, {amount} in all; collected is without them."
+    "cancelled": "{count, plural, one {1 payment} other {# payments}} taken back, {amount} in all; collected is without them.",
+    "months": "Earlier months",
+    "bookJob": "Job {no}",
+    "bookOther": "Old debt or taken back",
+    "bookCars": "Cars handed over",
+    "bookLabour": "Labour (birr)",
+    "bookParts": "Parts (birr)"
   },
   "statusLink": {
     "title": "Status link for the customer",

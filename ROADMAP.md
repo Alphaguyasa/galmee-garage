@@ -34,7 +34,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Car page: how far the car is driven a month and its estimated km today, from the odometer readings on its job cards; the service plan says in about how many months the km service falls due
 - [x] Service due list: each car's km service estimated from its odometer readings; cars probably past it are listed with the due ones and get a reminder SMS from the garage's phone
 
-Not planned for now: vehicle photos, and a separate quotes module (a "quoted" job status covers estimates). The demo data loader is finished.
+Not planned for now: vehicle photos, and saved quotes (estimates are on the job card, proformas are printed). The demo data loader is finished.
 
 ## Daily habits
 
@@ -172,3 +172,9 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] A payment on a job: all that is open in one tap, and the change to give back for cash
 - [x] A form that is refused (a part out of stock, a wrong phone) keeps what was typed; a second part or job from a page kept on the phone is never taken for the first one
 - [x] A customer with several unpaid jobs pays them in one go: the oldest first, with the division shown before it is recorded; without a connection it waits on the phone
+
+## M-office: papers for offices and the accountant
+
+- [x] A proforma for an insurance, an office or an NGO: from a job card with its parts and work, or empty with the garage's own prices to pick from; VAT left out, added or already in the price, valid for some days, TIN and conditions remembered; on A4 in any of the three languages, as PDF or as text
+- [x] Reports, the mechanics' pay sheet and comebacks for any earlier Ethiopian month, not only the last days
+- [x] The days of a report for the accountant as an Excel file: cars, labour and parts beside the money that came in by way of paying, and every payment with its job and plate, money taken back as minus

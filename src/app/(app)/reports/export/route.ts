@@ -1,4 +1,4 @@
-import { addisToday, parseReportRange, reportRangeDates } from "@/lib/report-range";
+import { addisToday, reportDays } from "@/lib/report-range";
 import { dailyReport } from "@/server/dal/garage";
 import { dailyCorrections } from "@/server/dal/money-fixes";
 import { getSession } from "@/server/dal/session";
@@ -7,8 +7,8 @@ export async function GET(request: Request) {
   const { profile } = await getSession();
   if (profile.role === "staff") return new Response("Forbidden", { status: 403 });
 
-  const range = parseReportRange(new URL(request.url).searchParams.get("range"));
-  const { from, to } = reportRangeDates(range, addisToday());
+  const params = new URL(request.url).searchParams;
+  const { from, to } = reportDays({ range: params.get("range"), month: params.get("month") }, addisToday());
   const [rows, corrections] = await Promise.all([dailyReport(from, to), dailyCorrections(from, to)]);
   const corrected = new Map(corrections.map((c) => [c.day, c]));
 

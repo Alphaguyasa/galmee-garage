@@ -53,16 +53,18 @@ export async function dailyCorrections(from: string, to: string): Promise<Correc
   }));
 }
 
-/** Payments taken back on one day (Addis Ababa): the amount is below zero, the person is the one who had taken it in. */
-export async function takenBackOn(day: string): Promise<{ userId: string | null; amount: number; method: string }[]> {
+export type TakenBack = { userId: string | null; amount: number; method: string; at: string };
+
+/** Payments taken back on the days from..to (Addis Ababa, both included): the amount is below zero, the person is the one who had taken it in. */
+export async function takenBackBetween(from: string, to: string): Promise<TakenBack[]> {
   const { data, error } = await (await db())
     .from("gr_job_payments")
-    .select("amount, method, payments(user_id)")
+    .select("amount, method, created_at, payments(user_id)")
     .not("reverses_id", "is", null)
-    .gte("created_at", `${day}T00:00:00+03:00`)
-    .lt("created_at", `${shiftDay(day, 1)}T00:00:00+03:00`);
+    .gte("created_at", `${from}T00:00:00+03:00`)
+    .lt("created_at", `${shiftDay(to, 1)}T00:00:00+03:00`);
   if (error) return [];
-  return (data as { amount: number; method: string; payments: { user_id: string | null } | null }[])
+  return (data as { amount: number; method: string; created_at: string; payments: { user_id: string | null } | null }[])
     .filter((r) => Number(r.amount) < 0)
-    .map((r) => ({ userId: r.payments?.user_id ?? null, amount: Number(r.amount), method: r.method }));
+    .map((r) => ({ userId: r.payments?.user_id ?? null, amount: Number(r.amount), method: r.method, at: r.created_at }));
 }
