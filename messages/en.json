@@ -105,7 +105,8 @@
     "approval_not_found": "This entry is no longer there. Refresh the page.",
     "not_approved": "Only work the customer agreed to can go on the job.",
     "line_has_approval": "That line already has an answer tied to it. Choose another line.",
-    "photo_locked": "The car is handed over or money was taken, so its photos stay."
+    "photo_locked": "The car is handed over or money was taken, so its photos stay.",
+    "nothing_ticked": "Tick at least one line."
   },
   "status": {
     "open": "Waiting",
@@ -211,7 +212,11 @@
     "invoice": "Invoice",
     "kmBelowEarlier": "Odometer {km} km is below this car's earlier reading of {earlier} km. Check the number under Job details. Earlier reading:",
     "payDate": "Agreed to pay the rest by {date}",
-    "payDateLate": "Was to pay the rest by {date}: the date has passed"
+    "payDateLate": "Was to pay the rest by {date}: the date has passed",
+    "partSearch": "Find a part (name or code)",
+    "partNone": "No part matches.",
+    "partMore": "First {shown} of {count}. Type to narrow it down.",
+    "partFound": "{count, plural, one {# part} other {# parts}}"
   },
   "margin": {
     "loss": "Below cost ({cost} each)",
@@ -299,7 +304,8 @@
     "noneLow": "No part is at its reorder level or running out within two weeks.",
     "reorderAt": "reorder at {level}",
     "runsOut": "{days, plural, =0 {Runs out today} one {Runs out in about # day} other {Runs out in about # days}}",
-    "runsOutBecause": "{onHand} left, about {perDay} a day going onto jobs lately. Expected, not certain."
+    "runsOutBecause": "{onHand} left, about {perDay} a day going onto jobs lately. Expected, not certain.",
+    "showMore": "Show more ({count} left)"
   },
   "partImport": {
     "title": "Import parts",
@@ -887,5 +893,12 @@
     "write": "SMS",
     "noPhone": "No phone number for the owner.",
     "sms": "{garage}: Hello {name}, it has been a while since we saw your car {plate}. Would you like us to check it? Call us or come by. Thank you."
+  },
+  "repeat": {
+    "title": "Same as last time ({date})",
+    "hint": "Untick what is not needed. Parts go on at today's price and leave the stock.",
+    "gone": "No longer on the parts list",
+    "short": "Not enough in stock ({onHand} left)",
+    "add": "Add to this job"
   }
 }

@@ -87,6 +87,8 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 ## M2: Galmee Garage features
 
 - [x] Job card (vehicle, plate, complaint, mechanic, parts, labour)
+- [x] Same as last time: an open job offers the parts and work of the car's last visit, ticked, added in one step at today's price; parts short in stock say so and work already on the job is left out
+- [x] Garages with hundreds of parts: every part can be put on a job (the list stopped at 300), found on the job card by typing part of the name or the code; the parts list opens 100 at a time
 - [x] Job card warns when its odometer reading is below the car's earlier reading (usually a typo), with a link to that job
 - [x] Adding labour suggests the garage's usual lines (used twice or more, most used first) and fills the amount charged last time; it can still be changed
 - [x] Vehicle history by plate

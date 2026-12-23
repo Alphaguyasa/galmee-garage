@@ -105,7 +105,8 @@
     "approval_not_found": "Galmeen kun amma hin jiru. Fuula haaromsi.",
     "not_approved": "Kan maamilli itti walii gale qofatu hojii irra gala.",
     "line_has_approval": "Sararri sun duraan deebii qaba. Kan biraa filadhu.",
-    "photo_locked": "Konkolaataan kennameera ykn kaffaltiin fudhatameera; kanaaf suuraaleen ni turu."
+    "photo_locked": "Konkolaataan kennameera ykn kaffaltiin fudhatameera; kanaaf suuraaleen ni turu.",
+    "nothing_ticked": "Yoo xiqqaate sarara tokko filadhu."
   },
   "status": {
     "open": "Eegaa jira",
@@ -211,7 +212,11 @@
     "invoice": "Nagahee",
     "kmBelowEarlier": "Kiiloomeetirri km {km} dubbisa konkolaataa kanaa duraa km {earlier} gadi. Lakkoofsa bal'ina hojii jalatti mirkaneeffadhaa. Dubbisa duraa:",
     "payDate": "Kan hafe hanga {date} kaffaluuf waliigale",
-    "payDateLate": "Kan hafe hanga {date} kaffaluu qaba ture: guyyaan darbeera"
+    "payDateLate": "Kan hafe hanga {date} kaffaluu qaba ture: guyyaan darbeera",
+    "partSearch": "Meeshaa barbaadi (maqaa ykn koodii)",
+    "partNone": "Meeshaan walfakkaatu hin jiru.",
+    "partMore": "{count} keessaa {shown} jalqabaa. Dhiphisuuf barreessi.",
+    "partFound": "Meeshaa {count}"
   },
   "margin": {
     "loss": "Gatii bittaa gadi (tokkoon {cost})",
@@ -299,7 +304,8 @@
     "noneLow": "Meeshaan sadarkaa ajajaa gadi bu'e ykn torban lama keessatti dhumu hin jiru.",
     "reorderAt": "{level} irratti ajaji",
     "runsOut": "{days, plural, =0 {Har'a dhuma} one {Guyyaa # naannoo keessatti dhuma} other {Guyyaa # naannoo keessatti dhuma}}",
-    "runsOutBecause": "{onHand} hafe; dhiyeenya guyyaatti {perDay} naannoo hojii irratti oola. Tilmaama malee mirkanaa'aa miti."
+    "runsOutBecause": "{onHand} hafe; dhiyeenya guyyaatti {perDay} naannoo hojii irratti oola. Tilmaama malee mirkanaa'aa miti.",
+    "showMore": "Dabalata agarsiisi ({count} hafe)"
   },
   "partImport": {
     "title": "Meeshaalee galchi",
@@ -887,5 +893,12 @@
     "write": "SMS",
     "noPhone": "Bilbilli abbaa hin jiru.",
     "sms": "{garage}: Akkam {name}, konkolaataa keessan {plate} erga arginee tureera. Akka isa ilaallu barbaadduu? Nuuf bilbilaa ykn kottaa. Galatoomaa."
+  },
+  "repeat": {
+    "title": "Akka yeroo darbee ({date})",
+    "hint": "Kan hin barbaachifne mallattoo irraa kaasi. Meeshaaleen gatii har'aatiin galu, kuusaa irraas ni hir'atu.",
+    "gone": "Tarree meeshaalee keessa hin jiru",
+    "short": "Kuusaa keessa gahaan hin jiru ({onHand} hafe)",
+    "add": "Hojii kanatti dabali"
   }
 }

@@ -14,11 +14,15 @@ import { getSession } from "@/server/dal/session";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
 
+/** Rows on one screen; "show more" adds as many again. */
+const ROWS = 100;
+
 const searchSchema = z.string().trim().max(60);
 
-export default async function PartsPage({ searchParams }: { searchParams: Promise<{ q?: string; low?: string }> }) {
-  const { q, low: lowParam } = await searchParams;
+export default async function PartsPage({ searchParams }: { searchParams: Promise<{ q?: string; low?: string; show?: string }> }) {
+  const { q, low: lowParam, show: rawShow } = await searchParams;
   const lowOnly = lowParam === "1";
+  const show = z.coerce.number().int().min(ROWS).max(10_000).safeParse(rawShow).data ?? ROWS;
   const query = searchSchema.safeParse(q ?? "").data ?? "";
   const locale = (await getLocale()) as Locale;
   const [t, tImport, allParts, { profile }] = await Promise.all([
@@ -42,10 +46,11 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
             a.onHand - a.reorderLevel - (b.onHand - b.reorderLevel),
         )
     : allParts;
-  const filterHref = (lowView: boolean) => {
+  const filterHref = (lowView: boolean, rows?: number) => {
     const params = new URLSearchParams();
     if (query) params.set("q", query);
     if (lowView) params.set("low", "1");
+    if (rows) params.set("show", String(rows));
     const qs = params.toString();
     return qs ? `/parts?${qs}` : "/parts";
   };
@@ -82,7 +87,7 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
         <p className="text-muted-foreground">{lowOnly ? t("noneLow") : query ? t("noMatch") : t("empty")}</p>
       ) : (
         <ul>
-          {parts.map((p) => {
+          {parts.slice(0, show).map((p) => {
             const low = isLow(p);
             const forecast = forecasts[p.id];
             return (
@@ -137,6 +142,11 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
           })}
         </ul>
       )}
+      {parts.length > show ? (
+        <Link href={filterHref(lowOnly, show + ROWS)} scroll={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card md:max-w-sm")}>
+          {t("showMore", { count: parts.length - show })}
+        </Link>
+      ) : null}
 
       {canManage ? (
         <section className="grid gap-3">

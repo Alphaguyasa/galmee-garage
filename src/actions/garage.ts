@@ -1,5 +1,6 @@
 "use server";
 
+import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as garage from "@/server/dal/garage";
@@ -7,6 +8,7 @@ import * as statusLink from "@/server/dal/status-link";
 import { getSession, getUserId } from "@/server/dal/session";
 import { parseServicePlan } from "@/lib/service-plan";
 import { MAX_IMPORT_CHARS, planPartImport } from "@/lib/part-import";
+import { canRepeat, repeatLines } from "@/lib/repeat-lines";
 import { planVehicleImport } from "@/lib/vehicle-import";
 import { addisToday } from "@/lib/report-range";
 import { getTranslations } from "next-intl/server";
@@ -20,6 +22,7 @@ import {
   newJobSchema,
   partCostSchema,
   receiveSchema,
+  repeatVisitSchema,
   reverseSchema,
   setStatusSchema,
   updateJobSchema,
@@ -99,6 +102,36 @@ export async function addLabourAction(_prev: ActionState, formData: FormData): P
   if (!result.ok) return { error: result.error };
   refreshJob(parsed.data.job);
   return { done: true };
+}
+
+/** One id per line of one form, the same on a retry, so a double tap or a lost answer adds nothing twice. */
+function lineRef(formRef: string, line: string): string {
+  const h = createHash("sha256").update(`${formRef}:${line}`).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
+/** Puts the ticked parts and work of an earlier visit on this job: parts at today's price, from today's stock. */
+export async function repeatVisitAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  const parsed = repeatVisitSchema.safeParse({ ...formToObject(formData, ["job", "source", "clientRef"]), line: formData.getAll("line") });
+  if (!parsed.success) return { error: formData.getAll("line").length === 0 ? "nothing_ticked" : "form" };
+  const { job, source, clientRef } = parsed.data;
+  const ticked = new Set(parsed.data.line);
+  // What is on the job, in stock and on the price list is read again here; the form only says which lines.
+  const [lines, parts] = await Promise.all([garage.listJobLines([source, job], "en"), garage.listParts("en")]);
+  const from = lines.get(source);
+  const now = lines.get(job);
+  if (!from || !now) return { error: "form" };
+  const todo = repeatLines(from, now, parts).filter((l) => ticked.has(l.id) && canRepeat(l));
+  let refused: string | undefined;
+  for (const l of todo) {
+    const ref = lineRef(clientRef, l.id);
+    const result = l.kind === "part" ? await garage.addPart({ job, item: l.id, qty: l.qty, clientRef: ref }) : await garage.addLabour({ job, description: l.label, amount: l.amount, clientRef: ref });
+    if (!result.ok) refused = result.error;
+  }
+  refreshJob(job);
+  // Whatever was refused stays in the list, with the reason under it.
+  return refused ? { error: refused } : { done: true };
 }
 
 export async function reverseLabourAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

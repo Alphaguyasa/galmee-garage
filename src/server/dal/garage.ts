@@ -154,7 +154,7 @@ export async function getJob(id: string): Promise<JobDTO | null> {
 }
 
 export type JobLines = {
-  parts: { id: string; name: string; qty: number; unitPrice: number; lineTotal: number; /** What the part cost when it went on the job; the cost today when none was kept, 0 when neither is known. Owner and manager screens only. */ unitCost: number; costKept: boolean }[];
+  parts: { id: string; itemId: string; name: string; qty: number; unitPrice: number; lineTotal: number; /** What the part cost when it went on the job; the cost today when none was kept, 0 when neither is known. Owner and manager screens only. */ unitCost: number; costKept: boolean }[];
   labour: { id: string; description: string; amount: number; mechanicName: string | null }[];
   payments: { id: string; amount: number; method: Enums<"pay_method">; createdAt: string }[];
 };
@@ -170,7 +170,7 @@ export async function listJobLines(jobIds: readonly string[], locale: string): P
   const supabase = await createClient();
   const [parts, labour, payments] = await Promise.all([
     readByIds(jobIds, (ids, from, to) =>
-      supabase.from("gr_job_parts").select("id, job_id, qty, unit_price, line_total, unit_cost, items(name_en, name_am, name_om, cost)").in("job_id", ids).is("reversed_at", null).order("created_at").order("id").range(from, to),
+      supabase.from("gr_job_parts").select("id, job_id, item_id, qty, unit_price, line_total, unit_cost, items(name_en, name_am, name_om, cost)").in("job_id", ids).is("reversed_at", null).order("created_at").order("id").range(from, to),
     ),
     readByIds(jobIds, (ids, from, to) =>
       supabase.from("gr_job_labour").select("id, job_id, description, amount, gr_mechanics(name)").in("job_id", ids).is("reversed_at", null).order("created_at").order("id").range(from, to),
@@ -181,12 +181,32 @@ export async function listJobLines(jobIds: readonly string[], locale: string): P
   ]);
   for (const p of parts)
     lines.get(p.job_id)?.parts.push({
-      id: p.id, name: p.items ? itemName(p.items, locale) : "", qty: p.qty, unitPrice: p.unit_price, lineTotal: Number(p.line_total),
+      id: p.id, itemId: p.item_id, name: p.items ? itemName(p.items, locale) : "", qty: p.qty, unitPrice: p.unit_price, lineTotal: Number(p.line_total),
       unitCost: Number(p.unit_cost ?? p.items?.cost ?? 0), costKept: p.unit_cost != null,
     });
   for (const l of labour) lines.get(l.job_id)?.labour.push({ id: l.id, description: l.description, amount: l.amount, mechanicName: l.gr_mechanics?.name ?? null });
   for (const p of payments) lines.get(p.job_id)?.payments.push({ id: p.id, amount: p.amount, method: p.method, createdAt: p.created_at });
   return lines;
+}
+
+/** The car's last handed-over visit before this one that has parts or labour on it. */
+export async function lastVisitLines(vehicleId: string, beforeIso: string, locale: string): Promise<{ id: string; jobNo: number; openedAt: string; lines: JobLines } | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_cards")
+    .select("id, job_no, opened_at")
+    .eq("vehicle_id", vehicleId)
+    .eq("status", "delivered")
+    .lt("opened_at", beforeIso)
+    .order("opened_at", { ascending: false })
+    .limit(5);
+  if (error) throw error;
+  const lines = await listJobLines(data.map((j) => j.id), locale);
+  for (const j of data) {
+    const l = lines.get(j.id);
+    if (l && l.parts.length + l.labour.length > 0) return { id: j.id, jobNo: j.job_no, openedAt: j.opened_at, lines: l };
+  }
+  return null;
 }
 
 /** Owner or manager: what this part really cost, e.g. one bought outside for this job. The database checks role and job again. */
@@ -270,21 +290,24 @@ export async function partStockForecasts(parts: readonly { id: string; onHand: n
   return out;
 }
 
+/** More parts than any garage keeps; the reads stop here. */
+const MAX_PARTS = 10_000;
+
+/** Every part on the price list with what is in stock, by name. */
 export async function listParts(locale: string, search?: string): Promise<PartDTO[]> {
   const supabase = await createClient();
-  let q = supabase
-    .from("items")
-    .select("id, sku, name_en, name_am, name_om, unit, price, cost, reorder_level")
-    .eq("active", true)
-    .order("name_en")
-    .limit(300);
   const term = search?.replace(/[%,()]/g, " ").trim();
-  if (term) q = q.or(`name_en.ilike.%${term}%,name_am.ilike.%${term}%,name_om.ilike.%${term}%,sku.ilike.%${term}%`);
-  const [items, stock] = await Promise.all([q, supabase.from("item_stock").select("item_id, qty_on_hand")]);
-  if (items.error) throw items.error;
-  if (stock.error) throw stock.error;
-  const onHand = new Map(stock.data.map((s) => [s.item_id, s.qty_on_hand ?? 0]));
-  return items.data.map((i) => ({
+  const [items, stock] = await Promise.all([
+    readPages((from, to) => {
+      let q = supabase.from("items").select("id, sku, name_en, name_am, name_om, unit, price, cost, reorder_level").eq("active", true);
+      if (term) q = q.or(`name_en.ilike.%${term}%,name_am.ilike.%${term}%,name_om.ilike.%${term}%,sku.ilike.%${term}%`);
+      return q.order("name_en").order("id").range(from, to);
+    }, MAX_PARTS),
+    // Stock of switched-off parts is in this view too, so it can be the longer list.
+    readPages((from, to) => supabase.from("item_stock").select("item_id, qty_on_hand").order("item_id").range(from, to), 5 * MAX_PARTS),
+  ]);
+  const onHand = new Map(stock.rows.map((s) => [s.item_id, s.qty_on_hand ?? 0]));
+  return items.rows.map((i) => ({
     id: i.id, name: itemName(i, locale), sku: i.sku, unit: i.unit, price: i.price, cost: i.cost,
     reorderLevel: i.reorder_level, onHand: onHand.get(i.id) ?? 0,
   }));

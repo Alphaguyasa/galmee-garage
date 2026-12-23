@@ -99,6 +99,9 @@ export const addLabourSchema = z.object({
 
 export const reverseSchema = z.object({ job: uuid, id: uuid });
 
+/** `line` holds part ids and labour line ids of the earlier job. */
+export const repeatVisitSchema = z.object({ job: uuid, source: uuid, clientRef: uuid, line: z.array(uuid).min(1).max(100) });
+
 export const updateJobSchema = z.object({
   job: uuid,
   mechanic: optionalUuid,

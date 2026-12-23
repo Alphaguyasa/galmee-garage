@@ -24,6 +24,8 @@ import { JobPhotos } from "@/components/garage/job-photos";
 import { JobPaymentForm } from "@/components/garage/job-payment-form";
 import { LabourFields } from "@/components/garage/labour-fields";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
+import { PartPicker } from "@/components/garage/part-picker";
+import { RepeatVisit } from "@/components/garage/repeat-visit";
 import { StatusLinkShare } from "@/components/garage/status-link-share";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -35,7 +37,7 @@ import { formatBirr } from "@/lib/money";
 import { PartCost } from "@/components/garage/part-cost";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
-import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, listCommonLabour, listJobPayDates, listMechanics, listParts, previousReading } from "@/server/dal/garage";
+import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, lastVisitLines, listCommonLabour, listJobPayDates, listMechanics, listParts, previousReading } from "@/server/dal/garage";
 import { listApprovals } from "@/server/dal/approvals";
 import { listBays, listJobBookings } from "@/server/dal/bays";
 import { clockLabel, minutesOn } from "@/lib/bays";
@@ -43,6 +45,7 @@ import { addisDay } from "@/lib/galmee/eth-calendar";
 import { lastVisitPhotos, listJobPhotos } from "@/server/dal/photos";
 import { getSession } from "@/server/dal/session";
 import { agreed, isOnJob } from "@/lib/approvals";
+import { repeatLines } from "@/lib/repeat-lines";
 import { stageFor } from "@/lib/job-photos";
 import { getStatusLinkToken } from "@/server/dal/status-link";
 import { uuidParam, type JobStatus } from "@/server/validation";
@@ -93,7 +96,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const open = job.status !== "delivered" && job.status !== "cancelled";
   // The notes below hang on small look-ups that run together; a failing one only hides its note,
   // the job card itself must always open.
-  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, tApprovals, lastPhotos] = await Promise.all([
+  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, tApprovals, lastPhotos, lastVisit, tRepeat] = await Promise.all([
     job.status === "cancelled" ? Promise.resolve([]) : lastHandOver(job.vehicle.id, job.openedAt).catch(() => []),
     // A reading below the car's last one is usually a typo (or a changed dashboard).
     job.odometerKm != null ? previousReading(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
@@ -107,7 +110,10 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     getTranslations("readyMessage"),
     getTranslations("approvals"),
     open ? lastVisitPhotos(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
+    open ? lastVisitLines(job.vehicle.id, job.openedAt, locale).catch(() => null) : Promise.resolve(null),
+    getTranslations("repeat"),
   ]);
+  const again = lastVisit ? repeatLines(lastVisit.lines, lines, parts) : [];
   const comeback = findComeback<ComebackJobDTO>(
     {
       id: job.id, jobNo: job.jobNo, vehicleId: job.vehicle.id, plate: job.vehicle.plate, status: job.status, complaint: job.complaint,
@@ -301,6 +307,16 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
 
       <ApprovalsSection jobId={job.id} approvals={approvals} lines={lines} open={open} canManage={canManage} locale={locale} />
 
+      {lastVisit && again.length > 0 ? (
+        <RepeatVisit
+          jobId={job.id}
+          sourceId={lastVisit.id}
+          title={tRepeat("title", { date: formatEthiopianDate(addisDay(new Date(lastVisit.openedAt)), locale, { withEra: false }) })}
+          lines={again}
+          clientRef={randomUUID()}
+        />
+      ) : null}
+
       <section className="grid gap-2">
         <h2 className="text-lg font-semibold">{t("partsTitle")}</h2>
         {lines.parts.length === 0 ? (
@@ -337,11 +353,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           <ActionForm action={addPartAction} submitLabel={t("addPart")} doneLabel={t("saved")}>
             <input type="hidden" name="job" value={job.id} />
             <input type="hidden" name="clientRef" value={randomUUID()} />
-            <SelectField
-              name="item"
-              label={t("part")}
-              options={parts.map((p) => ({ value: p.id, label: t("partOption", { name: p.name, onHand: p.onHand }) }))}
-            />
+            <PartPicker parts={parts.map(({ id: item, name, sku, onHand }) => ({ id: item, name, sku, onHand }))} />
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-2">
                 <Label htmlFor="qty">{t("qty")}</Label>
