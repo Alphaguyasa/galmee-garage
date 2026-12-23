@@ -14,7 +14,7 @@ import { listJobPayDates, listUnpaidJobs } from "@/server/dal/garage";
 
 export default async function UnpaidPage() {
   const locale = (await getLocale()) as Locale;
-  const [t, jobs] = await Promise.all([getTranslations("unpaid"), listUnpaidJobs()]);
+  const [t, tMsg, jobs] = await Promise.all([getTranslations("unpaid"), getTranslations("phoneReminders"), listUnpaidJobs()]);
   const aging = agingSummary(jobs, new Date());
   // Pay dates agreed at hand-over; without them the list is the same, only the flags are missing.
   const payDates = await listJobPayDates(jobs.filter((j) => j.status === "delivered").map((j) => j.id)).catch(() => new Map<string, string>());
@@ -58,6 +58,7 @@ export default async function UnpaidPage() {
               {t("lateSummary", { count: late.length, amount: formatBirr(lateTotal, locale) })}
             </p>
           ) : null}
+          <Link href="/messages" className="inline-flex min-h-11 w-fit items-center font-medium text-primary underline underline-offset-4">{tMsg("link")}</Link>
           <p className="text-sm text-muted-foreground">{t("oldestFirst")}</p>
           <ListSheet>
             {aging.rows.map(({ job, days }) => (

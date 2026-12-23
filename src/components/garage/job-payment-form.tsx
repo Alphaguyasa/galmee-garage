@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CloudOff } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { SelectField } from "@/components/garage/fields";
+import { CashGiven } from "@/components/galmee/cash-given";
+import { selectClass } from "@/components/garage/fields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,15 +31,17 @@ export function JobPaymentForm({ jobId, balance }: { jobId: string; balance: num
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [text, setText] = useState(String(balance));
+  const [method, setMethod] = useState("cash");
   const [note, setNote] = useState<string | null>(null);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const amount = parsePayAmount(String(form.get("amount") ?? ""));
+    const element = event.currentTarget;
+    const form = new FormData(element);
+    const amount = parsePayAmount(text);
     if (amount === null) return setError("bad_amount");
     if (amount > balance) return setError("overpayment");
-    const method = String(form.get("method"));
     const reference = String(form.get("reference") ?? "").trim().slice(0, 80);
 
     setPending(true);
@@ -48,16 +51,24 @@ export function JobPaymentForm({ jobId, balance }: { jobId: string; balance: num
       const result = await getOffline().engine.callOrQueue("gr_pay_job", {
         p_job: jobId,
         p_amount: amount,
-        p_method: (METHODS as readonly string[]).includes(method) ? method : "cash",
+        p_method: method,
         p_reference: reference || null,
         p_client_ref: clientRef,
       });
       if (result.status === "ok") {
         setClientRef(crypto.randomUUID());
+        // The transaction number belongs to this payment, not to the next one.
+        element.reset();
+        setText("");
+        setMethod("cash");
         setNote(t("saved"));
         router.refresh();
       } else if (result.status === "queued") {
         setClientRef(crypto.randomUUID());
+        // The transaction number belongs to this payment, not to the next one.
+        element.reset();
+        setText("");
+        setMethod("cash");
         setNote(tQueue("paymentQueued", { amount: formatBirr(amount, locale) }));
       } else {
         setError(ERROR_CODES.find((c) => result.error.message.includes(c)) ?? "generic");
@@ -68,15 +79,32 @@ export function JobPaymentForm({ jobId, balance }: { jobId: string; balance: num
     setPending(false);
   }
 
+  const typed = parsePayAmount(text);
+
   return (
     <form onSubmit={onSubmit} className="grid gap-3" noValidate>
       <div className="grid grid-cols-2 gap-3">
         <div className="grid gap-2">
           <Label htmlFor="payAmount">{t("amount")}</Label>
-          <Input id="payAmount" name="amount" inputMode="decimal" required defaultValue={balance} autoComplete="off" />
+          <Input id="payAmount" name="amount" inputMode="decimal" required value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" className="num" />
         </div>
-        <SelectField name="method" label={t("method")} options={METHODS.map((m) => ({ value: m, label: t(`methods.${m}`) }))} />
+        <div className="grid content-start gap-2">
+          <Label htmlFor="payMethod">{t("method")}</Label>
+          <select id="payMethod" name="method" value={method} onChange={(e) => setMethod(e.target.value)} className={selectClass}>
+            {METHODS.map((m) => (
+              <option key={m} value={m}>
+                {t(`methods.${m}`)}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
+      {typed !== balance ? (
+        <Button type="button" variant="outline" className="h-auto min-h-11 justify-self-start whitespace-normal" onClick={() => setText(String(balance))}>
+          {t("payAll", { amount: formatBirr(balance, locale) })}
+        </Button>
+      ) : null}
+      {method === "cash" && typed !== null ? <CashGiven key={typed} total={typed} lang={locale} birr={(n) => formatBirr(n, locale)} /> : null}
       <div className="grid gap-2">
         <Label htmlFor="reference">{t("reference")}</Label>
         <Input id="reference" name="reference" maxLength={80} autoComplete="off" />

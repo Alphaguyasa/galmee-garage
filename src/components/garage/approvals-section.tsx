@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { useTranslations } from "next-intl";
 import { Ban, CircleCheck, CircleX, Hourglass, type LucideIcon } from "lucide-react";
 import { cancelApprovalAction, logApprovalAction, putApprovalOnJobAction } from "@/actions/approvals";
@@ -85,7 +84,6 @@ export function ApprovalsSection({
                     <ActionForm action={putApprovalOnJobAction} submitLabel={t("putOnJob")} variant="outline">
                       <input type="hidden" name="job" value={jobId} />
                       <input type="hidden" name="id" value={a.id} />
-                      <input type="hidden" name="clientRef" value={randomUUID()} />
                       <SelectField
                         id={`line-${a.id}`}
                         name="line"
@@ -115,7 +113,6 @@ export function ApprovalsSection({
           <summary className="flex min-h-12 cursor-pointer items-center font-medium">{t("add")}</summary>
           <ActionForm action={logApprovalAction} submitLabel={t("save")} className="grid gap-3 pb-4">
             <input type="hidden" name="job" value={jobId} />
-            <input type="hidden" name="clientRef" value={randomUUID()} />
             <div className="grid gap-2">
               <Label htmlFor="approval-body">{t("body")}</Label>
               <Input id="approval-body" name="body" required minLength={3} maxLength={200} placeholder={t("bodyPlaceholder")} autoComplete="off" />

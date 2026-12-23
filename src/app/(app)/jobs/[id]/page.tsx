@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { CalendarClock, ClipboardList, FileSignature, Printer, RotateCcw, Warehouse } from "lucide-react";
@@ -284,6 +283,12 @@ export default async function JobPage({ params, searchParams }: { params: Promis
         </section>
       ) : null}
 
+      {job.status !== "delivered" && job.status !== "cancelled" ? (
+        <Link href={`/jobs/${job.id}/received`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
+          <FileSignature aria-hidden />
+          {t("receivedLink")}
+        </Link>
+      ) : null}
       {job.status !== "delivered" ? (
         <Link href={`/jobs/${job.id}/worksheet`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
           <ClipboardList aria-hidden />
@@ -351,7 +356,6 @@ export default async function JobPage({ params, searchParams }: { params: Promis
           sourceId={lastVisit.id}
           title={tRepeat("title", { date: formatEthiopianDate(addisDay(new Date(lastVisit.openedAt)), locale, { withEra: false }) })}
           lines={again}
-          clientRef={randomUUID()}
         />
       ) : null}
 
@@ -364,7 +368,6 @@ export default async function JobPage({ params, searchParams }: { params: Promis
               sourceId={model.job.id}
               title={tRepeat("likeTitle", { no: model.job.jobNo, plate: model.job.vehicle.plate })}
               lines={fromModel}
-              clientRef={randomUUID()}
               startOpen
             />
           ) : null}
@@ -407,7 +410,6 @@ export default async function JobPage({ params, searchParams }: { params: Promis
         {open && parts.length > 0 ? (
           <ActionForm action={addPartAction} submitLabel={t("addPart")} doneLabel={t("saved")}>
             <input type="hidden" name="job" value={job.id} />
-            <input type="hidden" name="clientRef" value={randomUUID()} />
             <PartPicker parts={parts.map(({ id: item, name, sku, onHand }) => ({ id: item, name, sku, onHand }))} />
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-2">
@@ -455,7 +457,6 @@ export default async function JobPage({ params, searchParams }: { params: Promis
         {open ? (
           <ActionForm action={addLabourAction} submitLabel={t("addLabour")} doneLabel={t("saved")}>
             <input type="hidden" name="job" value={job.id} />
-            <input type="hidden" name="clientRef" value={randomUUID()} />
             <input type="hidden" name="mechanic" value={job.mechanicId ?? ""} />
             <LabourFields descriptionLabel={t("description")} amountLabel={t("amount")} suggestions={commonLabour} />
           </ActionForm>

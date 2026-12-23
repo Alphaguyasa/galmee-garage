@@ -164,3 +164,10 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the job cards of the cars in the yard, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
 - [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-counter: the customer at the counter and on the phone
+
+- [x] A paper for the customer when the car stays: what was asked for, km, fuel, what was in the car, scratches, both signatures, and a code to follow the repair
+- [x] Messages to send today: cars that are ready, unpaid work per customer, service that is due; each opens in the SMS app of the garage's phone with the number and the words filled in, and the list remembers which were opened
+- [x] A payment on a job: all that is open in one tap, and the change to give back for cash
+- [x] A form that is refused (a part out of stock, a wrong phone) keeps what was typed; a second part or job from a page kept on the phone is never taken for the first one

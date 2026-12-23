@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { Banknote, Warehouse, Wrench } from "lucide-react";
+import { Banknote, MessageSquareText, Warehouse, Wrench } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListSheet } from "@/components/galmee/list-row";
 import { JobRow } from "@/components/garage/job-row";
@@ -17,7 +17,7 @@ import { uuidParam } from "@/server/validation";
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ mechanic?: string }> }) {
   const { mechanic } = await searchParams;
   const selected = uuidParam.safeParse(mechanic).success ? mechanic : undefined;
-  const [t, tJobs, mechanics, jobs, bays, { profile }, locale] = await Promise.all([getTranslations("work"), getTranslations("jobs"), listMechanics(), listOpenJobs(selected), listBays(), getSession(), getLocale()]);
+  const [t, tMsg, tJobs, mechanics, jobs, bays, { profile }, locale] = await Promise.all([getTranslations("work"), getTranslations("phoneReminders"), getTranslations("jobs"), listMechanics(), listOpenJobs(selected), listBays(), getSession(), getLocale()]);
 
   // Grouped by mechanic so each person sees their own column of work: what needs hands first
   // (yard board order), oldest first, with cars past the yard limit flagged.
@@ -41,6 +41,12 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
         <Link href="/cash" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card md:max-w-sm")}>
           <Banknote aria-hidden />
           {cashDayStrings(locale).linkMine}
+        </Link>
+      ) : null}
+      {jobs.length > 0 ? (
+        <Link href="/messages" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-card md:max-w-sm")}>
+          <MessageSquareText aria-hidden />
+          {tMsg("link")}
         </Link>
       ) : null}
       {bays.length > 0 ? (

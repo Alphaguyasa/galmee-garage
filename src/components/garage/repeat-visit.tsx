@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { repeatVisitAction } from "@/actions/garage";
 import { Button } from "@/components/ui/button";
@@ -10,19 +10,26 @@ import { canRepeat, type RepeatLine } from "@/lib/repeat-lines";
 import { steady } from "@/lib/galmee/steady";
 
 /** The parts and work of an earlier job, ticked and ready to go on this one in one step. */
-export function RepeatVisit({ jobId, sourceId, title, lines, clientRef, startOpen }: { jobId: string; sourceId: string; title: string; lines: RepeatLine[]; clientRef: string; startOpen?: boolean }) {
+export function RepeatVisit({ jobId, sourceId, title, lines, startOpen }: { jobId: string; sourceId: string; title: string; lines: RepeatLine[]; startOpen?: boolean }) {
   const t = useTranslations("repeat");
   const tErrors = useTranslations("errors");
   const locale = useLocale() as Locale;
+  // One reference per opened list; each line gets its own from it on the server, so sending twice adds nothing twice.
+  const [clientRef] = useState(() => crypto.randomUUID());
   const [state, action, pending] = useActionState(steady(repeatVisitAction), undefined);
   return (
     <details className="rounded-md border bg-card p-3 md:max-w-xl" open={startOpen}>
       <summary className="flex min-h-10 cursor-pointer items-center font-semibold">{title}</summary>
-      <form action={action} className="grid gap-3 pt-1">
+      <form
+        action={(data) => {
+          data.set("clientRef", clientRef);
+          action(data);
+        }}
+        className="grid gap-3 pt-1"
+      >
         <p className="text-sm text-muted-foreground">{t("hint")}</p>
         <input type="hidden" name="job" value={jobId} />
         <input type="hidden" name="source" value={sourceId} />
-        <input type="hidden" name="clientRef" value={clientRef} />
         <ul>
           {lines.map((l) => (
             <li key={l.id} className="border-t">

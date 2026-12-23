@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { getTranslations } from "next-intl/server";
 import { openJobAction } from "@/actions/garage";
 import { ActionForm } from "@/components/garage/action-form";
@@ -17,7 +16,6 @@ export default async function NewJobPage({ searchParams }: { searchParams: Promi
     <div className="grid max-w-md gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
       <ActionForm action={openJobAction} submitLabel={t("submit")}>
-        <input type="hidden" name="clientRef" value={randomUUID()} />
         <div className="grid gap-2">
           <Label htmlFor="plate">{t("plate")}</Label>
           <Input id="plate" name="plate" required defaultValue={parsedPlate.success ? parsedPlate.data.toUpperCase() : ""} autoCapitalize="characters" autoComplete="off" />

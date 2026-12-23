@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { selectClass } from "@/components/garage/fields";
 import { Input } from "@/components/ui/input";
@@ -15,6 +15,13 @@ export function PartPicker({ parts }: { parts: readonly PickPart[] }) {
   const t = useTranslations("job");
   const [typed, setTyped] = useState("");
   const select = useRef<HTMLSelectElement>(null);
+  // The next part starts with an empty search; the last words would hide everything else.
+  useEffect(() => {
+    const form = select.current?.form;
+    const empty = () => setTyped("");
+    form?.addEventListener("reset", empty);
+    return () => form?.removeEventListener("reset", empty);
+  }, []);
   const found = searchParts(parts, typed);
   const shown = found.slice(0, PICK_ROWS);
   return (

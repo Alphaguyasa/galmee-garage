@@ -239,7 +239,9 @@
     "takeBackConfirm": "Take this payment back",
     "takeBackHint": "The payment stays on the job, crossed out, with your reason.",
     "takeBackHintOwed": "The payment stays on the job, crossed out, and the customer owes this money again.",
-    "takeBackPlaceholder": "Paid for another car"
+    "takeBackPlaceholder": "Paid for another car",
+    "payAll": "All that is open: {amount}",
+    "receivedLink": "Paper for the customer: car received"
   },
   "margin": {
     "loss": "Below cost ({cost} each)",
@@ -1026,5 +1028,38 @@
     "totals": "{count, plural, one {# car} other {# cars}}, totals",
     "signGarage": "For the garage",
     "signCustomer": "Received by"
+  },
+  "phoneReminders": {
+    "link": "Messages to send",
+    "title": "Messages to send today",
+    "back": "Work",
+    "empty": "Nobody needs a message today.",
+    "ready": "Cars that are ready",
+    "readySince": "ready since {date}",
+    "unpaid": "Unpaid work",
+    "since": "since {date}",
+    "service": "Service is due",
+    "serviceText": "{garage}: Hello {name}, your car {plate} is due for its service. Please come in or call us for a time. Thank you."
+  },
+  "received": {
+    "title": "Car received · job {no}",
+    "customer": "Customer",
+    "asked": "What was asked for",
+    "state": "The car as it was handed in",
+    "fuel": "Fuel",
+    "left": {
+      "key": "Key",
+      "spare": "Spare wheel",
+      "jack": "Jack and tools",
+      "radio": "Radio",
+      "papers": "Papers of the car",
+      "mats": "Floor mats"
+    },
+    "damage": "Scratches, dents, things left inside",
+    "ask": "Work that costs more than agreed is only done after the customer has said yes. The car is given back against this paper.",
+    "signCustomer": "Signature of the customer",
+    "signGarage": "Signature of the garage",
+    "follow": "Scan to follow the job",
+    "noLink": "Make the status link on the job card first and a code to follow the repair is printed on this paper."
   }
 }

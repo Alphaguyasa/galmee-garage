@@ -239,7 +239,9 @@
     "takeBackConfirm": "Kaffaltii kana haqi",
     "takeBackHint": "Kaffaltiin sababa kee waliin haqamee hojii irra tura.",
     "takeBackHintOwed": "Kaffaltiin haqamee hojii irra tura; maamilli maallaqa kana irra deebi'ee idaa qaba.",
-    "takeBackPlaceholder": "Kaffaltii konkolaataa biraati"
+    "takeBackPlaceholder": "Kaffaltii konkolaataa biraati",
+    "payAll": "Kan hafe hunda: {amount}",
+    "receivedLink": "Waraqaa maamilaaf: konkolaataa fuudhameera"
   },
   "margin": {
     "loss": "Gatii bittaa gadi (tokkoon {cost})",
@@ -1026,5 +1028,38 @@
     "totals": "Konkolaataa {count}, waliigala",
     "signGarage": "Gaaraajiif",
     "signCustomer": "Kan fudhate"
+  },
+  "phoneReminders": {
+    "link": "Ergaawwan ergaman",
+    "title": "Ergaawwan har'a ergaman",
+    "back": "Hojii",
+    "empty": "Har'a namni ergaan isa barbaachisu hin jiru.",
+    "ready": "Konkolaattota qophaa'an",
+    "readySince": "{date} irraa eegalee qophaa'e",
+    "unpaid": "Hojii hin kaffalamne",
+    "since": "{date} irraa eegalee",
+    "service": "Kan yeroon tajaajilaa isaanii ga'e",
+    "serviceText": "{garage}: Akkam {name}, yeroon tajaajila (service) konkolaataa keessan {plate} ga'eera. Maaloo dhufaa ykn beellamaaf nuuf bilbilaa. Galatoomaa."
+  },
+  "received": {
+    "title": "Konkolaataa fuudhame · hojii {no}",
+    "customer": "Maamila",
+    "asked": "Kan gaafatame",
+    "state": "Haala konkolaataan yeroo fuudhamu ture",
+    "fuel": "Boba'aa",
+    "left": {
+      "key": "Furtuu",
+      "spare": "Goommaa dabalataa",
+      "jack": "Kiriikii fi meeshaalee",
+      "radio": "Raadiyoo",
+      "papers": "Waraqaalee konkolaataa",
+      "mats": "Afa"
+    },
+    "damage": "Soqata, dhiphoo, meeshaalee keessatti hafan",
+    "ask": "Hojiin kan waliigalle caalaa baasii qabu maamilli erga eeyyamee booda qofa hojjetama. Konkolaataan waraqaa kanaan deebi'a.",
+    "signCustomer": "Mallattoo maamilaa",
+    "signGarage": "Mallattoo gaaraajii",
+    "follow": "Hojii hordofuuf iskaanii godhi",
+    "noLink": "Dura kaardii hojii irratti liinkii haala hojii uumaa; sana booda koodiin suphaa ittiin hordofan waraqaa kana irratti maxxanfama."
   }
 }
