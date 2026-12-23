@@ -413,7 +413,11 @@
     "filterAll": "All",
     "filterOwing": "Owing",
     "owingSummary": "{count, plural, one {1 customer owes {amount}} other {# customers owe {amount} in all}}, biggest first.",
-    "noneOwing": "Nobody owes the garage anything."
+    "noneOwing": "Nobody owes the garage anything.",
+    "account": "Statement of account for printing",
+    "firstOnly": "These are the first {count} by name.",
+    "showAll": "Show everyone",
+    "showAllLines": "Show all {count} lines"
   },
   "reports": {
     "title": "Reports",
@@ -983,5 +987,36 @@
     "heading": "{garage} needs these parts:",
     "closing": "Do you have them, and at what price?",
     "more": "{count, plural, one {and # more part} other {and # more parts}}"
+  },
+  "account": {
+    "title": "Statement of account",
+    "back": "Back to {name}",
+    "choose": "Period",
+    "thisMonth": "This month",
+    "lastMonth": "Last month",
+    "allTime": "Everything",
+    "from": "From",
+    "to": "To",
+    "show": "Show",
+    "period": "{from} to {to}",
+    "start": "the start",
+    "printedOn": "Printed {date}",
+    "date": "Date",
+    "details": "Details",
+    "charged": "Charged",
+    "paid": "Paid",
+    "balance": "Balance",
+    "opening": "Owed before this period",
+    "empty": "Nothing in this period.",
+    "due": "Balance due: {amount}",
+    "settled": "Nothing is owed for this period.",
+    "nowOwes": "Owed today, including later entries: {amount}",
+    "hint": "Every car handed over in the period and what was paid for it, for a company that pays once a month. Print it on A4.",
+    "print": "Print statement",
+    "payment": "Paid ({method})",
+    "takenBack": "Payment taken back ({method})",
+    "totals": "{count, plural, one {# car} other {# cars}}, totals",
+    "signGarage": "For the garage",
+    "signCustomer": "Received by"
   }
 }

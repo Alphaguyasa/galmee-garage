@@ -16,8 +16,10 @@ import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { platesLine } from "@/lib/payment-reminder";
 import { uuidParam } from "@/server/validation";
 
-export default async function CustomerPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+const LINES_SHOWN = 20;
+
+export default async function CustomerPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ all?: string }> }) {
+  const [{ id }, { all }] = await Promise.all([params, searchParams]);
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
   const [detail, t, tr, { tenant, profile }, handedOver] = await Promise.all([
@@ -117,7 +119,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
           <p className="text-muted-foreground">{t("noStatement")}</p>
         ) : (
           <ul>
-            {ledger.map((l) => (
+            {(all === "1" ? ledger : ledger.slice(0, LINES_SHOWN)).map((l) => (
               <li key={l.id} className="flex items-baseline justify-between gap-3 border-b py-2">
                 <span>
                   <span className="block font-medium">{l.type === "debt" ? t("debt") : t("repayment")}</span>
@@ -134,6 +136,12 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
             ))}
           </ul>
         )}
+        {all !== "1" && ledger.length > LINES_SHOWN ? (
+          <Link href={`/customers/${id}?all=1`} prefetch={false} scroll={false} className="inline-flex min-h-11 w-fit items-center font-medium text-primary underline underline-offset-4">{t("showAllLines", { count: ledger.length })}</Link>
+        ) : null}
+        {stats === null || stats.jobs > 0 ? (
+          <Link href={`/customers/${id}/statement`} prefetch={false} className="inline-flex min-h-11 w-fit items-center font-medium text-primary underline underline-offset-4">{t("account")}</Link>
+        ) : null}
       </section>
     </div>
   );

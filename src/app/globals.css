@@ -216,3 +216,26 @@
     width: 80mm;
   }
 }
+
+/* Statement of account for a company or customer: A4 portrait, prints alone. */
+@page statement {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-size: 9pt;
+  }
+}
+@media print {
+  body:has(.statement-a4) > *:not(:has(.statement-a4)) {
+    display: none !important;
+  }
+  .statement-a4 {
+    page: statement;
+    color: #000;
+    background: #fff;
+  }
+  .statement-a4 thead {
+    display: table-header-group;
+  }
+}

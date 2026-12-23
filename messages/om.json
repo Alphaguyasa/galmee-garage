@@ -413,7 +413,11 @@
     "filterAll": "Hunda",
     "filterOwing": "Kan liqii qaban",
     "owingSummary": "Maamiltoonni {count} waliigala {amount} liqii qabu; kan guddaan dura.",
-    "noneOwing": "Namni gaaraajiif liqii qabu hin jiru."
+    "noneOwing": "Namni gaaraajiif liqii qabu hin jiru.",
+    "account": "Ibsa herregaa maxxansuuf",
+    "firstOnly": "Kun maqaan warra jalqabaa {count}.",
+    "showAll": "Hunda agarsiisi",
+    "showAllLines": "Sarara {count} hunda agarsiisi"
   },
   "reports": {
     "title": "Gabaasa",
@@ -983,5 +987,36 @@
     "heading": "{garage} meeshaalee kana barbaada:",
     "closing": "Ni qabduu? Gatiin isaanii hoo meeqa?",
     "more": "fi meeshaalee {count} biroo"
+  },
+  "account": {
+    "title": "Ibsa herregaa",
+    "back": "Gara {name} deebi'i",
+    "choose": "Yeroo",
+    "thisMonth": "Ji'a kana",
+    "lastMonth": "Ji'a darbe",
+    "allTime": "Hunda",
+    "from": "Irraa",
+    "to": "Hanga",
+    "show": "Agarsiisi",
+    "period": "{from} hanga {to}",
+    "start": "jalqaba",
+    "printedOn": "Kan maxxanfame {date}",
+    "date": "Guyyaa",
+    "details": "Bal'ina",
+    "charged": "Kan gaafatame",
+    "paid": "Kan kaffalame",
+    "balance": "Haftee",
+    "opening": "Idaa yeroo kanaan dura ture",
+    "empty": "Yeroo kana keessa homtuu hin jiru.",
+    "due": "Haftee kaffalamu: {amount}",
+    "settled": "Yeroo kanaaf idaan hin jiru.",
+    "nowOwes": "Kan booda galmeeffaman dabalatee har'a idaa: {amount}",
+    "hint": "Konkolaattota yeroo kana keessa kennaman hunda fi kan isaaniif kaffalame, dhaabbata ji'atti al tokko kaffaluuf. A4 irratti maxxansi.",
+    "print": "Ibsa maxxansi",
+    "payment": "Kaffaltii ({method})",
+    "takenBack": "Kaffaltii deebi'e ({method})",
+    "totals": "Konkolaataa {count}, waliigala",
+    "signGarage": "Gaaraajiif",
+    "signCustomer": "Kan fudhate"
   }
 }

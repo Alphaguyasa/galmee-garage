@@ -106,24 +106,21 @@ export async function getJobByNo(jobNo: number): Promise<JobDTO | null> {
 
 export async function listOpenJobs(mechanicId?: string): Promise<JobDTO[]> {
   const supabase = await createClient();
-  let q = supabase.from("gr_job_cards").select(JOB_COLUMNS).in("status", OPEN_STATUSES).order("opened_at").limit(500);
-  if (mechanicId) q = q.eq("mechanic_id", mechanicId);
-  const { data, error } = await q;
-  if (error) throw error;
-  return (data as unknown as JobRow[]).map(toJob);
+  const { rows } = await readPages((from, to) => {
+    const q = supabase.from("gr_job_cards").select(JOB_COLUMNS).in("status", OPEN_STATUSES);
+    return (mechanicId ? q.eq("mechanic_id", mechanicId) : q).order("opened_at").order("id").range(from, to);
+  }, 5000);
+  return (rows as unknown as JobRow[]).map(toJob);
 }
 
+/** Every job with money still owed on it: the totals by age are added up from these. */
 export async function listUnpaidJobs(): Promise<JobDTO[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("gr_job_cards")
-    .select(JOB_COLUMNS)
-    .gt("balance", 0)
-    .neq("status", "cancelled")
-    .order("opened_at")
-    .limit(200);
-  if (error) throw error;
-  return (data as unknown as JobRow[]).map(toJob);
+  const { rows } = await readPages(
+    (from, to) => supabase.from("gr_job_cards").select(JOB_COLUMNS).gt("balance", 0).neq("status", "cancelled").order("opened_at").order("id").range(from, to),
+    20_000,
+  );
+  return (rows as unknown as JobRow[]).map(toJob);
 }
 
 /**
@@ -513,16 +510,19 @@ export async function loadDemoData(): Promise<Result<number>> {
 
 export type CustomerRow = { id: string; name: string; phone: string | null; balance: number };
 
-/** Customers by name, or with `owingOnly` only those who owe, biggest balance first. */
-export async function listCustomers(search?: string, owingOnly = false): Promise<CustomerRow[]> {
+const CUSTOMERS_SHOWN = 100;
+
+/** Customers by name, the first hundred unless `all`; with `owingOnly` every one who owes, the biggest balance first. */
+export async function listCustomers(search?: string, { owingOnly = false, all = false } = {}): Promise<{ customers: CustomerRow[]; more: boolean }> {
   const supabase = await createClient();
-  let q = supabase.from("customer_balances").select("customer_id, name, phone, balance");
-  q = owingOnly ? q.gt("balance", 0).order("balance", { ascending: false }).limit(500) : q.order("name").limit(200);
   const term = search?.replace(/[%,()]/g, " ").trim();
-  if (term) q = q.or(`name.ilike.%${term}%,phone.ilike.%${term}%`);
-  const { data, error } = await q;
-  if (error) throw error;
-  return data.flatMap((c) => (c.customer_id ? [{ id: c.customer_id, name: c.name ?? "", phone: c.phone, balance: c.balance ?? 0 }] : []));
+  const { rows, capped } = await readPages((from, to) => {
+    let q = supabase.from("customer_balances").select("customer_id, name, phone, balance");
+    if (term) q = q.or(`name.ilike.%${term}%,phone.ilike.%${term}%`);
+    if (owingOnly) q = q.gt("balance", 0).order("balance", { ascending: false });
+    return q.order("name").order("customer_id").range(from, to);
+  }, owingOnly || all ? 20_000 : CUSTOMERS_SHOWN);
+  return { customers: rows.flatMap((c) => (c.customer_id ? [{ id: c.customer_id, name: c.name ?? "", phone: c.phone, balance: c.balance ?? 0 }] : [])), more: capped };
 }
 
 /** Totals and hand-over dates of the customer's finished jobs, for their history line. */
@@ -556,15 +556,15 @@ export async function getCustomerDetail(id: string): Promise<CustomerDetail | nu
     supabase.from("customer_balances").select("balance").eq("customer_id", id).maybeSingle(),
     supabase.from("gr_vehicles").select("id, plate, make, model").eq("customer_id", id).order("plate"),
     supabase.from("gr_job_cards").select(JOB_COLUMNS).eq("customer_id", id).gt("balance", 0).neq("status", "cancelled").order("opened_at"),
-    supabase.from("credit_ledger").select("id, type, amount, due_date, created_at").eq("customer_id", id).order("created_at", { ascending: false }).limit(100),
+    readPages((from, to) => supabase.from("credit_ledger").select("id, type, amount, due_date, created_at").eq("customer_id", id).order("created_at", { ascending: false }).order("id").range(from, to), 20_000),
   ]);
-  for (const r of [customer, balance, vehicles, jobs, ledger]) if (r.error) throw r.error;
+  for (const r of [customer, balance, vehicles, jobs]) if (r.error) throw r.error;
   if (!customer.data) return null;
   return {
     customer: { id: customer.data.id, name: customer.data.name, phone: customer.data.phone, balance: balance.data?.balance ?? 0 },
     vehicles: vehicles.data ?? [],
     unpaidJobs: ((jobs.data ?? []) as unknown as JobRow[]).map(toJob),
-    ledger: (ledger.data ?? []).map((l) => ({ id: l.id, type: l.type, amount: l.amount, dueDate: l.due_date, createdAt: l.created_at })),
+    ledger: ledger.rows.map((l) => ({ id: l.id, type: l.type, amount: l.amount, dueDate: l.due_date, createdAt: l.created_at })),
   };
 }
 

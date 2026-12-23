@@ -11,12 +11,12 @@ import { listCustomers } from "@/server/dal/garage";
 
 const searchSchema = z.string().trim().max(60);
 
-export default async function CustomersPage({ searchParams }: { searchParams: Promise<{ q?: string; owing?: string }> }) {
-  const { q, owing } = await searchParams;
+export default async function CustomersPage({ searchParams }: { searchParams: Promise<{ q?: string; owing?: string; all?: string }> }) {
+  const { q, owing, all } = await searchParams;
   const query = searchSchema.safeParse(q ?? "").data ?? "";
   const owingOnly = owing === "1";
   const locale = (await getLocale()) as Locale;
-  const [t, customers] = await Promise.all([getTranslations("customers"), listCustomers(query, owingOnly)]);
+  const [t, { customers, more }] = await Promise.all([getTranslations("customers"), listCustomers(query, { owingOnly, all: all === "1" })]);
   const owedTotal = customers.reduce((sum, c) => sum + Math.max(0, c.balance), 0);
   const filterHref = (owingView: boolean) => {
     const params = new URLSearchParams();
@@ -64,6 +64,12 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
           ))}
         </ul>
       )}
+      {more ? (
+        <p className="text-sm text-muted-foreground">
+          {t("firstOnly", { count: customers.length })}{" "}
+          <Link href={`/customers?${new URLSearchParams({ ...(query ? { q: query } : {}), all: "1" })}`} prefetch={false} scroll={false} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">{t("showAll")}</Link>
+        </p>
+      ) : null}
     </div>
   );
 }

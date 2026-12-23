@@ -413,7 +413,11 @@
     "filterAll": "ሁሉም",
     "filterOwing": "ዕዳ ያለባቸው",
     "owingSummary": "{count} ደንበኞች በድምሩ {amount} ዕዳ አለባቸው፤ ትልቁ መጀመሪያ።",
-    "noneOwing": "ለጋራዡ ዕዳ ያለበት የለም።"
+    "noneOwing": "ለጋራዡ ዕዳ ያለበት የለም።",
+    "account": "ለህትመት የሂሳብ መግለጫ",
+    "firstOnly": "እነዚህ በስም ቅደም ተከተል የመጀመሪያዎቹ {count} ናቸው።",
+    "showAll": "ሁሉንም አሳይ",
+    "showAllLines": "ሁሉንም {count} መስመሮች አሳይ"
   },
   "reports": {
     "title": "ሪፖርቶች",
@@ -983,5 +987,36 @@
     "heading": "{garage} እነዚህን ዕቃዎች ይፈልጋል፦",
     "closing": "አሉዎት? ዋጋቸውስ ስንት ነው?",
     "more": "እና ሌሎች {count} ዕቃዎች"
+  },
+  "account": {
+    "title": "የሂሳብ መግለጫ",
+    "back": "ወደ {name} ተመለስ",
+    "choose": "ጊዜ",
+    "thisMonth": "ይህ ወር",
+    "lastMonth": "ያለፈው ወር",
+    "allTime": "ሁሉም",
+    "from": "ከ",
+    "to": "እስከ",
+    "show": "አሳይ",
+    "period": "ከ{from} እስከ {to}",
+    "start": "መጀመሪያው",
+    "printedOn": "የታተመው {date}",
+    "date": "ቀን",
+    "details": "ዝርዝር",
+    "charged": "የተጠየቀ",
+    "paid": "የተከፈለ",
+    "balance": "ቀሪ",
+    "opening": "ከዚህ ጊዜ በፊት የነበረ ዕዳ",
+    "empty": "በዚህ ጊዜ ውስጥ ምንም የለም።",
+    "due": "የሚከፈል ቀሪ: {amount}",
+    "settled": "ለዚህ ጊዜ ዕዳ የለም።",
+    "nowOwes": "ከዚያ በኋላ ያሉትን ጨምሮ ዛሬ ያለ ዕዳ: {amount}",
+    "hint": "በጊዜው ውስጥ የተሰጡ መኪናዎች ሁሉና የተከፈለላቸው፣ በወር አንድ ጊዜ ለሚከፍል ድርጅት። በA4 ያትሙ።",
+    "print": "መግለጫውን አትም",
+    "payment": "ክፍያ ({method})",
+    "takenBack": "የተመለሰ ክፍያ ({method})",
+    "totals": "{count} መኪና፣ ድምር",
+    "signGarage": "ለጋራዡ",
+    "signCustomer": "የተቀበለው"
   }
 }
