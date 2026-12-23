@@ -13,6 +13,7 @@ import { formatBirr } from "@/lib/money";
 import { REPORT_RANGES, addisToday, parseReportRange, reportRangeDates, type ReportRange } from "@/lib/report-range";
 import { cn } from "@/lib/utils";
 import { dailyReport, labourByMechanic } from "@/server/dal/garage";
+import { dailyCorrections } from "@/server/dal/money-fixes";
 import { getSession } from "@/server/dal/session";
 
 export default async function ReportsPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
@@ -20,9 +21,10 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const { profile } = await getSession();
   if (profile.role === "staff") redirect("/");
   const { from, to } = reportRangeDates(range, addisToday());
-  const [days, mechanics, t, tx, tp, tb, locale] = await Promise.all([
+  const [days, mechanics, corrections, t, tx, tp, tb, locale] = await Promise.all([
     dailyReport(from, to),
     labourByMechanic(from, to),
+    dailyCorrections(from, to),
     getTranslations("reports"),
     getTranslations("export"),
     getTranslations("pay"),
@@ -34,6 +36,9 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const labour = days.reduce((sum, d) => sum + d.labour, 0);
   const collected = days.reduce((sum, d) => sum + d.collected, 0);
   const work = parts + labour;
+  const discounts = corrections.reduce((sum, d) => sum + d.discounts, 0);
+  const cancelled = corrections.reduce((sum, d) => sum + d.cancelled, 0);
+  const cancelledCount = corrections.reduce((sum, d) => sum + d.cancelledCount, 0);
   return (
     <div className="grid max-w-3xl grid-cols-1 gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
@@ -78,11 +83,13 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         <MoneySummaryCard label={t("collected")} figure={formatBirr(collected, locale)} tone="in" />
         <MoneySummaryCard
           label={t("work")}
-          figure={formatBirr(work, locale)}
+          figure={formatBirr(work - discounts, locale)}
           sub={t("workSub", { labour: formatBirr(labour, locale), parts: formatBirr(parts, locale) })}
           size="md"
         />
       </div>
+      {discounts > 0 ? <p className="text-sm">{t("discounts", { amount: formatBirr(discounts, locale) })}</p> : null}
+      {cancelledCount > 0 ? <p className="text-sm">{t("cancelled", { count: cancelledCount, amount: formatBirr(cancelled, locale) })}</p> : null}
       {work > 0 ? <p className="text-sm">{t("labourShare", { pct: Math.round((labour / work) * 100) })}</p> : null}
       {mechanics.length > 0 ? (
         <section className="grid gap-2">

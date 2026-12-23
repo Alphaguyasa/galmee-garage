@@ -49,6 +49,7 @@ export default async function JobEstimatePage({ params }: { params: Promise<{ id
   const totals = [
     { label: t("partsTotal"), amount: birr(job.partsTotal) },
     { label: t("labourTotal"), amount: birr(job.labourTotal) },
+    ...(job.discount > 0 ? [{ label: t("discount"), amount: `− ${birr(job.discount)}` }] : []),
     { label: te("total"), amount: birr(job.total) },
     ...(job.paidTotal > 0
       ? [

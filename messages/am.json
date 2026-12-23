@@ -110,7 +110,11 @@
     "plate_exists": "ይህ ሰሌዳ ያለው ሌላ መኪና አለ።",
     "bad_year": "ዓመቱ ትክክል አይመስልም።",
     "bad_count": "የቆጠሩትን ቁጥር ይጻፉ፣ 0 ወይም ከዚያ በላይ።",
-    "stock_moved": "እየቆጠሩ ሳለ ብዛቱ ተቀይሯል። አዲሱን ቁጥር አይተው እንደገና ይቁጠሩ።"
+    "stock_moved": "እየቆጠሩ ሳለ ብዛቱ ተቀይሯል። አዲሱን ቁጥር አይተው እንደገና ይቁጠሩ።",
+    "discount_too_big": "ቅናሹ ገና ካልተከፈለው ገንዘብ ይበልጣል።",
+    "reason_required": "ምክንያቱን በአጭሩ ይጻፉ።",
+    "payment_not_found": "ክፍያው አልተገኘም።",
+    "bad_payment": "ይህ መስመር ሊሰረዝ አይችልም።"
   },
   "status": {
     "open": "በመጠባበቅ ላይ",
@@ -220,7 +224,22 @@
     "partSearch": "ዕቃ ይፈልጉ (ስም ወይም ኮድ)",
     "partNone": "የሚመሳሰል ዕቃ የለም።",
     "partMore": "ከ{count} የመጀመሪያዎቹ {shown}። ለማጥበብ ይጻፉ።",
-    "partFound": "{count} ዕቃ"
+    "partFound": "{count} ዕቃ",
+    "discount": "ቅናሽ",
+    "discountGive": "ቅናሽ ስጥ",
+    "discountChange": "ቅናሹን ቀይር",
+    "discountHint": "ከጠቅላላ ሂሳቡ ይቀነሳል። የመስመሮቹ ዋጋ አይቀየርም። ቅናሹን ለማንሳት 0 ይጻፉ።",
+    "discountAmount": "ቅናሽ በብር",
+    "discountSave": "ቅናሹን አስቀምጥ",
+    "reason": "ለምን?",
+    "discountReasonPlaceholder": "ቋሚ ደንበኛ",
+    "takenBack": "የተሰረዘ",
+    "takenBackWhy": "ተሰርዟል፦ {reason}",
+    "takeBack": "በስህተት ተመዝግቧል?",
+    "takeBackConfirm": "ይህን ክፍያ ሰርዝ",
+    "takeBackHint": "ክፍያው ከምክንያትዎ ጋር ተሰርዞ በሥራው ላይ ይቆያል።",
+    "takeBackHintOwed": "ክፍያው ተሰርዞ በሥራው ላይ ይቆያል፤ ደንበኛው ይህን ገንዘብ እንደገና ዕዳ አለበት።",
+    "takeBackPlaceholder": "የሌላ መኪና ክፍያ ነው"
   },
   "margin": {
     "loss": "ከመግዣ ዋጋ በታች (አንዱ {cost})",
@@ -418,7 +437,9 @@
     "byMechanic": "የእጅ ዋጋ በመካኒክ",
     "noMechanic": "መካኒክ ያልተመደበለት",
     "mechanicJobs": "{count} ሥራ",
-    "jobsLink": "የተዘጉ ሥራዎች፣ የሥራ ክፍያዎች፣ የዕቃ ትርፍ፣ በብዛት የተሸጡ ዕቃዎችና በብዛት የተሠሩ ሥራዎች፣ በኢትዮጵያ ወር ወይም በመረጡት ቀኖች"
+    "jobsLink": "የተዘጉ ሥራዎች፣ የሥራ ክፍያዎች፣ የዕቃ ትርፍ፣ በብዛት የተሸጡ ዕቃዎችና በብዛት የተሠሩ ሥራዎች፣ በኢትዮጵያ ወር ወይም በመረጡት ቀኖች",
+    "discounts": "{amount} ቅናሽ ተቀንሷል።",
+    "cancelled": "{count} ክፍያ ተሰርዟል፣ በድምሩ {amount}፤ የተሰበሰበው ያለ እነዚህ ነው።"
   },
   "statusLink": {
     "title": "ለደንበኛው የሁኔታ ሊንክ",

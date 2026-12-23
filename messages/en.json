@@ -110,7 +110,11 @@
     "plate_exists": "Another car already has that plate.",
     "bad_year": "That year does not look right.",
     "bad_count": "Write the number you counted, 0 or more.",
-    "stock_moved": "The stock changed while you were counting. Look at the new number and count again."
+    "stock_moved": "The stock changed while you were counting. Look at the new number and count again.",
+    "discount_too_big": "The discount is more than what is still to pay.",
+    "reason_required": "Write why, in a few words.",
+    "payment_not_found": "Payment not found.",
+    "bad_payment": "This line cannot be taken back."
   },
   "status": {
     "open": "Waiting",
@@ -220,7 +224,22 @@
     "partSearch": "Find a part (name or code)",
     "partNone": "No part matches.",
     "partMore": "First {shown} of {count}. Type to narrow it down.",
-    "partFound": "{count, plural, one {# part} other {# parts}}"
+    "partFound": "{count, plural, one {# part} other {# parts}}",
+    "discount": "Discount",
+    "discountGive": "Give a discount",
+    "discountChange": "Change the discount",
+    "discountHint": "Taken off the whole bill. The lines keep their price. Write 0 to take the discount away.",
+    "discountAmount": "Discount in birr",
+    "discountSave": "Save discount",
+    "reason": "Why?",
+    "discountReasonPlaceholder": "Regular customer",
+    "takenBack": "Taken back",
+    "takenBackWhy": "Taken back: {reason}",
+    "takeBack": "Recorded by mistake?",
+    "takeBackConfirm": "Take this payment back",
+    "takeBackHint": "The payment stays on the job, crossed out, with your reason.",
+    "takeBackHintOwed": "The payment stays on the job, crossed out, and the customer owes this money again.",
+    "takeBackPlaceholder": "Paid for another car"
   },
   "margin": {
     "loss": "Below cost ({cost} each)",
@@ -418,7 +437,9 @@
     "byMechanic": "Labour by mechanic",
     "noMechanic": "No mechanic named",
     "mechanicJobs": "{count, plural, one {# job} other {# jobs}}",
-    "jobsLink": "Jobs closed, job payments, parts margin, best-selling parts and work done most, by Ethiopian month or any days"
+    "jobsLink": "Jobs closed, job payments, parts margin, best-selling parts and work done most, by Ethiopian month or any days",
+    "discounts": "{amount} in discounts is already taken off.",
+    "cancelled": "{count, plural, one {1 payment} other {# payments}} taken back, {amount} in all; collected is without them."
   },
   "statusLink": {
     "title": "Status link for the customer",

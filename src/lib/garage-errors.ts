@@ -6,6 +6,7 @@ const KNOWN = [
   "balance_due", "not_allowed", "not_demo_tenant", "already_loaded",
   "bay_taken", "bad_time", "owner_only", "not_found",
   "note_required", "bad_answer", "approval_not_found", "not_approved", "line_has_approval", "photo_locked",
+  "discount_too_big", "reason_required", "payment_not_found", "bad_payment",
 ] as const;
 
 export type GarageErrorKey = (typeof KNOWN)[number] | "mechanic_exists" | "bay_exists" | "sku_taken" | "generic";

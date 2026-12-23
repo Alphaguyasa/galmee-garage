@@ -31,6 +31,8 @@ export type JobDTO = {
   odometerKm: number | null;
   partsTotal: number;
   labourTotal: number;
+  /** What was let off the bill: the lines come to more than the total by this much. */
+  discount: number;
   total: number;
   paidTotal: number;
   balance: number;
@@ -53,7 +55,7 @@ type JobRow = {
 function toJob(r: JobRow): JobDTO {
   return {
     id: r.id, jobNo: r.job_no, status: r.status as JobStatus, complaint: r.complaint, workDone: r.work_done,
-    odometerKm: r.odometer_km, partsTotal: r.parts_total, labourTotal: r.labour_total, total: r.total,
+    odometerKm: r.odometer_km, partsTotal: r.parts_total, labourTotal: r.labour_total, discount: Math.max(0, Math.round((r.parts_total + r.labour_total - r.total) * 100) / 100), total: r.total,
     paidTotal: r.paid_total, balance: r.balance, openedAt: r.opened_at, readyAt: r.ready_at, deliveredAt: r.delivered_at,
     mechanicId: r.mechanic_id, mechanicName: r.gr_mechanics?.name ?? null,
     vehicle: r.gr_vehicles, customer: r.customers,

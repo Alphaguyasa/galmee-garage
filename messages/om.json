@@ -110,7 +110,11 @@
     "plate_exists": "Konkolaataan biraa gabatee kana qaba.",
     "bad_year": "Barri sun sirrii hin fakkaatu.",
     "bad_count": "Lakkoofsa lakkooftan barreessaa, 0 ykn isaa ol.",
-    "stock_moved": "Osoo lakkooftanuu baay'inni jijjiirameera. Lakkoofsa haaraa ilaalaatii irra deebi'aa lakkaa'aa."
+    "stock_moved": "Osoo lakkooftanuu baay'inni jijjiirameera. Lakkoofsa haaraa ilaalaatii irra deebi'aa lakkaa'aa.",
+    "discount_too_big": "Hir'inni kan kaffalamuuf hafe caala.",
+    "reason_required": "Sababa isaa gabaabsii barreessi.",
+    "payment_not_found": "Kaffaltiin hin argamne.",
+    "bad_payment": "Sararri kun haqamuu hin danda'u."
   },
   "status": {
     "open": "Eegaa jira",
@@ -220,7 +224,22 @@
     "partSearch": "Meeshaa barbaadi (maqaa ykn koodii)",
     "partNone": "Meeshaan walfakkaatu hin jiru.",
     "partMore": "{count} keessaa {shown} jalqabaa. Dhiphisuuf barreessi.",
-    "partFound": "Meeshaa {count}"
+    "partFound": "Meeshaa {count}",
+    "discount": "Hir'ina gatii",
+    "discountGive": "Gatii hir'isi",
+    "discountChange": "Hir'ina jijjiiri",
+    "discountHint": "Herrega waliigalaa irraa hir'ata. Gatiin sararootaa hin jijjiiramu. Hir'ina kaasuuf 0 barreessi.",
+    "discountAmount": "Hir'ina birriin",
+    "discountSave": "Hir'ina olkaa'i",
+    "reason": "Maaliif?",
+    "discountReasonPlaceholder": "Maamila dhaabbataa",
+    "takenBack": "Kan haqame",
+    "takenBackWhy": "Haqameera: {reason}",
+    "takeBack": "Dogoggoraan galmaa'e?",
+    "takeBackConfirm": "Kaffaltii kana haqi",
+    "takeBackHint": "Kaffaltiin sababa kee waliin haqamee hojii irra tura.",
+    "takeBackHintOwed": "Kaffaltiin haqamee hojii irra tura; maamilli maallaqa kana irra deebi'ee idaa qaba.",
+    "takeBackPlaceholder": "Kaffaltii konkolaataa biraati"
   },
   "margin": {
     "loss": "Gatii bittaa gadi (tokkoon {cost})",
@@ -418,7 +437,9 @@
     "byMechanic": "Hojii harkaa makaanikaan",
     "noMechanic": "Makaanikii hin ramadamne",
     "mechanicJobs": "Hojii {count}",
-    "jobsLink": "Hojii xumurame, kaffaltii hojii, bu'aa meeshaa, meeshaalee fi hojiiwwan baay'ee, ji'a Itoophiyaatiin ykn guyyoota filatteen"
+    "jobsLink": "Hojii xumurame, kaffaltii hojii, bu'aa meeshaa, meeshaalee fi hojiiwwan baay'ee, ji'a Itoophiyaatiin ykn guyyoota filatteen",
+    "discounts": "Hir'inni gatii {amount} hir'ateera.",
+    "cancelled": "Kaffaltii {count} haqame, waliigala {amount}; kan walitti qabame isaan malee."
   },
   "statusLink": {
     "title": "Liinkii haala maamilaaf",

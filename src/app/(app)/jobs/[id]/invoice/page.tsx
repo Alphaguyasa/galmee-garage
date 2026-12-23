@@ -53,6 +53,7 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
   const totals = [
     { label: t("partsTotal"), amount: birr(job.partsTotal) },
     { label: t("labourTotal"), amount: birr(job.labourTotal) },
+    ...(job.discount > 0 ? [{ label: t("discount"), amount: `− ${birr(job.discount)}` }] : []),
     { label: t("total"), amount: birr(job.total) },
     { label: t("paid"), amount: birr(job.paidTotal) },
     { label: t("balance"), amount: birr(job.balance) },

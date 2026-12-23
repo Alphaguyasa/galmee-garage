@@ -14,6 +14,7 @@ import {
   shareStatusLinkAction,
   updateJobAction,
 } from "@/actions/garage";
+import { setDiscountAction, takePaymentBackAction } from "@/actions/money-fixes";
 import { ActionForm } from "@/components/garage/action-form";
 import { ApprovalsSection } from "@/components/garage/approvals-section";
 import { DateField, SelectField } from "@/components/garage/fields";
@@ -38,6 +39,7 @@ import { PartCost } from "@/components/garage/part-cost";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
 import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, lastVisitLines, listCommonLabour, listJobPayDates, listMechanics, listParts, previousReading } from "@/server/dal/garage";
+import { getJobFixes } from "@/server/dal/money-fixes";
 import { listApprovals } from "@/server/dal/approvals";
 import { listBays, listJobBookings } from "@/server/dal/bays";
 import { clockLabel, minutesOn } from "@/lib/bays";
@@ -77,7 +79,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [job, lines, mechanics, parts, { profile, tenant }, t, tBays, linkToken, tLink, commonLabour, approvals, photos] = await Promise.all([
+  const [job, lines, mechanics, parts, { profile, tenant }, t, tBays, linkToken, tLink, commonLabour, approvals, photos, fixes] = await Promise.all([
     getJob(id),
     getJobLines(id, locale),
     listMechanics(),
@@ -91,6 +93,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     listCommonLabour().catch(() => []),
     listApprovals(id),
     listJobPhotos(id),
+    getJobFixes(id).catch(() => null),
   ]);
   if (!job) notFound();
   const open = job.status !== "delivered" && job.status !== "cancelled";
@@ -195,6 +198,15 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         <span className="num text-right">{formatBirr(job.partsTotal, locale)}</span>
         <span className="text-muted-foreground">{t("labourTotal")}</span>
         <span className="num text-right">{formatBirr(job.labourTotal, locale)}</span>
+        {job.discount > 0 ? (
+          <>
+            <span className="min-w-0 text-muted-foreground">
+              {t("discount")}
+              {fixes?.discountReason ? <span className="block text-sm break-words">{fixes.discountReason}</span> : null}
+            </span>
+            <span className="num text-right">− {formatBirr(job.discount, locale)}</span>
+          </>
+        ) : null}
         <span className="font-semibold">{t("total")}</span>
         <span className="num text-right font-semibold">{formatBirr(job.total, locale)}</span>
         <span className="text-muted-foreground">{t("paid")}</span>
@@ -207,6 +219,24 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           </p>
         ) : null}
       </section>
+
+      {fixes && open && canManage && job.partsTotal + job.labourTotal > 0 ? (
+        <details className="rounded-md border bg-card p-3 md:max-w-sm">
+          <summary className="flex min-h-10 cursor-pointer items-center font-semibold">{job.discount > 0 ? t("discountChange") : t("discountGive")}</summary>
+          <ActionForm key={job.discount} action={setDiscountAction} submitLabel={t("discountSave")} doneLabel={t("saved")} className="grid gap-3 pt-2">
+            <input type="hidden" name="job" value={job.id} />
+            <p className="text-sm text-muted-foreground">{t("discountHint")}</p>
+            <div className="grid gap-2">
+              <Label htmlFor="discount-amount">{t("discountAmount")}</Label>
+              <Input id="discount-amount" name="amount" inputMode="decimal" defaultValue={job.discount || ""} autoComplete="off" />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="discount-reason">{t("reason")}</Label>
+              <Input id="discount-reason" name="reason" maxLength={200} defaultValue={fixes.discountReason ?? ""} placeholder={t("discountReasonPlaceholder")} autoComplete="off" />
+            </div>
+          </ActionForm>
+        </details>
+      ) : null}
 
       <Link href={`/jobs/${job.id}/invoice`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
         <Printer aria-hidden />
@@ -416,11 +446,31 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         ) : (
           <ul>
             {lines.payments.map((p) => (
-              <li key={p.id} className="flex justify-between gap-3 border-b py-2">
-                <span className="text-muted-foreground">
-                  {t(`methods.${p.method === "chapa" ? "other" : p.method}`)} · {formatEthiopianDate(p.createdAt.slice(0, 10), locale)}
-                </span>
-                <span className="num shrink-0 whitespace-nowrap">{formatBirr(p.amount, locale)}</span>
+              <li key={p.id} className="grid gap-1 border-b py-2">
+                <div className="flex justify-between gap-3">
+                  <span className="min-w-0 text-muted-foreground">
+                    {p.amount < 0 ? `${t("takenBack")} · ` : ""}
+                    {t(`methods.${p.method === "chapa" ? "other" : p.method}`)} · {formatEthiopianDate(p.createdAt.slice(0, 10), locale)}
+                  </span>
+                  <span className={`num shrink-0 whitespace-nowrap ${fixes?.takenBack.has(p.id) ? "line-through" : ""}`}>
+                    {p.amount < 0 ? "− " : ""}
+                    {formatBirr(Math.abs(p.amount), locale)}
+                  </span>
+                </div>
+                {fixes?.takenBack.has(p.id) ? <p className="text-sm break-words">{t("takenBackWhy", { reason: fixes.takenBack.get(p.id) ?? "" })}</p> : null}
+                {fixes && canManage && p.amount > 0 && !fixes.takenBack.has(p.id) ? (
+                  <details>
+                    <summary className="inline-flex min-h-10 cursor-pointer items-center text-sm underline underline-offset-4">{t("takeBack")}</summary>
+                    <ActionForm action={takePaymentBackAction} submitLabel={t("takeBackConfirm")} variant="destructive" className="grid gap-3 py-2 md:max-w-sm">
+                      <input type="hidden" name="payment" value={p.id} />
+                      <p className="text-sm text-muted-foreground">{job.status === "delivered" ? t("takeBackHintOwed") : t("takeBackHint")}</p>
+                      <div className="grid gap-2">
+                        <Label htmlFor={`why-${p.id}`}>{t("reason")}</Label>
+                        <Input id={`why-${p.id}`} name="reason" required minLength={3} maxLength={200} placeholder={t("takeBackPlaceholder")} autoComplete="off" />
+                      </div>
+                    </ActionForm>
+                  </details>
+                ) : null}
               </li>
             ))}
           </ul>

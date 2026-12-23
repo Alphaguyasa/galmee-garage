@@ -49,6 +49,10 @@ export const JOB_STATUSES = ["open", "in_progress", "waiting_parts", "ready", "d
 export type JobStatus = (typeof JOB_STATUSES)[number];
 export const PAY_METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
 
+/** An emptied amount takes the discount away, as zero does. */
+export const discountSchema = z.object({ job: uuid, amount: z.coerce.number().min(0).max(100_000_000), reason: z.string().trim().max(200).transform((v) => (v.length >= 3 ? v : undefined)) });
+export const takeBackSchema = z.object({ payment: uuid, reason: z.string().trim().min(3).max(200) });
+
 export const partCostSchema = z.object({ job: uuid, id: uuid, cost: money });
 
 export const approvalSchema = z.object({
