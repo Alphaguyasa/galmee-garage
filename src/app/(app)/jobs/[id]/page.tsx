@@ -26,6 +26,7 @@ import { JobPaymentForm } from "@/components/garage/job-payment-form";
 import { LabourFields } from "@/components/garage/labour-fields";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { PartPicker } from "@/components/garage/part-picker";
+import { CopyFromJob } from "@/components/garage/copy-from-job";
 import { RepeatVisit } from "@/components/garage/repeat-visit";
 import { StatusLinkShare } from "@/components/garage/status-link-share";
 import { buttonVariants } from "@/components/ui/button";
@@ -38,7 +39,7 @@ import { formatBirr } from "@/lib/money";
 import { PartCost } from "@/components/garage/part-cost";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
-import { type ComebackJobDTO, getJob, getJobLines, lastHandOver, lastVisitLines, listCommonLabour, listJobPayDates, listMechanics, listParts, previousReading } from "@/server/dal/garage";
+import { type ComebackJobDTO, getJob, getJobByNo, getJobLines, lastHandOver, lastVisitLines, listCommonLabour, listJobPayDates, listLikeJobs, listMechanics, listParts, previousReading } from "@/server/dal/garage";
 import { getJobFixes } from "@/server/dal/money-fixes";
 import { listApprovals } from "@/server/dal/approvals";
 import { listBays, listJobBookings } from "@/server/dal/bays";
@@ -75,8 +76,9 @@ async function requestOrigin() {
 }
 const addisToday = () => new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
-export default async function JobPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function JobPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ like?: string }> }) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const like = /^\d{1,9}$/.test(query.like ?? "") ? (query.like as string) : "";
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
   const [job, lines, mechanics, parts, { profile, tenant }, t, tBays, linkToken, tLink, commonLabour, approvals, photos, fixes] = await Promise.all([
@@ -99,7 +101,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const open = job.status !== "delivered" && job.status !== "cancelled";
   // The notes below hang on small look-ups that run together; a failing one only hides its note,
   // the job card itself must always open.
-  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, tApprovals, lastPhotos, lastVisit, tRepeat] = await Promise.all([
+  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, tApprovals, lastPhotos, lastVisit, tRepeat, likeJobs, model] = await Promise.all([
     job.status === "cancelled" ? Promise.resolve([]) : lastHandOver(job.vehicle.id, job.openedAt).catch(() => []),
     // A reading below the car's last one is usually a typo (or a changed dashboard).
     job.odometerKm != null ? previousReading(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
@@ -115,7 +117,11 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     open ? lastVisitPhotos(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
     open ? lastVisitLines(job.vehicle.id, job.openedAt, locale).catch(() => null) : Promise.resolve(null),
     getTranslations("repeat"),
+    open ? listLikeJobs(job.vehicle).catch(() => []) : Promise.resolve([]),
+    // The job the parts and work are to be taken from, picked on the card below.
+    open && like && Number(like) !== job.jobNo ? getJobByNo(Number(like)).then(async (j) => (j ? { job: j, lines: await getJobLines(j.id, locale) } : null)) : Promise.resolve(null),
   ]);
+  const fromModel = model ? repeatLines(model.lines, lines, parts) : [];
   const again = lastVisit ? repeatLines(lastVisit.lines, lines, parts) : [];
   const comeback = findComeback<ComebackJobDTO>(
     {
@@ -347,6 +353,23 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           lines={again}
           clientRef={randomUUID()}
         />
+      ) : null}
+
+      {open ? (
+        <div id="copy" className="grid gap-3">
+          {model && fromModel.length > 0 ? (
+            <RepeatVisit
+              key={model.job.id}
+              jobId={job.id}
+              sourceId={model.job.id}
+              title={tRepeat("likeTitle", { no: model.job.jobNo, plate: model.job.vehicle.plate })}
+              lines={fromModel}
+              clientRef={randomUUID()}
+              startOpen
+            />
+          ) : null}
+          <CopyFromJob jobId={job.id} like={like} suggestions={likeJobs} problem={!like || fromModel.length > 0 ? "none" : model ? "nothing" : "notFound"} />
+        </div>
       ) : null}
 
       <section className="grid gap-2">

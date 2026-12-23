@@ -208,6 +208,26 @@ export async function lastVisitLines(vehicleId: string, beforeIso: string, local
   return null;
 }
 
+export type LikeJob = { id: string; jobNo: number; plate: string; complaint: string };
+
+/** The newest hand-overs of other cars of the same make and model, to take parts and work from. */
+export async function listLikeJobs(vehicle: VehicleRef): Promise<LikeJob[]> {
+  if (!vehicle.make || !vehicle.model) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gr_job_cards")
+    .select("id, job_no, complaint, gr_vehicles!inner(plate, make, model)")
+    .eq("status", "delivered")
+    .neq("vehicle_id", vehicle.id)
+    .eq("gr_vehicles.make", vehicle.make)
+    .eq("gr_vehicles.model", vehicle.model)
+    .gt("total", 0)
+    .order("delivered_at", { ascending: false })
+    .limit(4);
+  if (error) throw error;
+  return data.map((j) => ({ id: j.id, jobNo: j.job_no, plate: j.gr_vehicles.plate, complaint: j.complaint }));
+}
+
 /** Owner or manager: what this part really cost, e.g. one bought outside for this job. The database checks role and job again. */
 export async function setPartCost(part: string, cost: number): Promise<Result> {
   const supabase = await createClient();

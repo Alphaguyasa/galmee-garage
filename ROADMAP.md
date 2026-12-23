@@ -56,6 +56,7 @@ Not planned for now: vehicle photos, and a separate quotes module (a "quoted" jo
 - [x] Before, during and after photos on the job card: made small on the phone, kept there until the network is back, at most 12, removed by the owner or manager only while no money was taken
 - [x] Owner and manager correct a customer's name or phone and a car's plate, make, model, year, colour or note; a sold car moves to its new owner while old jobs and debts stay with the one before
 - [x] Photos of earlier visits: each visit on the car's page shows how the car came in and how it left, and an open job card shows the photos of the car's last visit to compare with
+- [x] Take the parts and work of any other job by its number, or from the last jobs on the same model: for services done often, in one step, at today's prices
 - [x] Statement of account for a customer with several cars, on A4: every car handed over in the period with its job number and total, every payment, and the balance after each line; this month, last month or any days
 - [x] Unpaid jobs, open jobs, customers and credit lines are read in full (the totals by age stopped at 200 jobs)
 - [ ] Discount on a job: owner or manager takes an amount off the whole bill, with the reason; shown on the job card, estimate and invoice, and in the reports

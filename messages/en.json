@@ -932,7 +932,15 @@
     "hint": "Untick what is not needed. Parts go on at today's price and leave the stock.",
     "gone": "No longer on the parts list",
     "short": "Not enough in stock ({onHand} left)",
-    "add": "Add to this job"
+    "add": "Add to this job",
+    "fromJob": "Take parts and work from another job",
+    "fromJobHint": "For work you do often: an oil service, brakes. Type the number of a job that had the right parts and prices.",
+    "jobNo": "Job number",
+    "look": "Look",
+    "sameModel": "Last jobs on the same model",
+    "notFound": "No other job has this number.",
+    "nothing": "That job has nothing that is not already here.",
+    "likeTitle": "Parts and work of job {no}, {plate}"
   },
   "correct": {
     "customer": "Correct name or phone",

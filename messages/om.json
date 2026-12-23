@@ -932,7 +932,15 @@
     "hint": "Kan hin barbaachifne mallattoo irraa kaasi. Meeshaaleen gatii har'aatiin galu, kuusaa irraas ni hir'atu.",
     "gone": "Tarree meeshaalee keessa hin jiru",
     "short": "Kuusaa keessa gahaan hin jiru ({onHand} hafe)",
-    "add": "Hojii kanatti dabali"
+    "add": "Hojii kanatti dabali",
+    "fromJob": "Meeshaa fi hojii hojii biraa irraa fudhadhu",
+    "fromJobHint": "Hojii yeroo baayyee hojjettuuf: zayita jijjiiruu, fireenii. Lakkoofsa hojii meeshaa fi gatii sirrii qabu galchi.",
+    "jobNo": "Lakkoofsa hojii",
+    "look": "Ilaali",
+    "sameModel": "Hojiiwwan dhumaa moodela walfakkaataa irratti",
+    "notFound": "Hojiin biraa lakkoofsa kana qabu hin jiru.",
+    "nothing": "Hojii sana keessa wanti asitti hin jirre hin jiru.",
+    "likeTitle": "Meeshaa fi hojii hojii {no}, {plate}"
   },
   "correct": {
     "customer": "Maqaa ykn bilbila sirreessi",
