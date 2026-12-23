@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CalendarClock, FileUp, TriangleAlert } from "lucide-react";
-import { addItemAction, receiveStockAction } from "@/actions/garage";
+import { addItemAction } from "@/actions/garage";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { ActionForm } from "@/components/garage/action-form";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -19,21 +19,22 @@ const ROWS = 100;
 
 const searchSchema = z.string().trim().max(60);
 
-export default async function PartsPage({ searchParams }: { searchParams: Promise<{ q?: string; low?: string; show?: string }> }) {
-  const { q, low: lowParam, show: rawShow } = await searchParams;
-  const lowOnly = lowParam === "1";
+export default async function PartsPage({ searchParams }: { searchParams: Promise<{ q?: string; low?: string; off?: string; show?: string }> }) {
+  const { q, low: lowParam, off: offParam, show: rawShow } = await searchParams;
+  const offOnly = offParam === "1";
+  const lowOnly = !offOnly && lowParam === "1";
   const show = z.coerce.number().int().min(ROWS).max(10_000).safeParse(rawShow).data ?? ROWS;
   const query = searchSchema.safeParse(q ?? "").data ?? "";
   const locale = (await getLocale()) as Locale;
   const [t, tImport, allParts, { profile }] = await Promise.all([
     getTranslations("partsPage"),
     getTranslations("partImport"),
-    listParts(locale, query),
+    listParts(locale, query, !offOnly),
     getSession(),
   ]);
   const canManage = profile.role !== "staff";
-  const forecasts = await partStockForecasts(allParts);
-  const isLow = (p: { onHand: number; reorderLevel: number }) => p.onHand <= p.reorderLevel;
+  const forecasts = offOnly ? {} : await partStockForecasts(allParts);
+  const isLow = (p: { onHand: number; reorderLevel: number }) => !offOnly && p.onHand <= p.reorderLevel;
   const needsBuying = (p: { id: string; onHand: number; reorderLevel: number }) => isLow(p) || p.id in forecasts;
   const lowCount = allParts.filter(needsBuying).length;
   // The reorder list puts what runs out soonest first, then the biggest shortfall.
@@ -50,6 +51,7 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
     const params = new URLSearchParams();
     if (query) params.set("q", query);
     if (lowView) params.set("low", "1");
+    if (offOnly && rows) params.set("off", "1");
     if (rows) params.set("show", String(rows));
     const qs = params.toString();
     return qs ? `/parts?${qs}` : "/parts";
@@ -59,6 +61,7 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
     <div className="grid grid-cols-1 gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
       <form action="/parts" className="flex items-end gap-2">
+        {offOnly ? <input type="hidden" name="off" value="1" /> : null}
         <div className="grid min-w-0 flex-1 gap-2">
           <Label htmlFor="q">{t("search")}</Label>
           <Input id="q" name="q" defaultValue={query} placeholder={t("searchPlaceholder")} autoComplete="off" />
@@ -66,6 +69,14 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
         <Button type="submit" size="lg">{t("searchAction")}</Button>
       </form>
 
+      {offOnly ? (
+        <p className="text-sm">
+          {t("offHint")}{" "}
+          <Link href="/parts" className="inline-flex min-h-6 items-center underline underline-offset-4">
+            {t("offBack")}
+          </Link>
+        </p>
+      ) : (
       <nav className="flex flex-wrap gap-2" aria-label={t("filter")}>
         <Link
           href={filterHref(false)}
@@ -82,9 +93,10 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
           {t("lowFilter", { count: lowCount })}
         </Link>
       </nav>
+      )}
 
       {parts.length === 0 ? (
-        <p className="text-muted-foreground">{lowOnly ? t("noneLow") : query ? t("noMatch") : t("empty")}</p>
+        <p className="text-muted-foreground">{offOnly ? t("offNone") : lowOnly ? t("noneLow") : query ? t("noMatch") : t("empty")}</p>
       ) : (
         <ul>
           {parts.slice(0, show).map((p) => {
@@ -93,7 +105,9 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
             return (
               <li key={p.id} className="grid gap-1 border-b py-3">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="min-w-0 font-medium break-words">{p.name}</span>
+                  <Link href={`/parts/${p.id}`} className="min-w-0 py-1 font-medium break-words underline underline-offset-4">
+                    {p.name}
+                  </Link>
                   <span className="num shrink-0">{formatBirr(p.price, locale)}</span>
                 </div>
                 <p className="num flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
@@ -119,24 +133,6 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
                     </span>
                   </p>
                 ) : null}
-                {canManage ? (
-                  <details>
-                    <summary className="cursor-pointer py-1 text-sm font-medium">{t("receive")}</summary>
-                    <ActionForm action={receiveStockAction} submitLabel={t("receive")} doneLabel={t("received")} className="grid gap-2 pt-2">
-                      <input type="hidden" name="item" value={p.id} />
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="grid gap-2">
-                          <Label htmlFor={`qty-${p.id}`}>{t("receiveQty")}</Label>
-                          <Input id={`qty-${p.id}`} name="qty" inputMode="decimal" required />
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor={`cost-${p.id}`}>{t("cost")}</Label>
-                          <Input id={`cost-${p.id}`} name="cost" inputMode="decimal" defaultValue={p.cost} required />
-                        </div>
-                      </div>
-                    </ActionForm>
-                  </details>
-                ) : null}
               </li>
             );
           })}
@@ -148,7 +144,13 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
         </Link>
       ) : null}
 
-      {canManage ? (
+      {canManage && !offOnly ? (
+        <Link href="/parts?off=1" className="inline-flex min-h-11 items-center justify-self-start text-sm underline underline-offset-4">
+          {t("offLink")}
+        </Link>
+      ) : null}
+
+      {canManage && !offOnly ? (
         <section className="grid gap-3">
           <h2 className="text-lg font-semibold">{t("addTitle")}</h2>
           <ActionForm action={addItemAction} submitLabel={t("addAction")} doneLabel={t("added")}>

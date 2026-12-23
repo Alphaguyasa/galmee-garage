@@ -108,7 +108,9 @@
     "photo_locked": "The car is handed over or money was taken, so its photos stay.",
     "nothing_ticked": "Tick at least one line.",
     "plate_exists": "Another car already has that plate.",
-    "bad_year": "That year does not look right."
+    "bad_year": "That year does not look right.",
+    "bad_count": "Write the number you counted, 0 or more.",
+    "stock_moved": "The stock changed while you were counting. Look at the new number and count again."
   },
   "status": {
     "open": "Waiting",
@@ -307,7 +309,11 @@
     "reorderAt": "reorder at {level}",
     "runsOut": "{days, plural, =0 {Runs out today} one {Runs out in about # day} other {Runs out in about # days}}",
     "runsOutBecause": "{onHand} left, about {perDay} a day going onto jobs lately. Expected, not certain.",
-    "showMore": "Show more ({count} left)"
+    "showMore": "Show more ({count} left)",
+    "offLink": "Parts not in use",
+    "offHint": "These parts are not on the parts list.",
+    "offBack": "Back to all parts",
+    "offNone": "Every part is in use."
   },
   "partImport": {
     "title": "Import parts",
@@ -915,5 +921,34 @@
     "changeOwner": "Change owner",
     "save": "Save",
     "saved": "Saved."
+  },
+  "part": {
+    "edit": "Change price or details",
+    "editHint": "A new price counts from the next job on. Parts already on a job keep theirs.",
+    "save": "Save",
+    "saved": "Saved.",
+    "count": "Correct the stock",
+    "countHint": "The app says {onHand} {unit}. Count the shelf and write what is there.",
+    "counted": "Counted now",
+    "why": "Why is it different?",
+    "countSave": "Set the stock",
+    "switchOff": "Stop using this part",
+    "switchOffHint": "It leaves the parts list. Old jobs keep it.",
+    "switchOn": "Use this part again",
+    "switchedOff": "This part is not on the parts list.",
+    "movements": "Where it came from and went",
+    "noMovements": "Nothing in or out yet.",
+    "onJob": "Job {no}, {plate}",
+    "lastOnly": "The last {count} are shown.",
+    "reason": {
+      "job": "Put on a job",
+      "job_reversal": "Taken off a job",
+      "receive": "Received",
+      "demo": "Demo stock",
+      "counted": "Shelf counted",
+      "broken": "Broken or spoiled",
+      "own_use": "Used in the garage",
+      "sent_back": "Sent back to the seller"
+    }
   }
 }

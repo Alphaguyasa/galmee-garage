@@ -293,13 +293,13 @@ export async function partStockForecasts(parts: readonly { id: string; onHand: n
 /** More parts than any garage keeps; the reads stop here. */
 const MAX_PARTS = 10_000;
 
-/** Every part on the price list with what is in stock, by name. */
-export async function listParts(locale: string, search?: string): Promise<PartDTO[]> {
+/** Every part on the price list with what is in stock, by name; or, with `active` false, the ones no longer used. */
+export async function listParts(locale: string, search?: string, active = true): Promise<PartDTO[]> {
   const supabase = await createClient();
   const term = search?.replace(/[%,()]/g, " ").trim();
   const [items, stock] = await Promise.all([
     readPages((from, to) => {
-      let q = supabase.from("items").select("id, sku, name_en, name_am, name_om, unit, price, cost, reorder_level").eq("active", true);
+      let q = supabase.from("items").select("id, sku, name_en, name_am, name_om, unit, price, cost, reorder_level").eq("active", active);
       if (term) q = q.or(`name_en.ilike.%${term}%,name_am.ilike.%${term}%,name_om.ilike.%${term}%,sku.ilike.%${term}%`);
       return q.order("name_en").order("id").range(from, to);
     }, MAX_PARTS),

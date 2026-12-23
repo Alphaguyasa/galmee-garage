@@ -240,6 +240,7 @@ export async function receiveStockAction(_prev: ActionState, formData: FormData)
   const result = await garage.receiveStock(parsed.data);
   if (!result.ok) return { error: result.error };
   revalidatePath("/parts");
+  revalidatePath("/parts/[id]", "page");
   return { done: true };
 }
 

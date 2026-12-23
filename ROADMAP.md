@@ -22,6 +22,7 @@ Build order: M-next first, then M-after, then the remaining open items below.
 - [x] Reports screen (labour vs parts revenue, today / this Ethiopian month) with CSV
 - [x] Offline queue for job payments
 - [x] Parts stock on the shared items and stock (receive, deduct when a part is added to a job)
+- [x] A page for each part: change its price or details, correct the stock after counting the shelf (with the reason), stop using it, and see every movement with the job, the person and the day
 - [x] Reorder-level low-stock list
 - [x] Parts that will run out within two weeks at the pace they go onto jobs (last 90 days) are flagged with the figures behind it and join the "to buy" list, soonest first
 - [x] Staff invite

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { plateKey } from "@/lib/plate";
+import { COUNT_REASONS } from "@/lib/stock-count";
 
 export const MIN_PASSWORD = 10;
 
@@ -162,6 +163,16 @@ export const itemSchema = z.object({
   cost: z.coerce.number().min(0).max(100_000_000),
   reorder: z.coerce.number().min(0).max(1_000_000),
   openingQty: z.union([z.literal(""), z.coerce.number().positive().max(1_000_000)]).transform((v) => (v === "" ? undefined : v)),
+});
+
+export const partDetailsSchema = itemSchema.omit({ openingQty: true }).extend({ item: uuid });
+export const partActiveSchema = z.object({ item: uuid, active: z.enum(["true", "false"]) });
+export const countStockSchema = z.object({
+  item: uuid,
+  expected: z.coerce.number().min(0),
+  // An empty box is not a count of zero.
+  counted: z.string().trim().min(1).transform(Number).pipe(z.number().min(0).max(1_000_000)),
+  reason: z.enum(COUNT_REASONS),
 });
 
 export const receiveSchema = z.object({

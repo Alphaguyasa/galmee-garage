@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { changeOwnerSchema, customerDetailsSchema, vehicleDetailsSchema } from "./validation";
+import { changeOwnerSchema, countStockSchema, customerDetailsSchema, vehicleDetailsSchema } from "./validation";
 
 const id = "00000000-0000-4000-8000-000000000001";
 const car = { id, plate: " 3-a12345 aa ", make: "", model: " Vitz ", year: "", color: "", notes: "" };
@@ -24,5 +24,14 @@ describe("correcting a car", () => {
     expect(vehicleDetailsSchema.safeParse({ ...car, plate: "- -" }).success).toBe(false);
     for (const year of ["1900", "3000", "x", "2012.5"]) expect(vehicleDetailsSchema.safeParse({ ...car, year }).success).toBe(false);
     expect(vehicleDetailsSchema.parse({ ...car, year: "2012" }).year).toBe(2012);
+  });
+});
+
+describe("counting the shelf", () => {
+  const count = (counted: string) => countStockSchema.safeParse({ item: id, expected: "4", counted, reason: "broken" });
+  it("takes zero, but not an empty box, a word or less than nothing", () => {
+    expect(count("0").data?.counted).toBe(0);
+    expect(count(" 2.5 ").data?.counted).toBe(2.5);
+    for (const bad of ["", "  ", "two", "-1"]) expect(count(bad).success).toBe(false);
   });
 });

@@ -108,7 +108,9 @@
     "photo_locked": "Konkolaataan kennameera ykn kaffaltiin fudhatameera; kanaaf suuraaleen ni turu.",
     "nothing_ticked": "Yoo xiqqaate sarara tokko filadhu.",
     "plate_exists": "Konkolaataan biraa gabatee kana qaba.",
-    "bad_year": "Barri sun sirrii hin fakkaatu."
+    "bad_year": "Barri sun sirrii hin fakkaatu.",
+    "bad_count": "Lakkoofsa lakkooftan barreessaa, 0 ykn isaa ol.",
+    "stock_moved": "Osoo lakkooftanuu baay'inni jijjiirameera. Lakkoofsa haaraa ilaalaatii irra deebi'aa lakkaa'aa."
   },
   "status": {
     "open": "Eegaa jira",
@@ -307,7 +309,11 @@
     "reorderAt": "{level} irratti ajaji",
     "runsOut": "{days, plural, =0 {Har'a dhuma} one {Guyyaa # naannoo keessatti dhuma} other {Guyyaa # naannoo keessatti dhuma}}",
     "runsOutBecause": "{onHand} hafe; dhiyeenya guyyaatti {perDay} naannoo hojii irratti oola. Tilmaama malee mirkanaa'aa miti.",
-    "showMore": "Dabalata agarsiisi ({count} hafe)"
+    "showMore": "Dabalata agarsiisi ({count} hafe)",
+    "offLink": "Meeshaalee itti hin fayyadamne",
+    "offHint": "Meeshaaleen kun tarree meeshaalee keessa hin jiran.",
+    "offBack": "Gara meeshaalee hundaatti deebi'i",
+    "offNone": "Meeshaaleen hundi itti fayyadamaa jiru."
   },
   "partImport": {
     "title": "Meeshaalee galchi",
@@ -915,5 +921,34 @@
     "changeOwner": "Abbaa jijjiiri",
     "save": "Olkaa'i",
     "saved": "Olkaa'ameera."
+  },
+  "part": {
+    "edit": "Gatii ykn odeeffannoo jijjiiri",
+    "editHint": "Gatiin haaraan hojii itti aanu irraa jalqaba. Meeshaaleen hojii irra jiran gatii isaanii qabatu.",
+    "save": "Olkaa'i",
+    "saved": "Olkaa'ameera.",
+    "count": "Baay'ina kuusaa sirreessi",
+    "countHint": "Appichi {onHand} {unit} jedha. Kuusaa lakkaa'iitii kan jiru barreessi.",
+    "counted": "Amma kan lakkaa'ame",
+    "why": "Maaliif garaagarummaan uumame?",
+    "countSave": "Baay'ina sirreessi",
+    "switchOff": "Meeshaa kana fayyadamuu dhaabi",
+    "switchOffHint": "Tarree meeshaalee keessaa ba'a. Hojiiwwan duraanii irra ni tura.",
+    "switchOn": "Meeshaa kana irra deebi'ii fayyadami",
+    "switchedOff": "Meeshaan kun tarree meeshaalee keessa hin jiru.",
+    "movements": "Eessaa dhufe, eessa deeme",
+    "noMovements": "Ammaaf kan gale ykn ba'e hin jiru.",
+    "onJob": "Hojii {no}, {plate}",
+    "lastOnly": "{count} dhumaa agarsiifaman.",
+    "reason": {
+      "job": "Hojii irra kaa'ame",
+      "job_reversal": "Hojii irraa deebi'e",
+      "receive": "Meeshaan gale",
+      "demo": "Meeshaa agarsiisaa",
+      "counted": "Kuusaan lakkaa'ame",
+      "broken": "Cabe ykn balleeffame",
+      "own_use": "Gaaraajii keessatti itti fayyadame",
+      "sent_back": "Gurguraatti deebi'e"
+    }
   }
 }
