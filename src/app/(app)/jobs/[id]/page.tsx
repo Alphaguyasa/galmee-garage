@@ -243,13 +243,13 @@ export default async function JobPage({ params, searchParams }: { params: Promis
         </details>
       ) : null}
 
-      <Link href={`/jobs/${job.id}/invoice`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
+      <Link href={`/jobs/${job.id}/invoice`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal md:max-w-sm")}>
         <Printer aria-hidden />
         {t("printInvoice")}
       </Link>
 
       {job.status === "open" || job.status === "in_progress" || job.status === "waiting_parts" ? (
-        <Link href={`/jobs/${job.id}/estimate`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
+        <Link href={`/jobs/${job.id}/estimate`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal md:max-w-sm")}>
           <FileSignature aria-hidden />
           {tWork("estimateLink")}
         </Link>
@@ -284,20 +284,20 @@ export default async function JobPage({ params, searchParams }: { params: Promis
       ) : null}
 
       {job.status !== "delivered" && job.status !== "cancelled" ? (
-        <Link href={`/jobs/${job.id}/received`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
+        <Link href={`/jobs/${job.id}/received`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal md:max-w-sm")}>
           <FileSignature aria-hidden />
           {t("receivedLink")}
         </Link>
       ) : null}
       {job.status !== "delivered" ? (
-        <Link href={`/jobs/${job.id}/worksheet`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
+        <Link href={`/jobs/${job.id}/worksheet`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal md:max-w-sm")}>
           <ClipboardList aria-hidden />
           {tWork("link")}
         </Link>
       ) : null}
 
       {job.status === "ready" || job.status === "delivered" ? (
-        <Link href={`/jobs/${job.id}/sticker`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "md:max-w-sm")}>
+        <Link href={`/jobs/${job.id}/sticker`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal md:max-w-sm")}>
           <CalendarClock aria-hidden />
           {tSticker("link")}
         </Link>
