@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { ImageOff } from "lucide-react";
 import { deletePhotoAction } from "@/actions/photos";
 import { ActionForm } from "@/components/garage/action-form";
 import { selectClass } from "@/components/garage/fields";
+import { PhotoThumb } from "@/components/garage/photo-thumb";
 import { PhotoCapture, PhotosWaiting, usePhotoJobs } from "@/components/galmee/photo-capture";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,17 +67,7 @@ export function JobPhotos({
               const name = t("photoName", { stage: t(g.stage), no: i + 1 });
               return (
                 <li key={p.id} className="grid content-start gap-1 text-sm">
-                  {p.url ? (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-md border">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- private file behind a short-lived link */}
-                      <img src={p.url} alt={p.note ? `${name}: ${p.note}` : name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                    </a>
-                  ) : (
-                    <p className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-md border bg-muted p-2 text-center text-muted-foreground">
-                      <ImageOff className="size-5" aria-hidden />
-                      {t("noLink")}
-                    </p>
-                  )}
+                  <PhotoThumb url={p.url} alt={p.note ? `${name}: ${p.note}` : name} noLink={t("noLink")} />
                   {p.note ? <span className="break-words">{p.note}</span> : null}
                   <span className="text-muted-foreground">{date}</span>
                   {canRemove ? (

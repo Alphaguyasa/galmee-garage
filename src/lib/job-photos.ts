@@ -27,3 +27,13 @@ export function refusedReason(message: string | undefined): RefusedReason {
 export function byStage(photos: readonly JobPhoto[]): { stage: PhotoStage; photos: JobPhoto[] }[] {
   return PHOTO_STAGES.map((stage) => ({ stage, photos: photos.filter((p) => p.stage === stage) })).filter((g) => g.photos.length > 0);
 }
+
+/** A few photos that tell a visit's story: how the car came in, how it left, the work, then whatever else fits. */
+export function storyPhotos<T extends Pick<JobPhoto, "stage">>(photos: readonly T[], max: number): T[] {
+  const firstOf = (stage: PhotoStage) => photos.find((p) => p.stage === stage);
+  const lead = [firstOf("before"), firstOf("after"), firstOf("during")].filter((p): p is T => p !== undefined).slice(0, max);
+  const picked = new Set<T>(lead);
+  for (const p of photos) if (picked.size < max) picked.add(p);
+  // Shown in the order of the work, whatever order they were picked in.
+  return PHOTO_STAGES.flatMap((stage) => photos.filter((p) => p.stage === stage && picked.has(p)));
+}

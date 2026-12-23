@@ -863,7 +863,11 @@
     "full": "ይህ ሥራ {max} ፎቶ አለው፤ ከዚህ በላይ አይቻልም።",
     "stage": "መቼ የተነሳ ነው?",
     "note": "ምን ያሳያል? (ግዴታ አይደለም)",
-    "notePlaceholder": "በግራ በር ላይ ጭረት"
+    "notePlaceholder": "በግራ በር ላይ ጭረት",
+    "lastVisit": "ካለፈው ጊዜ የተነሱ ፎቶዎች፣ {date} ({count})",
+    "lastVisitHint": "ከመጀመርዎ በፊት ያወዳድሩ፦ ይህ ጭረት ቀድሞ ነበር?",
+    "openVisit": "ሥራ {no}ን ክፈት",
+    "allPhotos": "ሁሉንም {count} ፎቶዎች ይመልከቱ"
   },
   "quiet": {
     "link": "የቆዩ መኪናዎች",

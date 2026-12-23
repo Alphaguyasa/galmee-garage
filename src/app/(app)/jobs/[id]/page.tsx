@@ -19,6 +19,7 @@ import { ApprovalsSection } from "@/components/garage/approvals-section";
 import { DateField, SelectField } from "@/components/garage/fields";
 import { StatusTag } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
+import { EarlierPhotos } from "@/components/garage/earlier-photos";
 import { JobPhotos } from "@/components/garage/job-photos";
 import { JobPaymentForm } from "@/components/garage/job-payment-form";
 import { LabourFields } from "@/components/garage/labour-fields";
@@ -39,7 +40,7 @@ import { listApprovals } from "@/server/dal/approvals";
 import { listBays, listJobBookings } from "@/server/dal/bays";
 import { clockLabel, minutesOn } from "@/lib/bays";
 import { addisDay } from "@/lib/galmee/eth-calendar";
-import { listJobPhotos } from "@/server/dal/photos";
+import { lastVisitPhotos, listJobPhotos } from "@/server/dal/photos";
 import { getSession } from "@/server/dal/session";
 import { agreed, isOnJob } from "@/lib/approvals";
 import { stageFor } from "@/lib/job-photos";
@@ -89,9 +90,10 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     listJobPhotos(id),
   ]);
   if (!job) notFound();
+  const open = job.status !== "delivered" && job.status !== "cancelled";
   // The notes below hang on small look-ups that run together; a failing one only hides its note,
   // the job card itself must always open.
-  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, tApprovals] = await Promise.all([
+  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, tApprovals, lastPhotos] = await Promise.all([
     job.status === "cancelled" ? Promise.resolve([]) : lastHandOver(job.vehicle.id, job.openedAt).catch(() => []),
     // A reading below the car's last one is usually a typo (or a changed dashboard).
     job.odometerKm != null ? previousReading(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
@@ -104,6 +106,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     linkToken ? requestOrigin() : Promise.resolve(""),
     getTranslations("readyMessage"),
     getTranslations("approvals"),
+    open ? lastVisitPhotos(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
   ]);
   const comeback = findComeback<ComebackJobDTO>(
     {
@@ -117,7 +120,6 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const kmBelowEarlier = earlier && job.odometerKm != null && job.odometerKm < earlier.km ? earlier : null;
   const linkUrl = linkToken ? `${origin}/s/${linkToken}` : null;
   const linkOpen = job.status !== "cancelled" && !(job.status === "delivered" && !linkToken);
-  const open = job.status !== "delivered" && job.status !== "cancelled";
   const canManage = profile.role !== "staff";
   const [bays, bookings] = open ? await Promise.all([listBays(false), listJobBookings(job.id)]) : [[], []];
   const vehicleName = [job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ");
@@ -295,6 +297,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         canRemove={canManage && open && job.paidTotal === 0}
         firstStage={stageFor(job.status)}
       />
+      {lastPhotos ? <EarlierPhotos visit={lastPhotos} locale={locale} /> : null}
 
       <ApprovalsSection jobId={job.id} approvals={approvals} lines={lines} open={open} canManage={canManage} locale={locale} />
 

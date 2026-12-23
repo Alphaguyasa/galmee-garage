@@ -863,7 +863,11 @@
     "full": "This job has {max} photos, that is the most.",
     "stage": "When was it taken?",
     "note": "What does it show? (optional)",
-    "notePlaceholder": "Scratch on the left door"
+    "notePlaceholder": "Scratch on the left door",
+    "lastVisit": "Photos from the last visit, {date} ({count})",
+    "lastVisitHint": "Compare before you start: was that scratch already there?",
+    "openVisit": "Open job {no}",
+    "allPhotos": "See all {count} photos"
   },
   "quiet": {
     "link": "Cars not seen lately",

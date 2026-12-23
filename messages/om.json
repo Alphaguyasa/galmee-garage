@@ -863,7 +863,11 @@
     "full": "Hojiin kun suuraa {max} qaba; kana caaluu hin danda'u.",
     "stage": "Yoom kaafame?",
     "note": "Maal agarsiisa? (dirqama miti)",
-    "notePlaceholder": "Tarsa'ii balbala bitaa irra"
+    "notePlaceholder": "Tarsa'ii balbala bitaa irra",
+    "lastVisit": "Suuraa yeroo darbee, {date} ({count})",
+    "lastVisitHint": "Osoo hin jalqabin wal bira qabi: tarsa'iin kun duraan jiraa?",
+    "openVisit": "Hojii {no} bani",
+    "allPhotos": "Suuraa {count} hunda ilaali"
   },
   "quiet": {
     "link": "Konkolaattota turan",
