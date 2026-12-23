@@ -10,12 +10,13 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
 import { MAX_IMPORT_CHARS, MAX_IMPORT_ROWS, planPartImport, type KnownPart } from "@/lib/part-import";
+import { steady } from "@/lib/galmee/steady";
 
 /** Pick a CSV file, see which parts will be added and which lines are skipped (and why), then add them. */
 export function PartImportForm({ known }: { known: KnownPart[] }) {
   const t = useTranslations("partImport");
   const locale = useLocale() as Locale;
-  const [state, formAction, pending] = useActionState(importPartsAction, undefined);
+  const [state, formAction, pending] = useActionState(steady(importPartsAction), undefined);
   const [csv, setCsv] = useState("");
   const [fileError, setFileError] = useState<string | null>(null);
   const plan = useMemo(() => (csv ? planPartImport(csv, known) : null), [csv, known]);

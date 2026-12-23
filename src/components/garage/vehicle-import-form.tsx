@@ -9,11 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { MAX_IMPORT_CHARS } from "@/lib/part-import";
 import { MAX_CAR_ROWS, planVehicleImport } from "@/lib/vehicle-import";
+import { steady } from "@/lib/galmee/steady";
 
 /** Pick a CSV file, see which cars will be added and which lines are skipped (and why), then add them. */
 export function VehicleImportForm({ known, thisYear }: { known: string[]; thisYear: number }) {
   const t = useTranslations("vehicleImport");
-  const [state, formAction, pending] = useActionState(importVehiclesAction, undefined);
+  const [state, formAction, pending] = useActionState(steady(importVehiclesAction), undefined);
   const [csv, setCsv] = useState("");
   const [fileError, setFileError] = useState<string | null>(null);
   const plan = useMemo(() => (csv ? planVehicleImport(csv, known, thisYear) : null), [csv, known, thisYear]);

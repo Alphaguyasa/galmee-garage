@@ -7,13 +7,14 @@ import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
 import { canRepeat, type RepeatLine } from "@/lib/repeat-lines";
+import { steady } from "@/lib/galmee/steady";
 
 /** The parts and work of an earlier job, ticked and ready to go on this one in one step. */
 export function RepeatVisit({ jobId, sourceId, title, lines, clientRef, startOpen }: { jobId: string; sourceId: string; title: string; lines: RepeatLine[]; clientRef: string; startOpen?: boolean }) {
   const t = useTranslations("repeat");
   const tErrors = useTranslations("errors");
   const locale = useLocale() as Locale;
-  const [state, action, pending] = useActionState(repeatVisitAction, undefined);
+  const [state, action, pending] = useActionState(steady(repeatVisitAction), undefined);
   return (
     <details className="rounded-md border bg-card p-3 md:max-w-xl" open={startOpen}>
       <summary className="flex min-h-10 cursor-pointer items-center font-semibold">{title}</summary>
