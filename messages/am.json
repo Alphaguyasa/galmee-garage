@@ -21,7 +21,8 @@
     "retry": "እንደገና ይሞክሩ",
     "today": "ዛሬ",
     "skipToContent": "ወደ ይዘቱ ይዝለሉ",
-    "dayFrom": "{date} ወይም ከዚያ በኋላ ይምረጡ።"
+    "dayFrom": "{date} ወይም ከዚያ በኋላ ይምረጡ።",
+    "customerLanguage": "የደንበኛው ቋንቋ"
   },
   "auth": {
     "loginTitle": "ይግቡ",
@@ -391,7 +392,10 @@
     "resetHint": "የማሳያ ጋራዡን ወደ መነሻው ይመልሳል፦ መኪኖች፣ ሥራዎች፣ ዕቃዎችና ገንዘብ። በውስጡ የተጻፈው ሁሉ ይሰረዛል። የሠራተኛ መለያዎች ይቀራሉ።",
     "reset": "ማሳያውን እንደገና ጀምር",
     "resetConfirm": "አዎ፣ ሁሉንም ሰርዝ",
-    "resetDone": "ማሳያው ወደ መነሻው ተመልሷል።"
+    "resetDone": "ማሳያው ወደ መነሻው ተመልሷል።",
+    "change": "ቀይር",
+    "save": "አስቀምጥ",
+    "saved": "ተቀምጧል"
   },
   "customers": {
     "title": "ደንበኞች",
@@ -600,7 +604,10 @@
       "due": "የሚከፈልበት ቀን",
       "asked": "የተጠየቀው",
       "spokeTo": "የተናገረው",
-      "recordedBy": "የመዘገበው"
+      "recordedBy": "የመዘገበው",
+      "discount": "ቅናሽ (ብር)",
+      "discountReason": "የቅናሹ ምክንያት",
+      "takenBackWhy": "የተመለሰበት ምክንያት"
     },
     "about": {
       "field": "ርዕስ",
@@ -1051,7 +1058,9 @@
     "unpaid": "ያልተከፈለ ሥራ",
     "since": "ከ{date} ጀምሮ",
     "service": "ሰርቪስ የደረሰላቸው",
-    "serviceText": "{garage}፦ ጤና ይስጥልኝ {name}፣ መኪናዎ {plate} ሰርቪስ የሚደረግበት ጊዜ ደርሷል። እባክዎ ይምጡ ወይም ቀጠሮ ለመያዝ ይደውሉልን። እናመሰግናለን።"
+    "serviceText": "{garage}፦ ጤና ይስጥልኝ {name}፣ መኪናዎ {plate} ሰርቪስ የሚደረግበት ጊዜ ደርሷል። እባክዎ ይምጡ ወይም ቀጠሮ ለመያዝ ይደውሉልን። እናመሰግናለን።",
+    "booked": "በ{date} ሊፍት የተያዘላቸው",
+    "bookedText": "{garage}፦ ሰላም {name}፣ መኪናዎን {plate} በ{date} {time} እንጠብቃለን። መምጣት ካልቻሉ እባክዎ ዛሬ ያሳውቁን።"
   },
   "received": {
     "title": "የመኪና መረከቢያ · ሥራ {no}",

@@ -396,6 +396,16 @@ export async function addMechanic(input: { name: string; phone?: string }): Prom
   return { ok: true, data: undefined };
 }
 
+/** A name or a phone typed wrong. */
+export async function updateMechanic(input: { mechanic: string; name: string; phone?: string }): Promise<Result> {
+  const { profile } = await getSession();
+  if (!requireManager(profile.role)) return { ok: false, error: "not_allowed" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("gr_mechanics").update({ name: input.name, phone: input.phone ?? null }).eq("id", input.mechanic).select("id");
+  if (error) return { ok: false, error: error.code === "23505" ? "mechanic_exists" : garageErrorKey(error.message) };
+  return data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
+}
+
 export async function setMechanicActive(input: { mechanic: string; active: boolean }): Promise<Result> {
   const { profile } = await getSession();
   if (!requireManager(profile.role)) return { ok: false, error: "not_allowed" };

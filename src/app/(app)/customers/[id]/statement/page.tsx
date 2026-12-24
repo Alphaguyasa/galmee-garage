@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EthDayField } from "@/components/galmee/eth-day-field";
+import { PaperLang } from "@/components/garage/paper-lang";
 import { PrintButton } from "@/components/print-button";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -12,6 +13,7 @@ import { addisToday, currentEthiopianMonth, ethiopianMonthDates, shiftEthiopianM
 import { cn } from "@/lib/utils";
 import { getAccount } from "@/server/dal/account";
 import { getCustomerDetail } from "@/server/dal/garage";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getSession } from "@/server/dal/session";
 import { dayParam, uuidParam } from "@/server/validation";
 
@@ -25,15 +27,17 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
   let to = pick(query.to);
   if (from && to && to < from) [from, to] = [to, from];
 
-  const [detail, account, { tenant }, t, tMethods, tJobs, locale] = await Promise.all([
-    getCustomerDetail(id), getAccount(id), getSession(), getTranslations("account"), getTranslations("job.methods"), getTranslations("jobs"), getLocale() as Promise<Locale>,
+  const [detail, account, { tenant }, t, locale, paper] = await Promise.all([
+    getCustomerDetail(id), getAccount(id), getSession(), getTranslations("account"), getLocale() as Promise<Locale>, getPaperLocale(),
   ]);
   if (!detail) notFound();
   const { customer } = detail;
   const addisDay = (at: string) => addisToday(Date.parse(at));
   const period = accountPeriod(account, from, to, addisDay);
-  const birr = (n: number) => formatBirr(n, locale);
-  const eth = (d: string) => formatEthiopianDate(d, locale, { withEra: false });
+  // The paper in the customer's language; what stays on the screen in ours.
+  const [p, pMethods, pJobs] = await Promise.all([getTranslations({ locale: paper, namespace: "account" }), getTranslations({ locale: paper, namespace: "job.methods" }), getTranslations({ locale: paper, namespace: "jobs" })]);
+  const pBirr = (n: number) => formatBirr(n, paper);
+  const pEth = (d: string) => formatEthiopianDate(d, paper, { withEra: false });
   const months = [0, -1].flatMap((delta) => {
     const range = ethiopianMonthDates(shiftEthiopianMonth(currentEthiopianMonth(today), delta), today);
     return range ? [{ delta, ...range }] : [];
@@ -42,7 +46,7 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
     const s = new URLSearchParams({ ...(f ? { from: f } : {}), ...(u ? { to: u } : {}) }).toString();
     return `/customers/${id}/statement${s ? `?${s}` : ""}`;
   };
-  const periodLabel = from || to ? t("period", { from: from ? eth(from) : t("start"), to: eth(to || today) }) : t("allTime");
+  const periodLabel = from || to ? p("period", { from: from ? pEth(from) : p("start"), to: pEth(to || today) }) : p("allTime");
   const tab = (f: string, u: string, label: string) => {
     const active = from === f && to === u;
     return (
@@ -68,20 +72,21 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
           <EthDayField key={`t${to}`} name="to" label={t("to")} lang={locale} defaultValue={to} max={today} today={today} required={false} />
           <Button type="submit" variant="outline" className="justify-self-start bg-card">{t("show")}</Button>
         </form>
+        <PaperLang lang={paper} />
         <div><PrintButton label={t("print")} /></div>
       </div>
 
-      <section className="statement-a4 grid max-w-3xl grid-cols-1 gap-4 rounded-md border bg-card p-4 print:max-w-none print:rounded-none print:border-0 print:p-0" aria-labelledby="statement-title">
+      <section lang={paper} className="statement-a4 grid max-w-3xl grid-cols-1 gap-4 rounded-md border bg-card p-4 print:max-w-none print:rounded-none print:border-0 print:p-0" aria-labelledby="statement-title">
         <header className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-lg font-semibold break-words">{tenant.name}</p>
-            <h2 id="statement-title" className="font-semibold">{t("title")}</h2>
+            <h2 id="statement-title" className="font-semibold">{p("title")}</h2>
           </div>
           <div className="min-w-0 text-sm sm:text-right">
             <p className="font-semibold break-words">{customer.name}</p>
             {customer.phone ? <p className="num">{customer.phone}</p> : null}
             <p>{periodLabel}</p>
-            <p className="text-muted-foreground print:text-black">{t("printedOn", { date: formatEthiopianDate(today, locale) })}</p>
+            <p className="text-muted-foreground print:text-black">{p("printedOn", { date: formatEthiopianDate(today, paper) })}</p>
           </div>
         </header>
 
@@ -89,40 +94,40 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
           <table className="w-full min-w-[34rem] border-collapse text-sm print:min-w-0 print:text-[10pt]">
             <thead>
               <tr className="border-b-2 border-foreground text-left align-bottom">
-                <th scope="col" className="p-1.5">{t("date")}</th>
-                <th scope="col" className="p-1.5">{t("details")}</th>
-                <th scope="col" className="p-1.5 text-right">{t("charged")}</th>
-                <th scope="col" className="p-1.5 text-right">{t("paid")}</th>
-                <th scope="col" className="p-1.5 text-right">{t("balance")}</th>
+                <th scope="col" className="p-1.5">{p("date")}</th>
+                <th scope="col" className="p-1.5">{p("details")}</th>
+                <th scope="col" className="p-1.5 text-right">{p("charged")}</th>
+                <th scope="col" className="p-1.5 text-right">{p("paid")}</th>
+                <th scope="col" className="p-1.5 text-right">{p("balance")}</th>
               </tr>
             </thead>
             <tbody>
               {from ? (
                 <tr className="border-b">
                   <td className="p-1.5" />
-                  <td className="p-1.5 italic">{t("opening")}</td>
+                  <td className="p-1.5 italic">{p("opening")}</td>
                   <td /><td />
-                  <td className={num}>{birr(period.opening)}</td>
+                  <td className={num}>{pBirr(period.opening)}</td>
                 </tr>
               ) : null}
               {period.lines.length === 0 ? (
-                <tr><td colSpan={5} className="p-3 text-center text-muted-foreground">{t("empty")}</td></tr>
+                <tr><td colSpan={5} className="p-3 text-center text-muted-foreground">{p("empty")}</td></tr>
               ) : (
                 period.lines.map((l) => (
                   <tr key={l.id} className="break-inside-avoid border-b align-top">
-                    <td className="num p-1.5 whitespace-nowrap">{eth(addisDay(l.at))}</td>
+                    <td className="num p-1.5 whitespace-nowrap">{pEth(addisDay(l.at))}</td>
                     <td className="min-w-[11rem] p-1.5">
                       {l.method === null ? (
                         <>
-                          <span className="num font-semibold">{l.plate}</span>{l.car ? ` ${l.car}` : ""} · {tJobs("jobNo", { no: l.jobNo })}
+                          <span className="num font-semibold">{l.plate}</span>{l.car ? ` ${l.car}` : ""} · {pJobs("jobNo", { no: l.jobNo })}
                         </>
                       ) : (
-                        <>{t(l.paid < 0 ? "takenBack" : "payment", { method: tMethods.has(l.method) ? tMethods(l.method) : l.method })} · {tJobs("jobNo", { no: l.jobNo })}</>
+                        <>{p(l.paid < 0 ? "takenBack" : "payment", { method: pMethods.has(l.method) ? pMethods(l.method) : l.method })} · {pJobs("jobNo", { no: l.jobNo })}</>
                       )}
                     </td>
-                    <td className={num}>{l.method === null ? birr(l.charged) : ""}</td>
-                    <td className={num}>{l.method === null ? "" : birr(l.paid)}</td>
-                    <td className={num}>{birr(l.balanceAfter)}</td>
+                    <td className={num}>{l.method === null ? pBirr(l.charged) : ""}</td>
+                    <td className={num}>{l.method === null ? "" : pBirr(l.paid)}</td>
+                    <td className={num}>{pBirr(l.balanceAfter)}</td>
                   </tr>
                 ))
               )}
@@ -130,19 +135,19 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
             <tfoot>
               <tr className="border-t-2 border-foreground font-semibold">
                 <td className="p-1.5" />
-                <td className="p-1.5">{t("totals", { count: period.cars })}</td>
-                <td className={num}>{birr(period.charged)}</td>
-                <td className={num}>{birr(period.paid)}</td>
-                <td className={num}>{birr(period.closing)}</td>
+                <td className="p-1.5">{p("totals", { count: period.cars })}</td>
+                <td className={num}>{pBirr(period.charged)}</td>
+                <td className={num}>{pBirr(period.paid)}</td>
+                <td className={num}>{pBirr(period.closing)}</td>
               </tr>
             </tfoot>
           </table>
         </div>
-        <p className="text-base font-semibold">{period.closing > 0 ? t("due", { amount: birr(period.closing) }) : t("settled")}</p>
-        {to && to < today && customer.balance !== period.closing ? <p className="text-sm">{t("nowOwes", { amount: birr(customer.balance) })}</p> : null}
+        <p className="text-base font-semibold">{period.closing > 0 ? p("due", { amount: pBirr(period.closing) }) : p("settled")}</p>
+        {to && to < today && customer.balance !== period.closing ? <p className="text-sm">{p("nowOwes", { amount: pBirr(customer.balance) })}</p> : null}
         <div className="mt-8 grid grid-cols-2 gap-8 text-sm">
-          <p className="border-t border-foreground pt-1">{t("signGarage")}</p>
-          <p className="border-t border-foreground pt-1">{t("signCustomer")}</p>
+          <p className="border-t border-foreground pt-1">{p("signGarage")}</p>
+          <p className="border-t border-foreground pt-1">{p("signCustomer")}</p>
         </div>
       </section>
     </div>

@@ -150,9 +150,11 @@ export const mechanicSchema = z.object({
   name: z.string().trim().min(2).max(120),
   phone: z.union([z.literal(""), phoneSchema]).transform((v) => v || undefined),
 });
+export const mechanicUpdateSchema = mechanicSchema.extend({ mechanic: uuid });
 export const mechanicIdSchema = z.object({ mechanic: uuid, active: z.enum(["true", "false"]) });
 
 export const baySchema = z.object({ bayName: z.string().trim().min(1).max(40) });
+export const bayRenameSchema = z.object({ bay: uuid, bayName: z.string().trim().min(1).max(40) });
 export const bayActiveSchema = z.object({ bay: uuid, active: z.enum(["true", "false"]) });
 export const bookBaySchema = z.object({
   bay: uuid,

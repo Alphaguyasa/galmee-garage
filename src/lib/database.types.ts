@@ -1319,6 +1319,70 @@ export type Database = {
           },
         ]
       }
+      import_drafts: {
+        Row: {
+          confirm_ref: string | null
+          confirm_result: Json | null
+          created_at: string
+          created_by: string
+          extracted: Json | null
+          id: string
+          kind: string
+          last_read_at: string | null
+          photo_path: string
+          read_attempts: number
+          status: string
+          tenant_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          confirm_ref?: string | null
+          confirm_result?: Json | null
+          created_at?: string
+          created_by: string
+          extracted?: Json | null
+          id?: string
+          kind: string
+          last_read_at?: string | null
+          photo_path: string
+          read_attempts?: number
+          status?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Update: {
+          confirm_ref?: string | null
+          confirm_result?: Json | null
+          created_at?: string
+          created_by?: string
+          extracted?: Json | null
+          id?: string
+          kind?: string
+          last_read_at?: string | null
+          photo_path?: string
+          read_attempts?: number
+          status?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "import_drafts_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "import_drafts_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       items: {
         Row: {
           active: boolean
@@ -1593,6 +1657,79 @@ export type Database = {
           },
         ]
       }
+      repayment_voids: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          customer_id: string
+          id: string
+          payment_id: string
+          reason: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by: string
+          created_by_name?: string | null
+          customer_id: string
+          id?: string
+          payment_id: string
+          reason: string
+          tenant_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          customer_id?: string
+          id?: string
+          payment_id?: string
+          reason?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "repayment_voids_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_balances"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "repayment_voids_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repayment_voids_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: true
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repayment_voids_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "repayment_voids_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sale_lines: {
         Row: {
           id: string
@@ -1716,6 +1853,64 @@ export type Database = {
           },
           {
             foreignKeyName: "sales_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      staff_invites: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string
+          display_name: string | null
+          expires_at: string
+          id: string
+          phone: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          tenant_id: string
+          used_at: string | null
+          used_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          created_by: string
+          display_name?: string | null
+          expires_at?: string
+          id?: string
+          phone?: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          tenant_id: string
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string
+          display_name?: string | null
+          expires_at?: string
+          id?: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          tenant_id?: string
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_invites_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "staff_invites_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
@@ -2349,6 +2544,41 @@ export type Database = {
           p_paid?: number
         }
         Returns: string
+      }
+      repayment_void: {
+        Args: { p_payment: string; p_reason: string }
+        Returns: string
+      }
+      staff_create_invite: {
+        Args: {
+          p_name?: string
+          p_phone?: string
+          p_role: Database["public"]["Enums"]["user_role"]
+        }
+        Returns: {
+          code: string
+          expires_at: string
+          id: string
+        }[]
+      }
+      staff_redeem_invite: {
+        Args: { p_code: string; p_full_name?: string }
+        Returns: {
+          status: string
+          tenant_id: string
+        }[]
+      }
+      staff_revoke_invite: { Args: { p_id: string }; Returns: boolean }
+      staff_set_active: {
+        Args: { p_active: boolean; p_user: string }
+        Returns: boolean
+      }
+      staff_set_role: {
+        Args: {
+          p_role: Database["public"]["Enums"]["user_role"]
+          p_user: string
+        }
+        Returns: boolean
       }
     }
     Enums: {

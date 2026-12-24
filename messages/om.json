@@ -21,7 +21,8 @@
     "retry": "Irra deebi'ii yaali",
     "today": "Har'a",
     "skipToContent": "Gara qabiyyeetti darbi",
-    "dayFrom": "{date} ykn sana booda filadhu."
+    "dayFrom": "{date} ykn sana booda filadhu.",
+    "customerLanguage": "Afaan maamilaa"
   },
   "auth": {
     "loginTitle": "Seeni",
@@ -391,7 +392,10 @@
     "resetHint": "Gaaraajii agarsiisaa gara jalqabaatti deebisa: konkolaattota, hojii, meeshaa fi maallaqa. Wanti keessatti barreeffame hundi ni haqama. Herregni hojjettootaa ni hafa.",
     "reset": "Agarsiisa irra deebi'ii jalqabi",
     "resetConfirm": "Eeyyee, hunda haqi",
-    "resetDone": "Agarsiisni gara jalqabaatti deebi'eera."
+    "resetDone": "Agarsiisni gara jalqabaatti deebi'eera.",
+    "change": "Jijjiiri",
+    "save": "Olkaa'i",
+    "saved": "Olkaa'ameera"
   },
   "customers": {
     "title": "Maamiltoota",
@@ -600,7 +604,10 @@
       "due": "Guyyaa kaffaltii",
       "asked": "Waan gaafatame",
       "spokeTo": "Kan dubbate",
-      "recordedBy": "Kan galmeesse"
+      "recordedBy": "Kan galmeesse",
+      "discount": "Hir'ina gatii (birrii)",
+      "discountReason": "Sababa hir'inaa",
+      "takenBackWhy": "Sababa deebi'e"
     },
     "about": {
       "field": "Mata duree",
@@ -1051,7 +1058,9 @@
     "unpaid": "Hojii hin kaffalamne",
     "since": "{date} irraa eegalee",
     "service": "Kan yeroon tajaajilaa isaanii ga'e",
-    "serviceText": "{garage}: Akkam {name}, yeroon tajaajila (service) konkolaataa keessan {plate} ga'eera. Maaloo dhufaa ykn beellamaaf nuuf bilbilaa. Galatoomaa."
+    "serviceText": "{garage}: Akkam {name}, yeroon tajaajila (service) konkolaataa keessan {plate} ga'eera. Maaloo dhufaa ykn beellamaaf nuuf bilbilaa. Galatoomaa.",
+    "booked": "Kan {date} liiftiin qabameef",
+    "bookedText": "{garage}: Akkam {name}, konkolaataa keessan {plate} guyyaa {date} sa'aatii {time} eegna. Yoo dhufuu hin dandeenye maaloo har'a nutti himaa."
   },
   "received": {
     "title": "Konkolaataa fuudhame · hojii {no}",

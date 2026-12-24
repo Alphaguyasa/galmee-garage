@@ -27,7 +27,7 @@ const data: TenantExportInput = {
   jobs: table([
     {
       id: "j1", job_no: 17, vehicle_id: "v1", customer_id: "c1", mechanic_id: "m1", complaint: "Brakes squeal", work_done: null, odometer_km: 152300,
-      status: "ready", parts_total: "850.00", labour_total: 400, total: 1250, paid_total: 500, balance: 750, debt_posted: 0, created_by: "u1",
+      status: "ready", parts_total: "850.00", labour_total: 400, discount: "50.00", discount_reason: "Old customer", total: 1200, paid_total: 500, balance: 700, debt_posted: 0, created_by: "u1",
       opened_at: "2026-11-03T08:00:00Z", ready_at: "2026-11-04T15:00:00Z", delivered_at: null,
     },
   ]),
@@ -38,7 +38,8 @@ const data: TenantExportInput = {
     { id: "l1", job_id: "j1", mechanic_id: null, description: "Brake pads fitted", amount: 400, created_at: "2026-11-03T10:00:00Z", reversed_at: "2026-11-03T10:05:00Z" },
   ]),
   jobPayments: table([
-    { id: "jp1", job_id: "j1", amount: 500, method: "telebirr", created_by: "u1", created_at: "2026-11-03T11:00:00Z", client_ref: "r1" },
+    { id: "jp1", job_id: "j1", amount: 500, method: "telebirr", created_by: "u1", created_at: "2026-11-03T11:00:00Z", reason: null, client_ref: "r1" },
+    { id: "jp2", job_id: "j1", amount: -500, method: "telebirr", created_by: "u1", created_at: "2026-11-03T12:00:00Z", reason: "Wrong job", client_ref: null },
   ]),
   approvals: table([
     { id: "a1", job_id: "j1", body: "Front brake pads", amount: "1800.00", status: "approved", note: "Sara, by phone", created_by_name: "Hana M.", created_at: "2026-11-03T08:30:00Z" },
@@ -85,14 +86,15 @@ describe("tenantExportSheets", () => {
   it("shows each job with its plate, customer, mechanic and status as on screen", () => {
     expect(sheet("Job cards")[1]).toEqual([
       17, "j1", "2026-11-03T08:00:00Z", "AA 3-B12345", "v1", "Kebede T.", "c1", "Dawit K.", "Brakes squeal", null, 152300,
-      "Ready", 850, 400, 1250, 500, 750, 0, "Hana M.", "2026-11-04T15:00:00Z", null,
+      "Ready", 850, 400, 50, "Old customer", 1200, 500, 700, 0, "Hana M.", "2026-11-04T15:00:00Z", null,
     ]);
   });
 
   it("links lines to their job number and names parts in the screen language", () => {
     expect(sheet("Job parts")[1]).toEqual([17, "j1", "የፍሬን ሸራ", "i1", 2, 425, 850, 290, "2026-11-03T09:00:00Z", null]);
     expect(sheet("Job labour")[1]).toEqual([17, "j1", null, "Brake pads fitted", 400, "2026-11-03T10:00:00Z", "2026-11-03T10:05:00Z"]);
-    expect(sheet("Job payments")[1]).toEqual([17, "j1", "2026-11-03T11:00:00Z", 500, "Telebirr", "Hana M.", "r1"]);
+    expect(sheet("Job payments")[1]).toEqual([17, "j1", "2026-11-03T11:00:00Z", 500, "Telebirr", "Hana M.", null, "r1"]);
+    expect(sheet("Job payments")[2]).toEqual([17, "j1", "2026-11-03T12:00:00Z", -500, "Telebirr", "Hana M.", "Wrong job", null]);
     expect(sheet("Stock batches")[1].slice(1, 3)).toEqual(["የፍሬን ሸራ", "i1"]);
   });
 

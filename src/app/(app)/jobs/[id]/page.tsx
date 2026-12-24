@@ -23,6 +23,7 @@ import { EarlierPhotos } from "@/components/garage/earlier-photos";
 import { JobPhotos } from "@/components/garage/job-photos";
 import { JobPaymentForm } from "@/components/garage/job-payment-form";
 import { LabourFields } from "@/components/garage/labour-fields";
+import { PaperLang } from "@/components/garage/paper-lang";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { PartPicker } from "@/components/garage/part-picker";
 import { CopyFromJob } from "@/components/garage/copy-from-job";
@@ -40,6 +41,7 @@ import { PartCost } from "@/components/garage/part-cost";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
 import { type ComebackJobDTO, getJob, getJobByNo, getJobLines, lastHandOver, lastVisitLines, listCommonLabour, listJobPayDates, listLikeJobs, listMechanics, listParts, previousReading } from "@/server/dal/garage";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getJobFixes } from "@/server/dal/money-fixes";
 import { listApprovals } from "@/server/dal/approvals";
 import { listBays, listJobBookings } from "@/server/dal/bays";
@@ -81,6 +83,8 @@ export default async function JobPage({ params, searchParams }: { params: Promis
   const like = /^\d{1,9}$/.test(query.like ?? "") ? (query.like as string) : "";
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
+  // What is sent to the customer is in the customer's language.
+  const paper = await getPaperLocale();
   const [job, lines, mechanics, parts, { profile, tenant }, t, tBays, linkToken, tLink, commonLabour, approvals, photos, fixes] = await Promise.all([
     getJob(id),
     getJobLines(id, locale),
@@ -95,13 +99,13 @@ export default async function JobPage({ params, searchParams }: { params: Promis
     listCommonLabour().catch(() => []),
     listApprovals(id),
     listJobPhotos(id),
-    getJobFixes(id).catch(() => null),
+    getJobFixes(id),
   ]);
   if (!job) notFound();
   const open = job.status !== "delivered" && job.status !== "cancelled";
   // The notes below hang on small look-ups that run together; a failing one only hides its note,
   // the job card itself must always open.
-  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, tApprovals, lastPhotos, lastVisit, tRepeat, likeJobs, model] = await Promise.all([
+  const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, sayReady, sayLink, tApprovals, lastPhotos, lastVisit, tRepeat, likeJobs, model] = await Promise.all([
     job.status === "cancelled" ? Promise.resolve([]) : lastHandOver(job.vehicle.id, job.openedAt).catch(() => []),
     // A reading below the car's last one is usually a typo (or a changed dashboard).
     job.odometerKm != null ? previousReading(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
@@ -113,6 +117,8 @@ export default async function JobPage({ params, searchParams }: { params: Promis
     getTranslations("worksheet"),
     linkToken ? requestOrigin() : Promise.resolve(""),
     getTranslations("readyMessage"),
+    getTranslations({ locale: paper, namespace: "readyMessage" }),
+    getTranslations({ locale: paper, namespace: "statusLink" }),
     getTranslations("approvals"),
     open ? lastVisitPhotos(job.vehicle.id, job.openedAt).catch(() => null) : Promise.resolve(null),
     open ? lastVisitLines(job.vehicle.id, job.openedAt, locale).catch(() => null) : Promise.resolve(null),
@@ -133,7 +139,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
   const payDate = payDates?.get(job.id) ?? null;
   const payLate = payDate !== null && payDate < addisToday();
   const kmBelowEarlier = earlier && job.odometerKm != null && job.odometerKm < earlier.km ? earlier : null;
-  const linkUrl = linkToken ? `${origin}/s/${linkToken}` : null;
+  const linkUrl = linkToken ? `${origin}/s/${linkToken}?l=${paper}` : null;
   const linkOpen = job.status !== "cancelled" && !(job.status === "delivered" && !linkToken);
   const canManage = profile.role !== "staff";
   const [bays, bookings] = open ? await Promise.all([listBays(false), listJobBookings(job.id)]) : [[], []];
@@ -154,7 +160,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
         </div>
         <h1 className="text-[1.5625rem] leading-tight font-bold text-balance break-words">{job.complaint}</h1>
         <p className="text-sm text-muted-foreground">
-          {tJobs("jobNo", { no: job.jobNo })} · {t("openedOn", { date: formatEthiopianDate(job.openedAt.slice(0, 10), locale) })}
+          {tJobs("jobNo", { no: job.jobNo })} · {t("openedOn", { date: formatEthiopianDate(addisDay(new Date(job.openedAt)), locale) })}
           {vehicleName ? ` · ${vehicleName}` : ""}
         </p>
         <p>
@@ -208,7 +214,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
           <>
             <span className="min-w-0 text-muted-foreground">
               {t("discount")}
-              {fixes?.discountReason ? <span className="block text-sm break-words">{fixes.discountReason}</span> : null}
+              {fixes.discountReason ? <span className="block text-sm break-words">{fixes.discountReason}</span> : null}
             </span>
             <span className="num text-right">− {formatBirr(job.discount, locale)}</span>
           </>
@@ -226,7 +232,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
         ) : null}
       </section>
 
-      {fixes && open && canManage && job.partsTotal + job.labourTotal > 0 ? (
+      {open && canManage && job.partsTotal + job.labourTotal > 0 ? (
         <details className="rounded-md border bg-card p-3 md:max-w-sm">
           <summary className="flex min-h-10 cursor-pointer items-center font-semibold">{job.discount > 0 ? t("discountChange") : t("discountGive")}</summary>
           <ActionForm key={job.discount} action={setDiscountAction} submitLabel={t("discountSave")} doneLabel={t("saved")} className="grid gap-3 pt-2">
@@ -313,13 +319,14 @@ export default async function JobPage({ params, searchParams }: { params: Promis
         <section className="grid gap-2 rounded-md border bg-card p-4 md:max-w-md" aria-labelledby="ready-message-title">
           <h2 id="ready-message-title" className="text-lg font-semibold">{tReady("title")}</h2>
           <p className="text-sm text-muted-foreground">{tReady("hint")}</p>
+          <PaperLang lang={paper} />
           <PaymentReminder
             ns="invoiceShare"
             phone={job.customer.phone}
             text={
               job.balance > 0
-                ? tReady("text", { garage: tenant.name, name: job.customer.name, plate: job.vehicle.plate, amount: formatBirr(job.balance, locale) })
-                : tReady("textPaid", { garage: tenant.name, name: job.customer.name, plate: job.vehicle.plate })
+                ? sayReady("text", { garage: tenant.name, name: job.customer.name, plate: job.vehicle.plate, amount: formatBirr(job.balance, paper) })
+                : sayReady("textPaid", { garage: tenant.name, name: job.customer.name, plate: job.vehicle.plate })
             }
           />
         </section>
@@ -331,7 +338,8 @@ export default async function JobPage({ params, searchParams }: { params: Promis
           <p className="text-sm text-muted-foreground">{linkUrl ? tLink("onNote") : tLink("offNote")}</p>
           {linkUrl ? (
             <>
-              <StatusLinkShare url={linkUrl} shareText={tLink("shareText", { plate: job.vehicle.plate })} />
+              <PaperLang lang={paper} />
+              <StatusLinkShare url={linkUrl} shareText={sayLink("shareText", { plate: job.vehicle.plate })} />
               <ActionForm action={revokeStatusLinkAction} submitLabel={tLink("switchOff")} variant="outline">
                 <input type="hidden" name="job" value={job.id} />
               </ActionForm>
@@ -480,15 +488,15 @@ export default async function JobPage({ params, searchParams }: { params: Promis
                 <div className="flex justify-between gap-3">
                   <span className="min-w-0 text-muted-foreground">
                     {p.amount < 0 ? `${t("takenBack")} · ` : ""}
-                    {t(`methods.${p.method === "chapa" ? "other" : p.method}`)} · {formatEthiopianDate(p.createdAt.slice(0, 10), locale)}
+                    {t(`methods.${p.method === "chapa" ? "other" : p.method}`)} · {formatEthiopianDate(addisDay(new Date(p.createdAt)), locale)}
                   </span>
-                  <span className={`num shrink-0 whitespace-nowrap ${fixes?.takenBack.has(p.id) ? "line-through" : ""}`}>
+                  <span className={`num shrink-0 whitespace-nowrap ${fixes.takenBack.has(p.id) ? "line-through" : ""}`}>
                     {p.amount < 0 ? "− " : ""}
                     {formatBirr(Math.abs(p.amount), locale)}
                   </span>
                 </div>
-                {fixes?.takenBack.has(p.id) ? <p className="text-sm break-words">{t("takenBackWhy", { reason: fixes.takenBack.get(p.id) ?? "" })}</p> : null}
-                {fixes && canManage && p.amount > 0 && !fixes.takenBack.has(p.id) ? (
+                {fixes.takenBack.has(p.id) ? <p className="text-sm break-words">{t("takenBackWhy", { reason: fixes.takenBack.get(p.id) ?? "" })}</p> : null}
+                {canManage && p.amount > 0 && !fixes.takenBack.has(p.id) ? (
                   <details>
                     <summary className="inline-flex min-h-10 cursor-pointer items-center text-sm underline underline-offset-4">{t("takeBack")}</summary>
                     <ActionForm action={takePaymentBackAction} submitLabel={t("takeBackConfirm")} variant="destructive" className="grid gap-3 py-2 md:max-w-sm">

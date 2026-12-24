@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ReceiptQr } from "@/components/galmee/receipt-qr";
+import { PaperLang } from "@/components/garage/paper-lang";
 import { PrintButton } from "@/components/print-button";
-import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { getJob } from "@/server/dal/garage";
 import { getStatusLinkToken } from "@/server/dal/status-link";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -18,19 +19,22 @@ import { uuidParam } from "@/server/validation";
 export default async function ReceivedPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [job, { tenant }, t, tw, token, locale, h] = await Promise.all([
+  // The paper and its text in the customer's language; what stays on the screen in ours.
+  const locale = await getPaperLocale();
+  const [job, { tenant }, t, tw, token, h, tr, tWork] = await Promise.all([
     getJob(id),
     getSession(),
+    getTranslations({ locale, namespace: "received" }),
+    getTranslations({ locale, namespace: "worksheet" }),
+    getStatusLinkToken(id),
+    headers(),
     getTranslations("received"),
     getTranslations("worksheet"),
-    getStatusLinkToken(id),
-    getLocale() as Promise<Locale>,
-    headers(),
   ]);
   if (!job) notFound();
   const car = [job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ");
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
-  const link = token && host ? `${h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https")}://${host}/s/${token}` : null;
+  const link = token && host ? `${h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https")}://${host}/s/${token}?l=${locale}` : null;
   const facts: [string, string][] = [
     [tw("plate"), job.vehicle.plate],
     ...(car ? [[tw("car"), car] as [string, string]] : []),
@@ -41,7 +45,8 @@ export default async function ReceivedPage({ params }: { params: Promise<{ id: s
 
   return (
     <div className="grid max-w-xl gap-4">
-      <article className="grid gap-4 rounded-md border bg-white p-4 text-black print:border-0 print:p-0">
+      <PaperLang lang={locale} />
+      <article lang={locale} className="grid gap-4 rounded-md border bg-white p-4 text-black print:border-0 print:p-0">
         <header className="flex items-start justify-between gap-4 border-b border-black pb-2">
           <div className="grid gap-0.5">
             <p className="font-bold break-words">{tenant.name}</p>
@@ -96,11 +101,11 @@ export default async function ReceivedPage({ params }: { params: Promise<{ id: s
           <p className="border-t border-black pt-1">{t("signGarage")}</p>
         </div>
       </article>
-      {link ? null : <p className="text-sm text-muted-foreground print:hidden">{t("noLink")}</p>}
+      {link ? null : <p className="text-sm text-muted-foreground print:hidden">{tr("noLink")}</p>}
       <div className="grid gap-2 print:hidden sm:grid-cols-2">
-        <PrintButton label={tw("print")} />
+        <PrintButton label={tWork("print")} />
         <Link href={`/jobs/${job.id}`} className="inline-flex min-h-12 items-center justify-center font-medium text-primary underline underline-offset-4">
-          {tw("back")}
+          {tWork("back")}
         </Link>
       </div>
     </div>

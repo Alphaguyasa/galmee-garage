@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ReceiptPreview, type ReceiptLine } from "@/components/galmee/receipt-preview";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
+import { PaperLang } from "@/components/garage/paper-lang";
 import { PrintButton } from "@/components/print-button";
-import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { buildInvoiceMessage } from "@/lib/invoice-message";
+import { addisToday } from "@/lib/report-range";
 import { formatBirr } from "@/lib/money";
 import { getJob, getJobLines } from "@/server/dal/garage";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -23,11 +25,15 @@ const ESTIMATE_STATUSES = new Set(["open", "in_progress", "waiting_parts"]);
 export default async function JobEstimatePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const locale = (await getLocale()) as Locale;
-  const [job, lines, { tenant }, t, te, ts] = await Promise.all([
+  // The paper and its text in the customer's language; what stays on the screen in ours.
+  const locale = await getPaperLocale();
+  const [job, lines, { tenant }, t, te, ts, tj, tEst, tShare] = await Promise.all([
     getJob(id),
     getJobLines(id, locale),
     getSession(),
+    getTranslations({ locale, namespace: "job" }),
+    getTranslations({ locale, namespace: "estimate" }),
+    getTranslations({ locale, namespace: "invoiceShare" }),
     getTranslations("job"),
     getTranslations("estimate"),
     getTranslations("invoiceShare"),
@@ -59,7 +65,7 @@ export default async function JobEstimatePage({ params }: { params: Promise<{ id
       : []),
   ];
   const title = te("title", { no: job.jobNo });
-  const date = formatEthiopianDate(new Date().toISOString().slice(0, 10), locale);
+  const date = formatEthiopianDate(addisToday(), locale);
   const empty = parts.length === 0 && labour.length === 0;
   const message = buildInvoiceMessage({
     garage: tenant.name,
@@ -80,9 +86,10 @@ export default async function JobEstimatePage({ params }: { params: Promise<{ id
     <div className="grid max-w-md gap-4">
       {empty ? (
         <p role="status" className="rounded-md border border-dashed p-3 text-sm text-muted-foreground print:hidden">
-          {te("empty")}
+          {tEst("empty")}
         </p>
       ) : null}
+      <PaperLang lang={locale} />
       <ReceiptPreview
         className="receipt-80 mx-0 w-[80mm] print:border-0 print:p-0"
         tenantName={tenant.name}
@@ -102,16 +109,16 @@ export default async function JobEstimatePage({ params }: { params: Promise<{ id
           </div>
         }
       />
-      <PrintButton label={te("print")} />
+      <PrintButton label={tEst("print")} />
       <section aria-labelledby="estimate-share-title" className="grid gap-2 border-t border-border pt-4 print:hidden">
         <h2 id="estimate-share-title" className="text-base font-semibold">
-          {te("shareTitle")}
+          {tEst("shareTitle")}
         </h2>
-        <p className="text-sm text-muted-foreground">{ts("hint")}</p>
+        <p className="text-sm text-muted-foreground">{tShare("hint")}</p>
         <PaymentReminder ns="invoiceShare" phone={job.customer.phone} text={message} />
       </section>
       <Link href={`/jobs/${job.id}`} className="flex h-12 items-center justify-center text-sm text-primary print:hidden">
-        {t("backToJob")}
+        {tj("backToJob")}
       </Link>
     </div>
   );

@@ -21,7 +21,8 @@
     "retry": "Try again",
     "today": "Today",
     "skipToContent": "Skip to content",
-    "dayFrom": "Pick {date} or later."
+    "dayFrom": "Pick {date} or later.",
+    "customerLanguage": "The customer's language"
   },
   "auth": {
     "loginTitle": "Log in",
@@ -391,7 +392,10 @@
     "resetHint": "Puts the demo garage back to its starting state: cars, jobs, parts and money. Everything typed into it is removed. Staff accounts stay.",
     "reset": "Reset the demo",
     "resetConfirm": "Yes, remove everything",
-    "resetDone": "The demo is back to its starting state."
+    "resetDone": "The demo is back to its starting state.",
+    "change": "Change",
+    "save": "Save",
+    "saved": "Saved"
   },
   "customers": {
     "title": "Customers",
@@ -600,7 +604,10 @@
       "due": "Due date",
       "asked": "What was asked",
       "spokeTo": "Who said it",
-      "recordedBy": "Recorded by"
+      "recordedBy": "Recorded by",
+      "discount": "Discount (birr)",
+      "discountReason": "Why the discount",
+      "takenBackWhy": "Why it was taken back"
     },
     "about": {
       "field": "Item",
@@ -1051,7 +1058,9 @@
     "unpaid": "Unpaid work",
     "since": "since {date}",
     "service": "Service is due",
-    "serviceText": "{garage}: Hello {name}, your car {plate} is due for its service. Please come in or call us for a time. Thank you."
+    "serviceText": "{garage}: Hello {name}, your car {plate} is due for its service. Please come in or call us for a time. Thank you.",
+    "booked": "On a lift on {date}",
+    "bookedText": "{garage}: Hello {name}, we expect your car {plate} on {date} at {time}. If you cannot come, please tell us today."
   },
   "received": {
     "title": "Car received · job {no}",

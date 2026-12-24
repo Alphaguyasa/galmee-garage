@@ -15,6 +15,7 @@ import { estimateKm, monthsUntilKm } from "@/lib/km-estimate";
 import { smsHref } from "@/lib/payment-reminder";
 import { serviceState } from "@/lib/service-plan";
 import { listOdometerReadings, listServicePlans } from "@/server/dal/garage";
+import { addisDay } from "@/lib/service-sticker";
 import { getSession } from "@/server/dal/session";
 
 /** Owner/manager: every car with a service plan, soonest first, and the reminder SMS button. */
@@ -75,7 +76,7 @@ export default async function ServiceDuePage() {
                     </span>
                   ) : null}
                   {p.remindedAt ? (
-                    <span className="text-xs text-muted-foreground">{t("reminded", { date: formatEthiopianDate(p.remindedAt.slice(0, 10), locale, { withEra: false }) })}</span>
+                    <span className="text-xs text-muted-foreground">{t("reminded", { date: formatEthiopianDate(addisDay(p.remindedAt), locale, { withEra: false }) })}</span>
                   ) : null}
                 </Link>
                 {kmMonths === 0 && state === "ok" && p.phone && kmNow !== null ? (

@@ -86,13 +86,13 @@ export function tenantExportSheets(
       rows: [
         head(
           "jobNo", "id", "opened", "plate", "vehicleId", "customer", "customerId", "mechanic", "complaint", "workDone", "odometer",
-          "status", "parts", "labour", "total", "paid", "balance", "debtPosted", "openedBy", "ready", "delivered",
+          "status", "parts", "labour", "discount", "discountReason", "total", "paid", "balance", "debtPosted", "openedBy", "ready", "delivered",
         ),
         ...data.jobs.rows.map((r) => [
           num(r.job_no), text(r.id), text(r.opened_at), lookup(vehicles, r.vehicle_id, "plate"), text(r.vehicle_id),
           lookup(customers, r.customer_id, "name"), text(r.customer_id), lookup(mechanics, r.mechanic_id, "name"),
           text(r.complaint), text(r.work_done), num(r.odometer_km), status(r.status), money(r.parts_total), money(r.labour_total),
-          money(r.total), money(r.paid_total), money(r.balance), money(r.debt_posted), lookup(staff, r.created_by, "full_name"),
+          money(r.discount), text(r.discount_reason), money(r.total), money(r.paid_total), money(r.balance), money(r.debt_posted), lookup(staff, r.created_by, "full_name"),
           text(r.ready_at), text(r.delivered_at),
         ]),
       ],
@@ -134,10 +134,10 @@ export function tenantExportSheets(
       key: "jobPayments",
       table: data.jobPayments,
       rows: [
-        head("jobNo", "jobId", "created", "amount", "method", "takenBy", "clientRef"),
+        head("jobNo", "jobId", "created", "amount", "method", "takenBy", "takenBackWhy", "clientRef"),
         ...data.jobPayments.rows.map((r) => [
           num(jobs.get(String(r.job_id))?.job_no), text(r.job_id), text(r.created_at), money(r.amount), method(r.method),
-          lookup(staff, r.created_by, "full_name"), text(r.client_ref),
+          lookup(staff, r.created_by, "full_name"), text(r.reason), text(r.client_ref),
         ]),
       ],
     },

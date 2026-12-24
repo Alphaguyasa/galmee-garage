@@ -27,7 +27,7 @@ const TONES: Record<JobStatus, "ok" | "warn" | "sync" | "neutral"> = {
 };
 
 /** Status is a word and an icon, never colour alone. "Ready" wears plate yellow, the garage's one bold colour. */
-export function StatusTag({ status }: { status: JobStatus }) {
+export function StatusTag({ status, label }: { status: JobStatus; /** In another language than the screen. */ label?: string }) {
   const t = useTranslations("status");
   return (
     <StatusBadge
@@ -35,7 +35,7 @@ export function StatusTag({ status }: { status: JobStatus }) {
       icon={ICONS[status] ?? CircleDashed}
       className={status === "ready" ? "bg-plate text-on-plate" : undefined}
     >
-      {t(status)}
+      {label ?? t(status)}
     </StatusBadge>
   );
 }

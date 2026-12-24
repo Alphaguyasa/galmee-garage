@@ -18,7 +18,7 @@ import {
   formToObject,
   itemSchema,
   mechanicIdSchema,
-  mechanicSchema,
+  mechanicSchema, mechanicUpdateSchema,
   newJobSchema,
   partCostSchema,
   receiveSchema,
@@ -172,6 +172,18 @@ export async function addMechanicAction(_prev: ActionState, formData: FormData):
   const result = await garage.addMechanic(parsed.data);
   if (!result.ok) return { error: result.error };
   revalidatePath("/settings");
+  return { done: true };
+}
+
+export async function updateMechanicAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const denied = await requireManager();
+  if (denied) return denied;
+  const parsed = mechanicUpdateSchema.safeParse(formToObject(formData, ["mechanic", "name", "phone"]));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "phone" ? "phone" : "form" };
+  const result = await garage.updateMechanic(parsed.data);
+  if (!result.ok) return { error: result.error };
+  // The name stands on jobs, the work list and the pay sheet.
+  revalidatePath("/", "layout");
   return { done: true };
 }
 

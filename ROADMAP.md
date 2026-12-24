@@ -59,8 +59,8 @@ Not planned for now: vehicle photos, and saved quotes (estimates are on the job 
 - [x] Take the parts and work of any other job by its number, or from the last jobs on the same model: for services done often, in one step, at today's prices
 - [x] Statement of account for a customer with several cars, on A4: every car handed over in the period with its job number and total, every payment, and the balance after each line; this month, last month or any days
 - [x] Unpaid jobs, open jobs, customers and credit lines are read in full (the totals by age stopped at 200 jobs)
-- [ ] Discount on a job: owner or manager takes an amount off the whole bill, with the reason; shown on the job card, estimate and invoice, and in the reports
-- [ ] A payment recorded by mistake can be taken back by the owner or manager, with the reason; it stays on the job, crossed out, and the cash of the day and the customer's debt follow
+- [x] Discount on a job: owner or manager takes an amount off the whole bill, with the reason; shown on the job card, estimate and invoice, and in the reports
+- [x] A payment recorded by mistake can be taken back by the owner or manager, with the reason; it stays on the job, crossed out, and the cash of the day and the customer's debt follow
 - [x] Buying cost kept on each part line when it goes on the job, and corrected by the owner or manager for a part bought outside; the job card, the margin report and the full export use it (older lines show the part's cost today)
 
 - [x] Agreed work that is not on the job yet is named, with its amount, before the car is marked ready or handed over
@@ -188,3 +188,10 @@ Not planned for now: vehicle photos, and saved quotes (estimates are on the job 
 - [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
 - [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
 - [x] In the Excel export
+
+## M-language: the customer reads it in his own language
+
+- [x] Invoice, estimate, paper for a car that stays, sticker, statement, proforma and messages in the customer's language, whatever the screen is in; the phone remembers the choice
+- [x] The page behind the status link opens in the language it was sent in and can be read in all three
+- [x] Customers with a lift booked for tomorrow are on the list of messages
+- [x] A mechanic's name or phone and the name of a lift can be corrected

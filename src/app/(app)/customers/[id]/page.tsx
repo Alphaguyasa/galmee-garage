@@ -11,8 +11,11 @@ import { formatBirr } from "@/lib/money";
 import { customerStats } from "@/lib/customer-stats";
 import { ledgerToCeilingEntries, suggestCeiling } from "@/lib/credit-ceiling";
 import { getCustomerDetail, listCustomerHandedOver } from "@/server/dal/garage";
+import { getPaperLocale } from "@/lib/paper-locale";
+import { addisDay } from "@/lib/service-sticker";
 import { getSession } from "@/server/dal/session";
 import { PayJobsForm } from "@/components/garage/pay-jobs-form";
+import { PaperLang } from "@/components/garage/paper-lang";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
 import { platesLine } from "@/lib/payment-reminder";
 import { uuidParam } from "@/server/validation";
@@ -23,10 +26,13 @@ export default async function CustomerPage({ params, searchParams }: { params: P
   const [{ id }, { all }] = await Promise.all([params, searchParams]);
   if (!uuidParam.safeParse(id).success) notFound();
   const locale = (await getLocale()) as Locale;
-  const [detail, t, tr, { tenant, profile }, handedOver] = await Promise.all([
+  // The reminder is written in the customer's language.
+  const paper = await getPaperLocale();
+  const [detail, t, tr, say, { tenant, profile }, handedOver] = await Promise.all([
     getCustomerDetail(id),
     getTranslations("customers"),
     getTranslations("reminder"),
+    getTranslations({ locale: paper, namespace: "reminder" }),
     getSession(),
     // Only a history line hangs on this; a failure leaves it out, never the page.
     listCustomerHandedOver(id).catch(() => null),
@@ -54,8 +60,8 @@ export default async function CustomerPage({ params, searchParams }: { params: P
             {t("history", {
               count: stats.jobs,
               billed: formatBirr(stats.billed, locale),
-              since: formatEthiopianDate(stats.firstAt.slice(0, 10), locale, { withEra: false }),
-              last: formatEthiopianDate(stats.lastAt.slice(0, 10), locale, { withEra: false }),
+              since: formatEthiopianDate(addisDay(stats.firstAt), locale, { withEra: false }),
+              last: formatEthiopianDate(addisDay(stats.lastAt), locale, { withEra: false }),
             })}
           </p>
         ) : null}
@@ -84,12 +90,13 @@ export default async function CustomerPage({ params, searchParams }: { params: P
         <section className="grid gap-2 rounded-md border bg-card p-4 md:max-w-md" aria-labelledby="reminder-title">
           <h2 id="reminder-title" className="text-lg font-semibold">{tr("title")}</h2>
           <p className="text-sm text-muted-foreground">{tr("hint")}</p>
+          <PaperLang lang={paper} />
           <PaymentReminder
             phone={customer.phone}
             text={
               reminderPlates
-                ? tr("text", { garage: tenant.name, name: customer.name, amount: formatBirr(customer.balance, locale), plates: reminderPlates })
-                : tr("textNoPlate", { garage: tenant.name, name: customer.name, amount: formatBirr(customer.balance, locale) })
+                ? say("text", { garage: tenant.name, name: customer.name, amount: formatBirr(customer.balance, paper), plates: reminderPlates })
+                : say("textNoPlate", { garage: tenant.name, name: customer.name, amount: formatBirr(customer.balance, paper) })
             }
           />
         </section>
@@ -135,7 +142,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
                 <span>
                   <span className="block font-medium">{l.type === "debt" ? t("debt") : t("repayment")}</span>
                   <span className="num text-sm text-muted-foreground">
-                    {formatEthiopianDate(l.createdAt.slice(0, 10), locale)}
+                    {formatEthiopianDate(addisDay(l.createdAt), locale)}
                     {l.dueDate ? ` · ${t("due", { date: formatEthiopianDate(l.dueDate, locale) })}` : ""}
                   </span>
                 </span>

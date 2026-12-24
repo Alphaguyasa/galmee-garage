@@ -17,6 +17,7 @@ import { estimateKm } from "@/lib/km-estimate";
 import { lastFitted } from "@/lib/last-fitted";
 import { getServicePlan, getVehicleHistory } from "@/server/dal/garage";
 import { listVisitPhotos, type VisitPhotos } from "@/server/dal/photos";
+import { addisDay } from "@/lib/service-sticker";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -71,7 +72,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
           <p className="text-sm">
             {t("kmRate", { perMonth: km.kmPerMonth.toLocaleString("en-US"), now: km.kmNow.toLocaleString("en-US") })}{" "}
             <span className="text-muted-foreground">
-              {t("kmLast", { km: km.lastKm.toLocaleString("en-US"), date: formatEthiopianDate(km.lastAt.slice(0, 10), locale, { withEra: false }) })}
+              {t("kmLast", { km: km.lastKm.toLocaleString("en-US"), date: formatEthiopianDate(addisDay(km.lastAt), locale, { withEra: false }) })}
             </span>
           </p>
         ) : null}
@@ -112,7 +113,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
               <li key={p.name} className="grid gap-0.5 border-t py-2 text-sm">
                 <span className="font-medium break-words">{p.name}</span>
                 <span className="num text-muted-foreground">
-                  {t("fittedLast", { date: formatEthiopianDate(p.lastAt.slice(0, 10), locale, { withEra: false }) })}
+                  {t("fittedLast", { date: formatEthiopianDate(addisDay(p.lastAt), locale, { withEra: false }) })}
                   {p.lastKm != null ? ` · ${t("km", { km: p.lastKm.toLocaleString("en-US") })}` : ""}
                   {p.lastKm != null && km && km.kmNow > p.lastKm ? ` · ${t("fittedKmAgo", { km: (Math.round((km.kmNow - p.lastKm) / 100) * 100).toLocaleString("en-US") })}` : ""}
                   {p.times > 1 ? ` · ${t("fittedTimes", { count: p.times })}` : ""}
@@ -131,7 +132,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
             <li key={job.id} className="grid grid-cols-1 gap-2 rounded-md border bg-card p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="num text-sm text-muted-foreground">
-                  {formatEthiopianDate(job.openedAt.slice(0, 10), locale)} · {tJobs("jobNo", { no: job.jobNo })}
+                  {formatEthiopianDate(addisDay(job.openedAt), locale)} · {tJobs("jobNo", { no: job.jobNo })}
                 </span>
                 <StatusTag status={job.status} />
               </div>

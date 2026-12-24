@@ -24,8 +24,8 @@ export function proformaNumber(ethDay: { year: number; month: number; day: numbe
   return `P-${two(ethDay.year)}${two(ethDay.month)}${two(ethDay.day)}-${nth}`;
 }
 
-export function newProforma(input: { source?: string; number: string; lang: EthLang; about?: string; lines?: ProformaLine[]; tin?: string; note?: string; vat?: VatWay }): Proforma {
-  return { source: input.source ?? "", number: input.number, customer: "", about: input.about ?? "", lines: input.lines?.length ? input.lines : [emptyLine()], vat: input.vat ?? "none", validDays: 15, tin: input.tin ?? "", note: input.note ?? "", lang: input.lang };
+export function newProforma(input: { source?: string; customer?: string; number: string; lang: EthLang; about?: string; lines?: ProformaLine[]; tin?: string; note?: string; vat?: VatWay }): Proforma {
+  return { source: input.source ?? "", number: input.number, customer: input.customer ?? "", about: input.about ?? "", lines: input.lines?.length ? input.lines : [emptyLine()], vat: input.vat ?? "none", validDays: 15, tin: input.tin ?? "", note: input.note ?? "", lang: input.lang };
 }
 
 /** One of the business's own prices. `find` is what else it can be found by: a name in another language, a code. */

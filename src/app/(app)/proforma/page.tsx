@@ -6,6 +6,7 @@ import { ProformaMaker } from "@/components/galmee/proforma-maker";
 import type { Locale } from "@/i18n/config";
 import { isoToEth } from "@/lib/galmee/eth-calendar";
 import { newProforma, proformaNumber, proformaStrings } from "@/lib/galmee/proforma";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { addisToday } from "@/lib/report-range";
 import { getJob, getJobLines, listCommonLabour, listParts } from "@/server/dal/garage";
 import { getSession } from "@/server/dal/session";
@@ -15,14 +16,15 @@ import { uuidParam } from "@/server/validation";
 export default async function ProformaPage({ searchParams }: { searchParams: Promise<{ job?: string }> }) {
   const { job: asked } = await searchParams;
   if (asked !== undefined && !uuidParam.safeParse(asked).success) notFound();
-  const locale = (await getLocale()) as Locale;
-  const [{ tenant, userId }, job, lines, parts, labour, t, tCustomers] = await Promise.all([
+  const [locale, paper] = await Promise.all([getLocale() as Promise<Locale>, getPaperLocale()]);
+  const [{ tenant, userId }, job, lines, parts, labour, t, tp, tCustomers] = await Promise.all([
     getSession(),
     asked ? getJob(asked) : null,
-    asked ? getJobLines(asked, locale) : null,
-    listParts(locale),
+    asked ? getJobLines(asked, paper) : null,
+    listParts(paper),
     listCommonLabour(),
     getTranslations("job"),
+    getTranslations({ locale: paper, namespace: "job" }),
     getTranslations("customers"),
   ]);
   if (asked && !job) notFound();
@@ -31,8 +33,9 @@ export default async function ProformaPage({ searchParams }: { searchParams: Pro
   const start = newProforma({
     source: job ? `job:${job.id}` : "",
     number: proformaNumber(isoToEth(today), 1),
-    lang: locale,
-    about: job ? [`${t("invoiceVehicle")}: ${job.vehicle.plate}`, job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ") : "",
+    customer: job?.customer.name,
+    lang: paper,
+    about: job ? [`${tp("invoiceVehicle")}: ${job.vehicle.plate}`, job.vehicle.make, job.vehicle.model].filter(Boolean).join(" ") : "",
     lines: lines
       ? [
           ...lines.parts.map((p) => ({ name: p.name, qty: String(p.qty), price: String(p.unitPrice) })),

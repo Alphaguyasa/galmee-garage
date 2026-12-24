@@ -11,7 +11,7 @@ export type BayBookingDTO = {
   startsAt: string;
   endsAt: string;
   note: string | null;
-  job: { id: string; jobNo: number; plate: string } | null;
+  job: { id: string; jobNo: number; plate: string; status: string; customer: string; phone: string | null } | null;
 };
 
 export async function listBays(activeOnly = true): Promise<BayDTO[]> {
@@ -23,10 +23,10 @@ export async function listBays(activeOnly = true): Promise<BayDTO[]> {
   return data;
 }
 
-const BOOKING_COLUMNS = "id, bay_id, starts_at, ends_at, note, gr_job_cards(id, job_no, gr_vehicles(plate))";
+const BOOKING_COLUMNS = "id, bay_id, starts_at, ends_at, note, gr_job_cards(id, job_no, status, customers(name, phone), gr_vehicles(plate))";
 type BookingRow = {
   id: string; bay_id: string; starts_at: string; ends_at: string; note: string | null;
-  gr_job_cards: { id: string; job_no: number; gr_vehicles: { plate: string } | null } | null;
+  gr_job_cards: { id: string; job_no: number; status: string; customers: { name: string; phone: string | null } | null; gr_vehicles: { plate: string } | null } | null;
 };
 const toBooking = (b: BookingRow): BayBookingDTO => ({
   id: b.id,
@@ -34,7 +34,7 @@ const toBooking = (b: BookingRow): BayBookingDTO => ({
   startsAt: b.starts_at,
   endsAt: b.ends_at,
   note: b.note,
-  job: b.gr_job_cards ? { id: b.gr_job_cards.id, jobNo: b.gr_job_cards.job_no, plate: b.gr_job_cards.gr_vehicles?.plate ?? "" } : null,
+  job: b.gr_job_cards ? { id: b.gr_job_cards.id, jobNo: b.gr_job_cards.job_no, plate: b.gr_job_cards.gr_vehicles?.plate ?? "", status: b.gr_job_cards.status, customer: b.gr_job_cards.customers?.name ?? "", phone: b.gr_job_cards.customers?.phone ?? null } : null,
 });
 
 /** Live bookings that touch `day` (Addis Ababa) or the `days` that start there, also those that started the evening before. */
@@ -79,6 +79,13 @@ export async function addBay(name: string): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.from("gr_bays").insert({ name });
   return error ? refused(error) : done;
+}
+
+export async function renameBay(id: string, name: string): Promise<Result> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("gr_bays").update({ name }).eq("id", id).select("id");
+  if (error) return refused(error);
+  return data.length === 1 ? done : { ok: false, error: "not_allowed" };
 }
 
 export async function setBayActive(id: string, active: boolean): Promise<Result> {

@@ -6,7 +6,7 @@ import type { ActionState } from "@/actions/garage";
 import { bookingTimes } from "@/lib/bays";
 import * as bays from "@/server/dal/bays";
 import { getSession, getUserId } from "@/server/dal/session";
-import { bayActiveSchema, baySchema, bookBaySchema, formToObject, uuidParam } from "@/server/validation";
+import { bayActiveSchema, bayRenameSchema, baySchema, bookBaySchema, formToObject, uuidParam } from "@/server/validation";
 
 async function requireLogin() {
   if (!(await getUserId())) redirect("/login");
@@ -31,6 +31,17 @@ export async function addBayAction(_prev: ActionState, formData: FormData): Prom
   const parsed = baySchema.safeParse(formToObject(formData, ["bayName"]));
   if (!parsed.success) return { error: "form" };
   const result = await bays.addBay(parsed.data.bayName);
+  if (!result.ok) return { error: result.error };
+  refresh();
+  return { done: true };
+}
+
+export async function renameBayAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const denied = await requireManager();
+  if (denied) return denied;
+  const parsed = bayRenameSchema.safeParse(formToObject(formData, ["bay", "bayName"]));
+  if (!parsed.success) return { error: "form" };
+  const result = await bays.renameBay(parsed.data.bay, parsed.data.bayName);
   if (!result.ok) return { error: result.error };
   refresh();
   return { done: true };

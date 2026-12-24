@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ReceiptPreview, type ReceiptLine } from "@/components/galmee/receipt-preview";
 import { PaymentReminder } from "@/components/garage/payment-reminder";
+import { PaperLang } from "@/components/garage/paper-lang";
 import { PrintButton } from "@/components/print-button";
-import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { buildInvoiceMessage } from "@/lib/invoice-message";
 import { formatBirr } from "@/lib/money";
@@ -12,6 +12,7 @@ import { agreed } from "@/lib/approvals";
 import { addisDay } from "@/lib/galmee/eth-calendar";
 import { listApprovals } from "@/server/dal/approvals";
 import { getJob, getJobLines } from "@/server/dal/garage";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -23,9 +24,10 @@ import { uuidParam } from "@/server/validation";
 export default async function JobInvoicePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const locale = (await getLocale()) as Locale;
-  const [job, lines, { tenant }, t, ts, approvals, ta] = await Promise.all([
-    getJob(id), getJobLines(id, locale), getSession(), getTranslations("job"), getTranslations("invoiceShare"), listApprovals(id), getTranslations("approvals"),
+  // The paper and its text in the customer's language; what stays on the screen in ours.
+  const locale = await getPaperLocale();
+  const [job, lines, { tenant }, t, ts, approvals, ta, tj, tShare] = await Promise.all([
+    getJob(id), getJobLines(id, locale), getSession(), getTranslations({ locale, namespace: "job" }), getTranslations({ locale, namespace: "invoiceShare" }), listApprovals(id), getTranslations({ locale, namespace: "approvals" }), getTranslations("job"), getTranslations("invoiceShare"),
   ]);
   if (!job) notFound();
 
@@ -49,7 +51,7 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
     amount: "",
   }));
   const section = (label: string, rows: ReceiptLine[]): ReceiptLine[] => (rows.length ? [{ name: label, qty: "", amount: "" }, ...rows] : []);
-  const date = formatEthiopianDate((job.deliveredAt ?? job.readyAt ?? job.openedAt).slice(0, 10), locale);
+  const date = formatEthiopianDate(addisDay(new Date(job.deliveredAt ?? job.readyAt ?? job.openedAt)), locale);
   const totals = [
     { label: t("partsTotal"), amount: birr(job.partsTotal) },
     { label: t("labourTotal"), amount: birr(job.labourTotal) },
@@ -76,6 +78,7 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
 
   return (
     <div className="grid max-w-md gap-4">
+      <PaperLang lang={locale} />
       <ReceiptPreview
         className="receipt-80 mx-0 w-[80mm] print:border-0 print:p-0"
         tenantName={tenant.name}
@@ -85,16 +88,16 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
         totals={totals}
         footer={footer}
       />
-      <PrintButton label={t("printInvoice")} />
+      <PrintButton label={tj("printInvoice")} />
       <section aria-labelledby="invoice-share-title" className="grid gap-2 border-t border-border pt-4 print:hidden">
         <h2 id="invoice-share-title" className="text-base font-semibold">
-          {ts("title")}
+          {tShare("title")}
         </h2>
-        <p className="text-sm text-muted-foreground">{ts("hint")}</p>
+        <p className="text-sm text-muted-foreground">{tShare("hint")}</p>
         <PaymentReminder ns="invoiceShare" phone={job.customer.phone} text={message} />
       </section>
       <Link href={`/jobs/${job.id}`} className="flex h-12 items-center justify-center text-sm text-primary print:hidden">
-        {t("backToJob")}
+        {tj("backToJob")}
       </Link>
     </div>
   );

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BarChart3, CalendarClock, CarFront, CreditCard, FileUp, Users, Warehouse } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { addMechanicAction, resetDemoAction, setMechanicActiveAction } from "@/actions/garage";
-import { addBayAction, setBayActiveAction } from "@/actions/bays";
+import { addMechanicAction, resetDemoAction, setMechanicActiveAction, updateMechanicAction } from "@/actions/garage";
+import { addBayAction, setBayActiveAction, renameBayAction } from "@/actions/bays";
 import { ActionForm } from "@/components/garage/action-form";
 import { buttonVariants } from "@/components/ui/button";
 import { subscriptionStrings } from "@/lib/galmee/billing-payments";
@@ -74,7 +74,8 @@ export default async function SettingsPage() {
         ) : (
           <ul>
             {mechanics.map((m) => (
-              <li key={m.id} className="flex items-center justify-between gap-3 border-b py-2">
+              <li key={m.id} className="border-b py-2">
+                <div className="flex items-center justify-between gap-3">
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{m.name}</span>
                   <span className="num text-sm text-muted-foreground">{m.active ? m.phone : t("inactive")}</span>
@@ -83,6 +84,24 @@ export default async function SettingsPage() {
                   <input type="hidden" name="mechanic" value={m.id} />
                   <input type="hidden" name="active" value={m.active ? "false" : "true"} />
                 </ActionForm>
+                </div>
+                <details>
+                  <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold underline underline-offset-4">
+                    {t("change")}
+                    <span className="sr-only"> ({m.name})</span>
+                  </summary>
+                  <ActionForm key={`${m.name}|${m.phone}`} action={updateMechanicAction} submitLabel={t("save")} doneLabel={t("saved")} variant="outline">
+                    <input type="hidden" name="mechanic" value={m.id} />
+                    <div className="grid gap-2">
+                      <Label htmlFor={`name-${m.id}`}>{t("name")}</Label>
+                      <Input id={`name-${m.id}`} name="name" required maxLength={120} autoComplete="off" defaultValue={m.name} />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor={`phone-${m.id}`}>{t("phone")}</Label>
+                      <Input id={`phone-${m.id}`} name="phone" type="tel" inputMode="tel" autoComplete="off" maxLength={16} defaultValue={m.phone ?? ""} />
+                    </div>
+                  </ActionForm>
+                </details>
               </li>
             ))}
           </ul>
@@ -105,7 +124,8 @@ export default async function SettingsPage() {
           <>
             <ul>
               {bays.map((b) => (
-                <li key={b.id} className="flex items-center justify-between gap-3 border-b py-2">
+                <li key={b.id} className="border-b py-2">
+                  <div className="flex items-center justify-between gap-3">
                   <span className="min-w-0">
                     <span className="block font-medium break-words">{b.name}</span>
                     {b.active ? null : <span className="text-sm text-muted-foreground">{tBays("off")}</span>}
@@ -114,6 +134,20 @@ export default async function SettingsPage() {
                     <input type="hidden" name="bay" value={b.id} />
                     <input type="hidden" name="active" value={b.active ? "false" : "true"} />
                   </ActionForm>
+                  </div>
+                  <details>
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold underline underline-offset-4">
+                      {t("change")}
+                      <span className="sr-only"> ({b.name})</span>
+                    </summary>
+                    <ActionForm key={b.name} action={renameBayAction} submitLabel={t("save")} doneLabel={t("saved")} variant="outline">
+                      <input type="hidden" name="bay" value={b.id} />
+                      <div className="grid gap-2">
+                        <Label htmlFor={`bay-${b.id}`}>{tBays("name")}</Label>
+                        <Input id={`bay-${b.id}`} name="bayName" required maxLength={40} autoComplete="off" defaultValue={b.name} />
+                      </div>
+                    </ActionForm>
+                  </details>
                 </li>
               ))}
             </ul>
