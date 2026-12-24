@@ -31,7 +31,7 @@ function guarded(run: (range: { from: string; to: string }, limit: number) => Pr
  * Supabase with the user's session (RLS keeps them to this garage); offline, the last loaded
  * copy shows with a "saved copy" badge.
  */
-export function JobReportsView({ lang, today }: { lang: string; today: string }) {
+export function JobReportsView({ lang, today, business }: { lang: string; today: string; business: string }) {
   const tj = useTranslations("job");
   const tm = useTranslations("margin");
   const fetcher = useMemo(() => {
@@ -112,6 +112,7 @@ export function JobReportsView({ lang, today }: { lang: string; today: string })
 
   return (
     <ReportScreen
+      business={business}
       defs={GARAGE_REPORTS}
       lang={lang}
       today={today}

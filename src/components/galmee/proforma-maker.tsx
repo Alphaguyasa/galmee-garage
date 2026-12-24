@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useId, useMemo, useSyncExternalStore } from "react";
+import { useCallback, useId, useMemo, useState, useSyncExternalStore } from "react";
 import { FilePlus2, Plus, Printer, Trash2 } from "lucide-react";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { shareAmount } from "@/lib/galmee/balance-share";
 import { formatEthDay, shiftDay, type EthLang } from "@/lib/galmee/eth-calendar";
-import { countedLines, currentProforma, emptyLine, MAX_LINES, nextProforma, proformaStrings, proformaText, proformaTotals, quantityText, readProforma, VALID_DAYS, VAT_WAYS, type Proforma, type ProformaLine } from "@/lib/galmee/proforma";
+import { countedLines, currentProforma, emptyLine, findPrices, LIST_PRICES, MAX_LINES, nextProforma, proformaStrings, proformaText, proformaTotals, quantityText, readProforma, VALID_DAYS, VAT_WAYS, type KnownPrice, type Proforma, type ProformaLine } from "@/lib/galmee/proforma";
 import { cn } from "@/lib/utils";
 
 const CHANGED = "galmee:proforma";
@@ -18,11 +18,47 @@ const memory = new Map<string, string>();
 const field = "h-12 w-full rounded-md border border-input bg-card px-3 text-base focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
 const chip = (on: boolean) => cn("inline-flex min-h-12 items-center rounded-md border px-3 text-sm", on ? "border-primary bg-primary font-semibold text-primary-foreground" : "bg-card");
 
+/** A long price list is looked up by typing: a wheel of a thousand names is no use on a phone. */
+function PriceSearch({ s, prices, onPick }: { s: ReturnType<typeof proformaStrings>; prices: KnownPrice[]; onPick: (price: KnownPrice) => void }) {
+  const [typed, setTyped] = useState("");
+  const { found, more } = useMemo(() => findPrices(prices, typed), [prices, typed]);
+  return (
+    <div className="grid content-start gap-2 sm:order-first sm:col-span-2">
+      <label className="grid gap-1.5 text-sm font-medium">
+        {s.known}
+        <Input type="search" value={typed} maxLength={80} autoComplete="off" onChange={(e) => setTyped(e.target.value)} />
+      </label>
+      {found.length > 0 ? (
+        <ul className="divide-y rounded-md border bg-card">
+          {found.map((k, i) => (
+            <li key={i}>
+              <button
+                type="button"
+                className="flex min-h-12 w-full items-center justify-between gap-3 px-3 py-2 text-left focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset"
+                onClick={() => {
+                  onPick(k);
+                  setTyped("");
+                }}
+              >
+                <span className="min-w-0 [overflow-wrap:anywhere]">{k.name}</span>
+                <span className="num shrink-0 font-semibold">{shareAmount(k.price)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <p role="status" className="text-sm text-muted-foreground empty:hidden">
+        {typed.trim() && found.length === 0 ? s.noPrice : more > 0 ? s.morePrices(more) : ""}
+      </p>
+    </div>
+  );
+}
+
 /**
  * Fill in a price offer and print it on A4. Everything stays on this phone, kept under `scope`, so a closed page loses
  * nothing. `start` is what an empty page begins with; `prices` are the business's own prices, offered to pick from.
  */
-export function ProformaMaker({ lang, scope, today, business, start, prices = [] }: { lang: string; scope: string; today: string; business: { name: string; logoUrl: string | null; contact?: string | null }; start: Proforma; prices?: { name: string; price: number }[] }) {
+export function ProformaMaker({ lang, scope, today, business, start, prices = [] }: { lang: string; scope: string; today: string; business: { name: string; logoUrl: string | null; contact?: string | null }; start: Proforma; prices?: KnownPrice[] }) {
   const s = proformaStrings(lang);
   const id = useId();
   const storeKey = `galmee_proforma:${scope}`;
@@ -124,7 +160,7 @@ export function ProformaMaker({ lang, scope, today, business, start, prices = []
                 <Plus aria-hidden />
                 {s.add}
               </Button>
-              {prices.length > 0 ? (
+              {prices.length > LIST_PRICES ? <PriceSearch s={s} prices={prices} onPick={(k) => addLine({ name: k.name, qty: "1", price: String(k.price) })} /> : prices.length > 0 ? (
                 <select
                   aria-label={s.known}
                   className={field}

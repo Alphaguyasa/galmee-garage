@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countedLines, currentProforma, newProforma, nextProforma, proformaNumber, proformaStrings, proformaText, proformaTotals, readProforma, VAT_WAYS } from "./proforma";
+import { countedLines, currentProforma, findPrices, newProforma, nextProforma, proformaNumber, proformaStrings, proformaText, proformaTotals, readProforma, VAT_WAYS } from "./proforma";
 
 const line = (name: string, qty: string, price: string) => ({ name, qty, price });
 
@@ -19,6 +19,16 @@ describe("proforma", () => {
       const t = proformaTotals([{ name: "x", qty: 1, price: c / 100, total: c / 100 }], way);
       expect(Math.round((t.net + t.vat) * 100)).toBe(Math.round(t.total * 100));
     }
+  });
+
+  it("finds a price by any part of its names, the ones that begin with it first", () => {
+    const prices = [{ name: "Syrup Paracetamol", price: 60 }, { name: "ፓራሲታሞል 500mg", price: 25, find: "Paracetamol 500mg PCM-1" }, { name: "Paracetamol 100mg", price: 10 }, { name: "Amoxicillin", price: 90 }];
+    expect(findPrices(prices, " PARA ").found.map((p) => p.price)).toEqual([10, 60, 25]);
+    expect(findPrices(prices, "500 para").found.map((p) => p.price)).toEqual([25]);
+    expect(findPrices(prices, "ፓራ").found.map((p) => p.price)).toEqual([25]);
+    expect(findPrices(prices, "para", 2)).toMatchObject({ found: [{ price: 10 }, { price: 60 }], more: 1 });
+    expect(findPrices(prices, "  ")).toEqual({ found: [], more: 0 });
+    expect(findPrices(prices, "xyz").found).toEqual([]);
   });
 
   it("reads back what it kept and nothing else", () => {
