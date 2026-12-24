@@ -168,7 +168,7 @@ export const shopEntrySchema = z.object({
   amount: money,
   day: dayParam,
   due: z.union([z.literal(""), dayParam]).optional().transform((v) => v || undefined),
-  method: z.enum(["cash", "telebirr", "cbe_birr", "bank"]).optional(),
+  method: z.union([z.literal(""), z.enum(["cash", "telebirr", "cbe_birr", "bank"])]).optional().transform((v) => v || undefined),
   note: optionalText(200),
   clientRef: uuid,
 });
