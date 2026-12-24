@@ -1048,7 +1048,11 @@
     "takenBack": "የተመለሰ ክፍያ ({method})",
     "totals": "{count} መኪና፣ ድምር",
     "signGarage": "ለጋራዡ",
-    "signCustomer": "የተቀበለው"
+    "signCustomer": "የተቀበለው",
+    "detail": "ወረቀቱ የሚያሳየው",
+    "detailOff": "ለእያንዳንዱ መኪና አንድ መስመር",
+    "detailOn": "ከእያንዳንዱ መኪና ዕቃና ሥራ ጋር",
+    "discount": "ቅናሽ"
   },
   "phoneReminders": {
     "link": "የሚላኩ መልእክቶች",

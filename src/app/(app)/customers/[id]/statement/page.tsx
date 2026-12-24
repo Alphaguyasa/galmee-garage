@@ -12,13 +12,13 @@ import { formatBirr } from "@/lib/money";
 import { addisToday, currentEthiopianMonth, ethiopianMonthDates, shiftEthiopianMonth } from "@/lib/report-range";
 import { cn } from "@/lib/utils";
 import { getAccount } from "@/server/dal/account";
-import { getCustomerDetail } from "@/server/dal/garage";
+import { getCustomerDetail, listJobLines, type JobLines } from "@/server/dal/garage";
 import { getPaperLocale } from "@/lib/paper-locale";
 import { getSession } from "@/server/dal/session";
 import { dayParam, uuidParam } from "@/server/validation";
 
 /** Statement of account on A4: the paper a company with several cars asks for before it pays the month. */
-export default async function CustomerStatementPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string; to?: string }> }) {
+export default async function CustomerStatementPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string; to?: string; lines?: string }> }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
   if (!uuidParam.safeParse(id).success) notFound();
   const today = addisToday();
@@ -42,8 +42,11 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
     const range = ethiopianMonthDates(shiftEthiopianMonth(currentEthiopianMonth(today), delta), today);
     return range ? [{ delta, ...range }] : [];
   });
-  const href = (f: string, u: string) => {
-    const s = new URLSearchParams({ ...(f ? { from: f } : {}), ...(u ? { to: u } : {}) }).toString();
+  // With the parts and the work under each car it is one bill for all of them.
+  const detailed = query.lines === "1";
+  const jobLines = detailed ? await listJobLines([...new Set(period.lines.filter((l) => l.method === null).map((l) => l.jobId))], paper) : null;
+  const href = (f: string, u: string, all = detailed) => {
+    const s = new URLSearchParams({ ...(f ? { from: f } : {}), ...(u ? { to: u } : {}), ...(all ? { lines: "1" } : {}) }).toString();
     return `/customers/${id}/statement${s ? `?${s}` : ""}`;
   };
   const periodLabel = from || to ? p("period", { from: from ? pEth(from) : p("start"), to: pEth(to || today) }) : p("allTime");
@@ -68,10 +71,18 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
           {tab("", "", t("allTime"))}
         </nav>
         <form className="grid max-w-md gap-3" action={`/customers/${id}/statement`}>
+          {detailed ? <input type="hidden" name="lines" value="1" /> : null}
           <EthDayField key={`f${from}`} name="from" label={t("from")} lang={locale} defaultValue={from} max={today} today={today} required={false} />
           <EthDayField key={`t${to}`} name="to" label={t("to")} lang={locale} defaultValue={to} max={today} today={today} required={false} />
           <Button type="submit" variant="outline" className="justify-self-start bg-card">{t("show")}</Button>
         </form>
+        <nav className="flex flex-wrap gap-2" aria-label={t("detail")}>
+          {[false, true].map((on) => (
+            <Link key={String(on)} href={href(from, to, on)} prefetch={false} replace aria-current={on === detailed ? "true" : undefined} className={cn(buttonVariants({ variant: on === detailed ? "default" : "outline" }), "h-auto min-h-11 whitespace-normal", on !== detailed && "bg-card")}>
+              {t(on ? "detailOn" : "detailOff")}
+            </Link>
+          ))}
+        </nav>
         <PaperLang lang={paper} />
         <div><PrintButton label={t("print")} /></div>
       </div>
@@ -120,6 +131,7 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
                       {l.method === null ? (
                         <>
                           <span className="num font-semibold">{l.plate}</span>{l.car ? ` ${l.car}` : ""} · {pJobs("jobNo", { no: l.jobNo })}
+                          {jobLines ? <JobDetail lines={jobLines.get(l.jobId)} total={l.charged} birr={pBirr} discount={p("discount")} /> : null}
                         </>
                       ) : (
                         <>{p(l.paid < 0 ? "takenBack" : "payment", { method: pMethods.has(l.method) ? pMethods(l.method) : l.method })} · {pJobs("jobNo", { no: l.jobNo })}</>
@@ -151,5 +163,25 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
         </div>
       </section>
     </div>
+  );
+}
+
+/** What was done on one car: every part and every piece of work with its price, and the discount when there was one. */
+function JobDetail({ lines, total, birr, discount }: { lines: JobLines | undefined; total: number; birr: (n: number) => string; discount: string }) {
+  if (!lines) return null;
+  const rows = [
+    ...lines.parts.map((x) => ({ id: x.id, name: x.qty === 1 ? x.name : `${x.name} × ${x.qty}`, amount: x.lineTotal })),
+    ...lines.labour.map((x) => ({ id: x.id, name: x.description, amount: x.amount })),
+  ];
+  const off = (rows.reduce((n, r) => n + Math.round(r.amount * 100), 0) - Math.round(total * 100)) / 100;
+  return (
+    <ul className="mt-1 grid gap-0.5 text-xs">
+      {[...rows, ...(off > 0 ? [{ id: "off", name: discount, amount: -off }] : [])].map((r) => (
+        <li key={r.id} className="flex justify-between gap-3">
+          <span className="min-w-0 break-words">{r.name}</span>
+          <span className="num shrink-0">{birr(r.amount)}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

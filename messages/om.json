@@ -1048,7 +1048,11 @@
     "takenBack": "Kaffaltii deebi'e ({method})",
     "totals": "Konkolaataa {count}, waliigala",
     "signGarage": "Gaaraajiif",
-    "signCustomer": "Kan fudhate"
+    "signCustomer": "Kan fudhate",
+    "detail": "Kan waraqaan agarsiisu",
+    "detailOff": "Konkolaataa tokkoof sarara tokko",
+    "detailOn": "Meeshaa fi hojii konkolaataa hundaa waliin",
+    "discount": "Hir'ina gatii"
   },
   "phoneReminders": {
     "link": "Ergaawwan ergaman",

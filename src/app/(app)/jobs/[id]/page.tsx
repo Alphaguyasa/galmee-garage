@@ -153,6 +153,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
   const notCharged = agreed(approvals).filter((a) => !isOnJob(a, lines));
 
   const today = addisToday();
+  // eslint-disable-next-line react-hooks/purity -- a server component renders once per request; a promise is late from its hour on
   const clockNow = new Date(Date.now() + 3 * 3_600_000).toISOString().slice(11, 16);
   const [{ known: canPromise, promise }, tPromise] = await Promise.all([getPromise(id), getTranslations("promise")]);
   const working = job.status === "open" || job.status === "in_progress" || job.status === "waiting_parts";

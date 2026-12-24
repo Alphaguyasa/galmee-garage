@@ -199,3 +199,4 @@ Not planned for now: vehicle photos, and saved quotes (estimates are on the job 
 ## M-promise: ready when it was promised
 
 - [ ] The day and hour a car was promised for stand on the job card; cars due today or late come first on the yard board, customers who wait get a message, and the page behind the status link says when to expect the car. The screens are ready and appear once the change is in the database
+- [x] The statement of a customer with several cars can carry the parts and the work of each car, as one bill for the month

@@ -1048,7 +1048,11 @@
     "takenBack": "Payment taken back ({method})",
     "totals": "{count, plural, one {# car} other {# cars}}, totals",
     "signGarage": "For the garage",
-    "signCustomer": "Received by"
+    "signCustomer": "Received by",
+    "detail": "What the paper shows",
+    "detailOff": "One line for each car",
+    "detailOn": "With the parts and work of each car",
+    "discount": "Discount"
   },
   "phoneReminders": {
     "link": "Messages to send",
