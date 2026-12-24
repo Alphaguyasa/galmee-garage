@@ -15,6 +15,7 @@ const COLUMNS = "id, job_id, stage, path, note, created_at" as const;
 async function withLinks(rows: readonly PhotoRow[]): Promise<Map<string, JobPhoto>> {
   if (rows.length === 0) return new Map();
   const supabase = await createClient();
+  // read-ok: a photo without a link is listed and says it cannot be shown now.
   const { data: links } = await supabase.storage.from(PHOTO_BUCKET).createSignedUrls(rows.map((r) => r.path), LINK_SECONDS);
   const urls = new Map((links ?? []).map((l) => [l.path, l.signedUrl || null]));
   return new Map(rows.map((r) => [r.id, { id: r.id, stage: r.stage as PhotoStage, note: r.note, createdAt: r.created_at, url: urls.get(r.path) ?? null }]));

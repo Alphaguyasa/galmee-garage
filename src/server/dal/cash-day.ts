@@ -24,6 +24,7 @@ export async function getCashDay(day: string): Promise<{ cash: CashDay; names: M
   if (capped) throw new Error("cash_day_too_many_payments");
   // A payment taken back leaves the drawer on the day it was taken back, from the person who had taken it in.
   const back = (await takenBackBetween(day, day)).filter((b) => !mineOnly || b.userId === userId);
+  // read-ok: only the names beside the figures; a line without one stays right.
   const { data: people } = await supabase.from("profiles").select("user_id, full_name");
   return {
     // Every payment here is for a job or an old job debt; the sheet does not split them.
@@ -59,6 +60,7 @@ export async function listMoney(from: string, to: string): Promise<MoneyRow[] | 
   const jobIds = [...new Set(paid.rows.flatMap((p) => (p.ref_table === "gr_job_cards" && p.ref_id ? [p.ref_id] : [])))];
   const jobs = await readByIds(jobIds, (some, a, b) => supabase.from("gr_job_cards").select("id, job_no, gr_vehicles(plate)").in("id", some).order("id").range(a, b));
   const job = new Map(jobs.map((j) => [j.id, j]));
+  // read-ok: only the names beside the figures; a line without one stays right.
   const names = new Map((people.data ?? []).map((p) => [p.user_id, p.full_name]));
   const who = (id: string | null) => (id && names.get(id)) || null;
   return [

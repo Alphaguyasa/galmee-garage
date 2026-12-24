@@ -55,6 +55,7 @@ export async function listMovements(item: string): Promise<{ rows: MovementDTO[]
       ? []
       : readByIds(lines, (ids, from, to) => supabase.from("gr_job_parts").select("id, gr_job_cards(id, job_no, gr_vehicles(plate))").in("id", ids).order("id").range(from, to)).catch(() => []),
   ]);
+  // read-ok: only the names beside the figures; a line without one stays right.
   const names = new Map((people.data ?? []).map((p) => [p.user_id, p.full_name]));
   const byLine = new Map(jobs.map((l) => [l.id, l.gr_job_cards]));
   return {
