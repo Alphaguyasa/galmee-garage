@@ -57,56 +57,7 @@ export type Database = {
             foreignKeyName: "audit_log_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "audit_log_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "audit_log_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "audit_log_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "audit_log_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "audit_log_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "audit_log_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "audit_log_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -115,20 +66,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "audit_log_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "audit_log_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -181,56 +118,7 @@ export type Database = {
             foreignKeyName: "billing_payments_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "billing_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "billing_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "billing_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "billing_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "billing_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "billing_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "billing_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -239,20 +127,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "billing_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "billing_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -313,56 +187,7 @@ export type Database = {
             foreignKeyName: "bookings_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -371,20 +196,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -416,56 +227,7 @@ export type Database = {
             foreignKeyName: "branches_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "branches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "branches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "branches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "branches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "branches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "branches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "branches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -475,19 +237,75 @@ export type Database = {
             referencedRelation: "tenants"
             referencedColumns: ["id"]
           },
+        ]
+      }
+      cash_moves: {
+        Row: {
+          amount: number
+          business_date: string
+          category: string | null
+          client_ref: string | null
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          id: string
+          kind: string
+          method: Database["public"]["Enums"]["pay_method"]
+          note: string | null
+          tenant_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_date: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          business_date?: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind?: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
           {
-            foreignKeyName: "branches_tenant_id_fkey"
+            foreignKeyName: "cash_moves_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "tr_owner_summary"
+            referencedRelation: "gr_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
-            foreignKeyName: "branches_tenant_id_fkey"
+            foreignKeyName: "cash_moves_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -551,56 +369,7 @@ export type Database = {
             foreignKeyName: "credit_ledger_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "credit_ledger_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "credit_ledger_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "credit_ledger_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "credit_ledger_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "credit_ledger_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "credit_ledger_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "credit_ledger_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -609,20 +378,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "credit_ledger_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "credit_ledger_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -663,56 +418,7 @@ export type Database = {
             foreignKeyName: "customers_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -722,20 +428,6 @@ export type Database = {
             referencedRelation: "tenants"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
         ]
       }
       gr_approvals: {
@@ -744,14 +436,17 @@ export type Database = {
           body: string
           cancelled_at: string | null
           cancelled_by: string | null
+          chat_id: string | null
           client_ref: string | null
           created_at: string
           created_by: string | null
           created_by_name: string | null
           decided_at: string | null
+          expires_at: string | null
           id: string
           job_id: string
           labour_id: string | null
+          lang: string | null
           mode: string
           note: string | null
           part_id: string | null
@@ -764,14 +459,17 @@ export type Database = {
           body: string
           cancelled_at?: string | null
           cancelled_by?: string | null
+          chat_id?: string | null
           client_ref?: string | null
           created_at?: string
           created_by?: string | null
           created_by_name?: string | null
           decided_at?: string | null
+          expires_at?: string | null
           id?: string
           job_id: string
           labour_id?: string | null
+          lang?: string | null
           mode?: string
           note?: string | null
           part_id?: string | null
@@ -783,14 +481,17 @@ export type Database = {
           body?: string
           cancelled_at?: string | null
           cancelled_by?: string | null
+          chat_id?: string | null
           client_ref?: string | null
           created_at?: string
           created_by?: string | null
           created_by_name?: string | null
           decided_at?: string | null
+          expires_at?: string | null
           id?: string
           job_id?: string
           labour_id?: string | null
+          lang?: string | null
           mode?: string
           note?: string | null
           part_id?: string | null
@@ -816,56 +517,7 @@ export type Database = {
             foreignKeyName: "gr_approvals_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_approvals_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_approvals_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_approvals_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_approvals_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_approvals_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_approvals_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_approvals_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -874,20 +526,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_approvals_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_approvals_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_approvals_tenant_id_job_id_fkey"
@@ -951,56 +589,7 @@ export type Database = {
             foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -1009,20 +598,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bay_bookings_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_bay_bookings_tenant_id_job_id_fkey"
@@ -1061,56 +636,7 @@ export type Database = {
             foreignKeyName: "gr_bays_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bays_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bays_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bays_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bays_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bays_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bays_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bays_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -1119,20 +645,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_bays_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_bays_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -1145,6 +657,10 @@ export type Database = {
           customer_id: string
           debt_posted: number
           delivered_at: string | null
+          discount: number
+          discount_at: string | null
+          discount_by: string | null
+          discount_reason: string | null
           id: string
           job_no: number
           labour_total: number
@@ -1169,6 +685,10 @@ export type Database = {
           customer_id: string
           debt_posted?: number
           delivered_at?: string | null
+          discount?: number
+          discount_at?: string | null
+          discount_by?: string | null
+          discount_reason?: string | null
           id?: string
           job_no: number
           labour_total?: number
@@ -1192,6 +712,10 @@ export type Database = {
           customer_id?: string
           debt_posted?: number
           delivered_at?: string | null
+          discount?: number
+          discount_at?: string | null
+          discount_by?: string | null
+          discount_reason?: string | null
           id?: string
           job_no?: number
           labour_total?: number
@@ -1226,56 +750,7 @@ export type Database = {
             foreignKeyName: "gr_job_cards_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_cards_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_cards_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_cards_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_cards_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_cards_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_cards_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_cards_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -1284,20 +759,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_job_cards_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_cards_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_job_cards_tenant_id_mechanic_id_fkey"
@@ -1361,56 +822,7 @@ export type Database = {
             foreignKeyName: "gr_job_labour_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_labour_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_labour_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_labour_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_labour_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_labour_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_labour_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_labour_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -1419,20 +831,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_job_labour_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_labour_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_job_labour_tenant_id_job_id_fkey"
@@ -1519,34 +917,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "gr_job_parts_item_id_fkey"
-            columns: ["item_id"]
-            isOneToOne: false
-            referencedRelation: "ph_item_expiry"
-            referencedColumns: ["item_id"]
-          },
-          {
-            foreignKeyName: "gr_job_parts_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_parts_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_parts_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
             foreignKeyName: "gr_job_parts_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
@@ -1557,50 +927,8 @@ export type Database = {
             foreignKeyName: "gr_job_parts_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_parts_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_parts_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_parts_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_parts_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_job_parts_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_parts_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_job_parts_tenant_id_job_id_fkey"
@@ -1621,6 +949,8 @@ export type Database = {
           job_id: string
           method: Database["public"]["Enums"]["pay_method"]
           payment_id: string
+          reason: string | null
+          reverses_id: string | null
           tenant_id: string
         }
         ComputedFields: never
@@ -1633,6 +963,8 @@ export type Database = {
           job_id: string
           method: Database["public"]["Enums"]["pay_method"]
           payment_id: string
+          reason?: string | null
+          reverses_id?: string | null
           tenant_id?: string
         }
         Update: {
@@ -1644,6 +976,8 @@ export type Database = {
           job_id?: string
           method?: Database["public"]["Enums"]["pay_method"]
           payment_id?: string
+          reason?: string | null
+          reverses_id?: string | null
           tenant_id?: string
         }
         Relationships: [
@@ -1655,25 +989,11 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "gr_job_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
+            foreignKeyName: "gr_job_payments_reverses_id_fkey"
+            columns: ["reverses_id"]
+            isOneToOne: true
+            referencedRelation: "gr_job_payments"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "gr_job_payments_tenant_id_fkey"
@@ -1686,50 +1006,8 @@ export type Database = {
             foreignKeyName: "gr_job_payments_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_job_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_job_payments_tenant_id_job_id_fkey"
@@ -1783,56 +1061,7 @@ export type Database = {
             foreignKeyName: "gr_job_photos_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_photos_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_photos_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_photos_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_photos_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_photos_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_photos_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_photos_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -1841,20 +1070,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_job_photos_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_job_photos_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_job_photos_tenant_id_job_id_fkey"
@@ -1896,56 +1111,7 @@ export type Database = {
             foreignKeyName: "gr_mechanics_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_mechanics_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_mechanics_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_mechanics_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_mechanics_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_mechanics_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_mechanics_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_mechanics_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -1954,20 +1120,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_mechanics_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_mechanics_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -2011,56 +1163,7 @@ export type Database = {
             foreignKeyName: "gr_service_plans_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -2069,20 +1172,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_service_plans_tenant_id_vehicle_id_fkey"
@@ -2139,56 +1228,7 @@ export type Database = {
             foreignKeyName: "gr_status_links_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_status_links_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_status_links_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_status_links_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_status_links_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_status_links_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_status_links_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_status_links_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -2197,20 +1237,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_status_links_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_status_links_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_status_links_tenant_id_job_id_fkey"
@@ -2281,56 +1307,7 @@ export type Database = {
             foreignKeyName: "gr_vehicles_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_vehicles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_vehicles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_vehicles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_vehicles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_vehicles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_vehicles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_vehicles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -2339,20 +1316,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_vehicles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_vehicles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -2411,56 +1374,7 @@ export type Database = {
             foreignKeyName: "items_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -2470,26 +1384,13 @@ export type Database = {
             referencedRelation: "tenants"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
         ]
       }
       notifications: {
         Row: {
           attempts: number
           body: string
+          buttons: Json | null
           channel: string
           claimed_until: string | null
           class: string
@@ -2510,6 +1411,7 @@ export type Database = {
         Insert: {
           attempts?: number
           body: string
+          buttons?: Json | null
           channel: string
           claimed_until?: string | null
           class?: string
@@ -2529,6 +1431,7 @@ export type Database = {
         Update: {
           attempts?: number
           body?: string
+          buttons?: Json | null
           channel?: string
           claimed_until?: string | null
           class?: string
@@ -2557,56 +1460,7 @@ export type Database = {
             foreignKeyName: "notifications_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "notifications_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "notifications_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "notifications_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "notifications_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "notifications_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "notifications_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "notifications_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -2615,20 +1469,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "notifications_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "notifications_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -2692,56 +1532,7 @@ export type Database = {
             foreignKeyName: "payments_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -2750,20 +1541,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "payments_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -2804,56 +1581,7 @@ export type Database = {
             foreignKeyName: "profiles_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "profiles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "profiles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "profiles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "profiles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "profiles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "profiles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "profiles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -2862,20 +1590,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "profiles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "profiles_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -2921,39 +1635,11 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "sale_lines_item_id_fkey"
-            columns: ["item_id"]
-            isOneToOne: false
-            referencedRelation: "ph_item_expiry"
-            referencedColumns: ["item_id"]
-          },
-          {
             foreignKeyName: "sale_lines_sale_id_fkey"
             columns: ["sale_id"]
             isOneToOne: false
             referencedRelation: "sales"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "sale_lines_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sale_lines_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sale_lines_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "sale_lines_tenant_id_fkey"
@@ -2966,50 +1652,8 @@ export type Database = {
             foreignKeyName: "sale_lines_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sale_lines_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sale_lines_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sale_lines_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sale_lines_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "sale_lines_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sale_lines_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -3067,56 +1711,7 @@ export type Database = {
             foreignKeyName: "sales_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sales_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sales_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sales_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sales_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sales_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sales_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sales_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -3125,20 +1720,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "sales_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "sales_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -3190,34 +1771,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "stock_batches_item_id_fkey"
-            columns: ["item_id"]
-            isOneToOne: false
-            referencedRelation: "ph_item_expiry"
-            referencedColumns: ["item_id"]
-          },
-          {
-            foreignKeyName: "stock_batches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_batches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_batches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
             foreignKeyName: "stock_batches_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
@@ -3228,50 +1781,8 @@ export type Database = {
             foreignKeyName: "stock_batches_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_batches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_batches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_batches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_batches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "stock_batches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_batches_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -3339,34 +1850,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "stock_movements_item_id_fkey"
-            columns: ["item_id"]
-            isOneToOne: false
-            referencedRelation: "ph_item_expiry"
-            referencedColumns: ["item_id"]
-          },
-          {
-            foreignKeyName: "stock_movements_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_movements_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_movements_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
             foreignKeyName: "stock_movements_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
@@ -3377,50 +1860,8 @@ export type Database = {
             foreignKeyName: "stock_movements_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_movements_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_movements_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_movements_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_movements_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "stock_movements_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "stock_movements_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -3470,56 +1911,7 @@ export type Database = {
             foreignKeyName: "subscriptions_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: true
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "subscriptions_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: true
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "subscriptions_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: true
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "subscriptions_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: true
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "subscriptions_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: true
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "subscriptions_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: true
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "subscriptions_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: true
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "subscriptions_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: true
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -3528,20 +1920,6 @@ export type Database = {
             isOneToOne: true
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "subscriptions_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: true
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "subscriptions_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: true
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -3600,56 +1978,7 @@ export type Database = {
             foreignKeyName: "customers_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -3658,20 +1987,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "customers_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -3715,56 +2030,7 @@ export type Database = {
             foreignKeyName: "gr_service_plans_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -3773,20 +2039,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "gr_service_plans_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
           {
             foreignKeyName: "gr_service_plans_tenant_id_vehicle_id_fkey"
@@ -3828,56 +2080,7 @@ export type Database = {
             foreignKeyName: "items_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
-            referencedRelation: "cf_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "cl_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "dr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
             referencedRelation: "gr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ht_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "ph_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "rn_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "sc_owner_summary"
             referencedColumns: ["tenant_id"]
           },
           {
@@ -3886,20 +2089,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tr_owner_summary"
-            referencedColumns: ["tenant_id"]
-          },
-          {
-            foreignKeyName: "items_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "wh_owner_summary"
-            referencedColumns: ["tenant_id"]
           },
         ]
       }
@@ -3926,6 +2115,33 @@ export type Database = {
       billing_submit_payment: {
         Args: { p_amount: number; p_months: number; p_reference: string }
         Returns: string
+      }
+      cash_move_record: {
+        Args: {
+          p_amount: number
+          p_category?: string
+          p_client_ref?: string
+          p_day?: string
+          p_kind: string
+          p_method?: Database["public"]["Enums"]["pay_method"]
+          p_note?: string
+        }
+        Returns: string
+      }
+      cash_move_void: {
+        Args: { p_move: string; p_reason: string }
+        Returns: undefined
+      }
+      cash_moves_by_day: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          cash_in: number
+          cash_out: number
+          day: string
+          expenses: number
+          taken_by_owner: number
+          to_bank: number
+        }[]
       }
       create_tenant: {
         Args: {
@@ -3978,6 +2194,16 @@ export type Database = {
       }
       gr_cancel_approval: { Args: { p_approval: string }; Returns: undefined }
       gr_cancel_bay_booking: { Args: { p_id: string }; Returns: undefined }
+      gr_customer_linked: { Args: { p_job: string }; Returns: boolean }
+      gr_daily_corrections: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          cancelled: number
+          cancelled_count: number
+          day: string
+          discounts: number
+        }[]
+      }
       gr_daily_report: {
         Args: { p_from: string; p_to: string }
         Returns: {
@@ -3987,6 +2213,10 @@ export type Database = {
           labour: number
           parts: number
         }[]
+      }
+      gr_decide_approval: {
+        Args: { p_approval: string; p_chat: string; p_yes: boolean }
+        Returns: Json
       }
       gr_delete_job_photo: { Args: { p_photo: string }; Returns: string }
       gr_demo_reset: { Args: Record<PropertyKey, never>; Returns: number }
@@ -4053,8 +2283,25 @@ export type Database = {
         Returns: string
       }
       gr_queue_service_reminders: { Args: { p_days?: number }; Returns: number }
+      gr_request_approval: {
+        Args: {
+          p_amount: number
+          p_body: string
+          p_client_ref?: string
+          p_job: string
+        }
+        Returns: string
+      }
       gr_reverse_labour: { Args: { p_labour: string }; Returns: undefined }
       gr_reverse_part: { Args: { p_part: string }; Returns: undefined }
+      gr_reverse_payment: {
+        Args: { p_payment: string; p_reason: string }
+        Returns: string
+      }
+      gr_set_discount: {
+        Args: { p_amount: number; p_job: string; p_reason?: string }
+        Returns: undefined
+      }
       gr_set_part_cost: {
         Args: { p_cost: number; p_part: string }
         Returns: undefined

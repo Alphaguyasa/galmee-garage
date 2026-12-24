@@ -182,3 +182,9 @@ Not planned for now: vehicle photos, and saved quotes (estimates are on the job 
 ## M-shelf: the parts store in order
 
 - [x] Count the whole shelf on the phone: part after part without showing what the book says, kept for three days; at the end the differences with what is missing in birr, saved together, and a part that went onto a job meanwhile is asked for again
+
+## M-drawer: money that leaves the drawer without a sale
+
+- [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
+- [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
+- [x] In the Excel export
