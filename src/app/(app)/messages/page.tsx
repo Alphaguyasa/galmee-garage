@@ -11,12 +11,14 @@ import { clock, minutesOn } from "@/lib/bays";
 import { dayStartUtc, shiftDay } from "@/lib/galmee/eth-calendar";
 import { formatBirr } from "@/lib/money";
 import { getPaperLocale } from "@/lib/paper-locale";
+import { duePromises } from "@/lib/promises";
 import { owedByCustomer } from "@/lib/owed-by-customer";
 import { platesLine } from "@/lib/payment-reminder";
 import { addisToday } from "@/lib/report-range";
 import { serviceState } from "@/lib/service-plan";
 import { listBayBookings } from "@/server/dal/bays";
 import { listOpenJobs, listServicePlans, listUnpaidJobs } from "@/server/dal/garage";
+import { listPromises } from "@/server/dal/promises";
 import { getSession } from "@/server/dal/session";
 
 /** Everybody the garage should write to today, one tap each from its own phone: cars that are ready, unpaid work, service due. */
@@ -26,11 +28,12 @@ export default async function MessagesPage() {
   // What is sent is in the customer's language, the list itself in ours.
   const paper = await getPaperLocale();
   const tomorrow = shiftDay(today, 1);
-  const [open, unpaid, plans, booked, t, say, tReady, tRemind, locale] = await Promise.all([
+  const [open, unpaid, plans, booked, promises, t, say, tReady, tRemind, locale] = await Promise.all([
     listOpenJobs(),
     listUnpaidJobs(),
     listServicePlans(),
     listBayBookings(tomorrow),
+    listPromises(shiftDay(today, -90)),
     getTranslations("phoneReminders"),
     getTranslations({ locale: paper, namespace: "phoneReminders" }),
     getTranslations({ locale: paper, namespace: "readyMessage" }),
@@ -54,6 +57,17 @@ export default async function MessagesPage() {
           phone: j.customer.phone,
           text: tReady(j.balance > 0 ? "text" : "textPaid", { garage: tenant.name, name: j.customer.name, plate: j.vehicle.plate, amount: formatBirr(j.balance, paper) }),
         })),
+    },
+    {
+      title: t("notReady"),
+      // Whose day has come or passed and who is still waiting: better told than left to call.
+      rows: duePromises(open, promises, today).map(({ job: j, promise }) => ({
+        key: `promise:${j.id}:${promise.on}:${today}`,
+        name: j.customer.name,
+        detail: `${j.vehicle.plate} · ${t("promisedFor", { date: formatEthiopianDate(promise.on, locale, { withEra: false }) })}`,
+        phone: j.customer.phone,
+        text: say("notReadyText", { garage: tenant.name, name: j.customer.name, plate: j.vehicle.plate }),
+      })),
     },
     {
       title: t("booked", { date: day(dayStartUtc(tomorrow)) }),

@@ -115,7 +115,8 @@
     "discount_too_big": "The discount is more than what is still to pay.",
     "reason_required": "Write why, in a few words.",
     "payment_not_found": "Payment not found.",
-    "bad_payment": "This line cannot be taken back."
+    "bad_payment": "This line cannot be taken back.",
+    "bad_date": "This day cannot be used. Pick another one."
   },
   "status": {
     "open": "Waiting",
@@ -506,7 +507,8 @@
     "call": "Call the garage: {phone}",
     "footer": "Open or refresh this page any time for the latest news.",
     "goneTitle": "This link is no longer active",
-    "goneBody": "The garage switched it off, or the car was handed over more than 14 days ago. Call the garage for news."
+    "goneBody": "The garage switched it off, or the car was handed over more than 14 days ago. Call the garage for news.",
+    "promised": "Expected to be ready on {date} {time}"
   },
   "offlineQueue": {
     "queuedPayment": "Job payment · {amount}",
@@ -1060,7 +1062,10 @@
     "service": "Service is due",
     "serviceText": "{garage}: Hello {name}, your car {plate} is due for its service. Please come in or call us for a time. Thank you.",
     "booked": "On a lift on {date}",
-    "bookedText": "{garage}: Hello {name}, we expect your car {plate} on {date} at {time}. If you cannot come, please tell us today."
+    "bookedText": "{garage}: Hello {name}, we expect your car {plate} on {date} at {time}. If you cannot come, please tell us today.",
+    "notReady": "Promised, but not ready yet",
+    "promisedFor": "promised for {date}",
+    "notReadyText": "{garage}: Hello {name}, your car {plate} is not ready yet. We are sorry for the delay and will call you as soon as it is done."
   },
   "received": {
     "title": "Car received · job {no}",
@@ -1109,5 +1114,17 @@
     "someChanged": "Saved: {count}. The rest went onto a job or was received meanwhile; count those again.",
     "errorSave": "Saved: {count}. The rest could not be saved. Check your connection and save again.",
     "onShelf": "Pieces on the shelf"
+  },
+  "promise": {
+    "title": "When the car is promised for",
+    "for": "Promised for {date} {time}",
+    "wasFor": "Was promised for {date} {time}",
+    "set": "Write down when the car will be ready",
+    "change": "Another day",
+    "day": "Ready on",
+    "time": "At what time (may stay empty)",
+    "save": "Save",
+    "due": "Promised for today or earlier ({count})",
+    "today": "today"
   }
 }

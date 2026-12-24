@@ -153,6 +153,12 @@ export const mechanicSchema = z.object({
 export const mechanicUpdateSchema = mechanicSchema.extend({ mechanic: uuid });
 export const mechanicIdSchema = z.object({ mechanic: uuid, active: z.enum(["true", "false"]) });
 
+/** Empty day: no promise any more. Empty hour: some time that day. */
+export const promiseSchema = z.object({
+  job: uuid,
+  readyOn: z.union([z.literal(""), dayParam]).transform((v) => v || null),
+  readyTime: z.union([z.literal(""), z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)]).transform((v) => v || null),
+});
 export const baySchema = z.object({ bayName: z.string().trim().min(1).max(40) });
 export const bayRenameSchema = z.object({ bay: uuid, bayName: z.string().trim().min(1).max(40) });
 export const bayActiveSchema = z.object({ bay: uuid, active: z.enum(["true", "false"]) });

@@ -7,6 +7,7 @@ import { StatusTag } from "@/components/garage/job-row";
 import { Plate } from "@/components/garage/plate";
 import { buttonVariants } from "@/components/ui/button";
 import { isLocale, locales, type Locale } from "@/i18n/config";
+import { saidTime } from "@/lib/galmee/phone-messages";
 import { LANG_NAMES } from "@/lib/paper-lang";
 import { addisDay } from "@/lib/service-sticker";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
@@ -70,6 +71,12 @@ export default async function StatusPage({ params, searchParams }: { params: Pro
           {t("broughtIn", { date: formatEthiopianDate(addisDay(job.openedAt), locale) })}
         </p>
       </section>
+
+      {job.promised ? (
+        <p className="num rounded-md border bg-card p-4 font-semibold">
+          {t("promised", { date: formatEthiopianDate(job.promised.on, locale, { withEra: false }), time: job.promised.time ? saidTime(job.promised.time, locale) : "" })}
+        </p>
+      ) : null}
 
       {steps ? (
         <ol className="grid gap-0" aria-label={t("progress")}>

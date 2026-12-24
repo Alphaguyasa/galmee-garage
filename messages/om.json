@@ -115,7 +115,8 @@
     "discount_too_big": "Hir'inni kan kaffalamuuf hafe caala.",
     "reason_required": "Sababa isaa gabaabsii barreessi.",
     "payment_not_found": "Kaffaltiin hin argamne.",
-    "bad_payment": "Sararri kun haqamuu hin danda'u."
+    "bad_payment": "Sararri kun haqamuu hin danda'u.",
+    "bad_date": "Guyyaa kana fayyadamuun hin danda'amu. Kan biraa filadhaa."
   },
   "status": {
     "open": "Eegaa jira",
@@ -506,7 +507,8 @@
     "call": "Garaajii bilbilaa: {phone}",
     "footer": "Odeeffannoo haaraaf yeroo kamiyyuu fuula kana banaa ykn haaromsaa.",
     "goneTitle": "Liinkiin kun hin hojjetu",
-    "goneBody": "Garaajiin dhaamseera, ykn konkolaataan erga kennamee guyyaa 14 ol ta'eera. Odeeffannoof garaajii bilbilaa."
+    "goneBody": "Garaajiin dhaamseera, ykn konkolaataan erga kennamee guyyaa 14 ol ta'eera. Odeeffannoof garaajii bilbilaa.",
+    "promised": "{date} {time} ni xumurama jedhamee eegama"
   },
   "offlineQueue": {
     "queuedPayment": "Kaffaltii hojii · {amount}",
@@ -1060,7 +1062,10 @@
     "service": "Kan yeroon tajaajilaa isaanii ga'e",
     "serviceText": "{garage}: Akkam {name}, yeroon tajaajila (service) konkolaataa keessan {plate} ga'eera. Maaloo dhufaa ykn beellamaaf nuuf bilbilaa. Galatoomaa.",
     "booked": "Kan {date} liiftiin qabameef",
-    "bookedText": "{garage}: Akkam {name}, konkolaataa keessan {plate} guyyaa {date} sa'aatii {time} eegna. Yoo dhufuu hin dandeenye maaloo har'a nutti himaa."
+    "bookedText": "{garage}: Akkam {name}, konkolaataa keessan {plate} guyyaa {date} sa'aatii {time} eegna. Yoo dhufuu hin dandeenye maaloo har'a nutti himaa.",
+    "notReady": "Kan beellamaman, garuu hin xumuramne",
+    "promisedFor": "{date} beellamame",
+    "notReadyText": "{garage}: Akkam {name}, konkolaataan keessan {plate} hanga ammaa hin xumuramne. Tursiisuu keenyaaf dhiifama; akkuma xumurameen isiniif bilbilla."
   },
   "received": {
     "title": "Konkolaataa fuudhame · hojii {no}",
@@ -1109,5 +1114,17 @@
     "someChanged": "Kan galmaa'e: {count}. Kan hafan gidduutti hojiif ba'an yookaan galan; isaan irra deebi'ii lakkaa'i.",
     "errorSave": "Kan galmaa'e: {count}. Kan hafan galmeessuun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii galmeessi.",
     "onShelf": "Baay'ina kuusaa keessa jiru"
+  },
+  "promise": {
+    "title": "Yeroo konkolaataan beellamame",
+    "for": "{date} {time} beellamameera",
+    "wasFor": "{date} {time} beellamamee ture",
+    "set": "Konkolaataan yoom akka xumuramu galmeessi",
+    "change": "Guyyaa biraa",
+    "day": "Guyyaa xumuramu",
+    "time": "Sa'aatii meeqatti (duwwaa hafuu danda'a)",
+    "save": "Olkaa'i",
+    "due": "Kan har'aaf ykn dura beellamaman ({count})",
+    "today": "har'a"
   }
 }

@@ -3,7 +3,9 @@ import { garageErrorKey } from "@/lib/garage-errors";
 import { isStatusToken } from "@/lib/status-link";
 import { createAnonClient } from "@/lib/supabase/anon";
 import { createClient } from "@/lib/supabase/server";
+import type { Promised } from "@/lib/promises";
 import type { JobStatus } from "@/server/validation";
+import { publicPromise } from "@/server/dal/promises";
 import type { Result } from "@/server/dal/garage";
 
 /** The live courtesy link of a job, if one is switched on. */
@@ -54,6 +56,7 @@ export type PublicJobStatus = {
   deliveredAt: string | null;
   total: number;
   balance: number;
+  promised: Promised | null;
 };
 
 /**
@@ -77,7 +80,9 @@ export async function getPublicJobStatus(token: string): Promise<PublicJobStatus
     .maybeSingle();
   if (jobError) throw jobError;
   if (!job) return null;
+  const working = ["open", "in_progress", "waiting_parts"].includes(job.status);
   return {
+    promised: working ? await publicPromise(supabase, job.id) : null,
     garageName: link.garage_name,
     garagePhone: link.garage_phone,
     plate: link.plate,

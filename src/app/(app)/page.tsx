@@ -17,10 +17,14 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { plateKey } from "@/lib/plate";
 import { addisToday } from "@/lib/report-range";
+import { shiftDay } from "@/lib/galmee/eth-calendar";
+import { saidTime } from "@/lib/galmee/phone-messages";
+import { duePromises } from "@/lib/promises";
 import { todaySummary } from "@/lib/today-summary";
 import { STALE_AFTER_DAYS, buildYardBoard } from "@/lib/yard-board";
 import { cn } from "@/lib/utils";
 import { dailyReport, getJobByNo, listOpenJobs, searchVehicles } from "@/server/dal/garage";
+import { listPromises } from "@/server/dal/promises";
 import { getSession } from "@/server/dal/session";
 import { plateParam } from "@/server/validation";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
@@ -44,11 +48,14 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
   // Money figures are for the owner and manager only; a failed report leaves the section out, never the page.
   const showToday = profile.role !== "staff";
   const today = addisToday();
-  const [days, tToday, locale] = await Promise.all([
+  const [promises, tPromise, days, tToday, locale] = await Promise.all([
+    listPromises(shiftDay(today, -90)),
+    getTranslations("promise"),
     showToday ? dailyReport(today, today).catch(() => null) : Promise.resolve(null),
     getTranslations("today"),
     getLocale() as Promise<Locale>,
   ]);
+  const due = duePromises(jobs, promises, today);
   const summary = days ? todaySummary(days, jobs) : null;
 
   return (
@@ -129,6 +136,31 @@ export default async function PlatePage({ searchParams }: { searchParams: Promis
                 <Hourglass className="mt-0.5 size-4 shrink-0" aria-hidden />
                 {t("staleYard", { count: board.stale, days: STALE_AFTER_DAYS })}
               </p>
+            ) : null}
+            {due.length > 0 ? (
+              <section className="grid min-w-0 grid-cols-1 gap-1" aria-labelledby="promised-title">
+                <h3 id="promised-title" className="text-base font-semibold">{tPromise("due", { count: due.length })}</h3>
+                <ListSheet>
+                  {due.map(({ job, promise }) => (
+                    <ListRow
+                      key={job.id}
+                      href={`/jobs/${job.id}`}
+                      title={<Plate plate={job.vehicle.plate} />}
+                      sub={
+                        <>
+                          <span className="break-words text-foreground">{job.complaint}</span>
+                          <span className="break-words">{job.customer.name} · {tStatus(job.status)}</span>
+                        </>
+                      }
+                      right={
+                        <span className={cn("num text-right text-sm font-semibold", promise.on < today && "text-urgent")}>
+                          {promise.on < today ? formatEthiopianDate(promise.on, locale, { withEra: false }) : promise.time ? saidTime(promise.time, locale) : tPromise("today")}
+                        </span>
+                      }
+                    />
+                  ))}
+                </ListSheet>
+              </section>
             ) : null}
             {board.groups.map((g) => (
               <section key={g.status} id={`yard-${g.status}`} className="grid min-w-0 scroll-mt-20 grid-cols-1 gap-1" aria-labelledby={`yard-${g.status}-title`}>

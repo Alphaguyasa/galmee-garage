@@ -13,6 +13,7 @@ import {
   shareStatusLinkAction,
   updateJobAction,
 } from "@/actions/garage";
+import { promiseAction } from "@/actions/promises";
 import { setDiscountAction, takePaymentBackAction } from "@/actions/money-fixes";
 import { ActionForm } from "@/components/garage/action-form";
 import { ApprovalsSection } from "@/components/garage/approvals-section";
@@ -41,12 +42,16 @@ import { PartCost } from "@/components/garage/part-cost";
 import { PartMarginNote, PartsMarginSummary } from "@/components/garage/part-margin";
 import { findComeback } from "@/lib/comebacks";
 import { type ComebackJobDTO, getJob, getJobByNo, getJobLines, lastHandOver, lastVisitLines, listCommonLabour, listJobPayDates, listLikeJobs, listMechanics, listParts, previousReading } from "@/server/dal/garage";
+import { promiseState } from "@/lib/promises";
+import { saidTime } from "@/lib/galmee/phone-messages";
+import { EthDayField } from "@/components/galmee/eth-day-field";
 import { getPaperLocale } from "@/lib/paper-locale";
+import { getPromise } from "@/server/dal/promises";
 import { getJobFixes } from "@/server/dal/money-fixes";
 import { listApprovals } from "@/server/dal/approvals";
 import { listBays, listJobBookings } from "@/server/dal/bays";
 import { clockLabel, minutesOn } from "@/lib/bays";
-import { addisDay } from "@/lib/galmee/eth-calendar";
+import { addisDay, shiftDay } from "@/lib/galmee/eth-calendar";
 import { lastVisitPhotos, listJobPhotos } from "@/server/dal/photos";
 import { getSession } from "@/server/dal/session";
 import { agreed, isOnJob } from "@/lib/approvals";
@@ -147,6 +152,10 @@ export default async function JobPage({ params, searchParams }: { params: Promis
   const nextSteps = NEXT[job.status];
   const notCharged = agreed(approvals).filter((a) => !isOnJob(a, lines));
 
+  const today = addisToday();
+  const clockNow = new Date(Date.now() + 3 * 3_600_000).toISOString().slice(11, 16);
+  const [{ known: canPromise, promise }, tPromise] = await Promise.all([getPromise(id), getTranslations("promise")]);
+  const working = job.status === "open" || job.status === "in_progress" || job.status === "waiting_parts";
   return (
     <div className="grid grid-cols-1 gap-6">
       <header className="grid gap-2">
@@ -177,6 +186,27 @@ export default async function JobPage({ params, searchParams }: { params: Promis
           ) : null}
         </p>
       </header>
+
+      {canPromise && working ? (
+        <section className="grid gap-1 md:max-w-xl" aria-label={tPromise("title")}>
+          {promise ? (
+            <p className={promiseState(promise, today, clockNow) === "late" ? "font-semibold text-urgent" : "font-semibold"}>
+              {tPromise(promiseState(promise, today, clockNow) === "late" ? "wasFor" : "for", { date: formatEthiopianDate(promise.on, locale, { withEra: false }), time: promise.time ? saidTime(promise.time, locale) : "" })}
+            </p>
+          ) : null}
+          <details>
+            <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium underline underline-offset-4">{tPromise(promise ? "change" : "set")}</summary>
+            <ActionForm key={`${promise?.on}${promise?.time}`} action={promiseAction} submitLabel={tPromise("save")} variant="outline" className="grid gap-3 pt-2 md:max-w-sm">
+              <input type="hidden" name="job" value={job.id} />
+              <EthDayField name="readyOn" label={tPromise("day")} lang={locale} defaultValue={promise && promise.on >= today ? promise.on : today} min={today} today={shiftDay(today, 366)} required={false} />
+              <div className="grid gap-2">
+                <Label htmlFor="readyTime">{tPromise("time")}</Label>
+                <Input id="readyTime" name="readyTime" type="time" defaultValue={promise?.time ?? ""} className="num" />
+              </div>
+            </ActionForm>
+          </details>
+        </section>
+      ) : null}
 
       {job.vehicle.notes ? <p className="rounded-md border bg-card p-3 text-sm break-words md:max-w-xl">{job.vehicle.notes}</p> : null}
 
