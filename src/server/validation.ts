@@ -159,6 +159,20 @@ export const promiseSchema = z.object({
   readyOn: z.union([z.literal(""), dayParam]).transform((v) => v || null),
   readyTime: z.union([z.literal(""), z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)]).transform((v) => v || null),
 });
+/** A shop parts are bought from, and the lines of its book. */
+export const shopSchema = z.object({ shopName: z.string().trim().min(2).max(120), shopPhone: z.union([z.literal(""), phoneSchema]).transform((v) => v || undefined), shopNote: optionalText(300) });
+export const shopEditSchema = shopSchema.extend({ shop: uuid });
+export const shopEntrySchema = z.object({
+  shop: uuid,
+  kind: z.enum(["bill", "payment"]),
+  amount: money,
+  day: dayParam,
+  due: z.union([z.literal(""), dayParam]).optional().transform((v) => v || undefined),
+  method: z.enum(["cash", "telebirr", "cbe_birr", "bank"]).optional(),
+  note: optionalText(200),
+  clientRef: uuid,
+});
+export const shopStrikeSchema = z.object({ entry: uuid, reason: z.string().trim().min(3).max(200) });
 export const baySchema = z.object({ bayName: z.string().trim().min(1).max(40) });
 export const bayRenameSchema = z.object({ bay: uuid, bayName: z.string().trim().min(1).max(40) });
 export const bayActiveSchema = z.object({ bay: uuid, active: z.enum(["true", "false"]) });

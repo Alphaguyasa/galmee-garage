@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarClock, ClipboardCheck, FileUp, TriangleAlert } from "lucide-react";
+import { CalendarClock, ClipboardCheck, FileUp, TriangleAlert, Truck } from "lucide-react";
 import { addItemAction } from "@/actions/garage";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { ActionForm } from "@/components/garage/action-form";
@@ -10,8 +10,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { buyListText } from "@/lib/buy-list";
+import { dueCounts, supplierTotals } from "@/lib/supplier-book";
+import { addisToday } from "@/lib/report-range";
 import { formatBirr } from "@/lib/money";
 import { listParts, partStockForecasts } from "@/server/dal/garage";
+import { listShops } from "@/server/dal/shops";
 import { getSession } from "@/server/dal/session";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
@@ -36,6 +39,10 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
     getSession(),
   ]);
   const canManage = profile.role !== "staff";
+  // Null for staff, and while the database does not know the shops yet.
+  const [shops, tShops] = await Promise.all([listShops(), getTranslations("shops")]);
+  const today = addisToday();
+  const lateShops = shops ? dueCounts(shops, today, today).late : 0;
   const forecasts = offOnly ? {} : await partStockForecasts(allParts);
   const isLow = (p: { onHand: number; reorderLevel: number }) => !offOnly && p.onHand <= p.reorderLevel;
   const needsBuying = (p: { id: string; onHand: number; reorderLevel: number }) => isLow(p) || p.id in forecasts;
@@ -70,6 +77,13 @@ export default async function PartsPage({ searchParams }: { searchParams: Promis
   return (
     <div className="grid grid-cols-1 gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+      {shops && !offOnly && !lowOnly ? (
+        <Link href="/shops" prefetch={false} className={cn("inline-flex min-h-11 w-fit items-center gap-2 font-medium underline underline-offset-4", lateShops > 0 && "text-owed")}>
+          <Truck className="size-5 shrink-0" aria-hidden />
+          {t("shopsLink", { amount: formatBirr(supplierTotals(shops).owed, locale) })}
+          {lateShops > 0 ? ` · ${tShops("lateCount", { count: lateShops })}` : ""}
+        </Link>
+      ) : null}
       <form action="/parts" className="flex items-end gap-2">
         {offOnly ? <input type="hidden" name="off" value="1" /> : null}
         <div className="grid min-w-0 flex-1 gap-2">

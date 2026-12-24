@@ -6,10 +6,10 @@ const KNOWN = [
   "balance_due", "not_allowed", "not_demo_tenant", "already_loaded",
   "bay_taken", "bad_time", "owner_only", "not_found",
   "note_required", "bad_answer", "approval_not_found", "not_approved", "line_has_approval", "photo_locked",
-  "discount_too_big", "reason_required", "payment_not_found", "bad_payment", "bad_date",
+  "discount_too_big", "reason_required", "payment_not_found", "bad_payment", "bad_date", "bad_day", "bad_due", "client_ref_reused", "supplier_not_found", "entry_not_found",
 ] as const;
 
-export type GarageErrorKey = (typeof KNOWN)[number] | "mechanic_exists" | "bay_exists" | "sku_taken" | "generic";
+export type GarageErrorKey = (typeof KNOWN)[number] | "mechanic_exists" | "bay_exists" | "sku_taken" | "shop_exists" | "generic";
 
 /** Turns a database error message into a translation key; anything unknown stays generic. */
 export function garageErrorKey(message: string | undefined): GarageErrorKey {
