@@ -530,7 +530,7 @@
   },
   "export": {
     "title": "Keep a copy of everything",
-    "hint": "One Excel file with every job card, part and labour line, payment, car, customer, mechanic and part in stock. Only the owner can download it.",
+    "hint": "One Excel file with every job card, part and labour line, payment, car, customer, mechanic, part in stock, parts shop and money out. Only the owner can download it.",
     "button": "Download all data (Excel)",
     "error": "Could not make the file. Check your connection and try again.",
     "yes": "Yes",
@@ -548,7 +548,10 @@
       "batches": "Stock batches",
       "payments": "Payments",
       "ledger": "Credit ledger",
-      "approvals": "Approvals"
+      "approvals": "Approvals",
+      "shops": "Parts shops",
+      "shopEntries": "Parts shop book",
+      "servicePlans": "Service plans"
     },
     "col": {
       "id": "ID",
@@ -618,7 +621,15 @@
       "recordedBy": "Recorded by",
       "discount": "Discount (birr)",
       "discountReason": "Why the discount",
-      "takenBackWhy": "Why it was taken back"
+      "takenBackWhy": "Why it was taken back",
+      "shop": "Shop",
+      "shopId": "Shop ID",
+      "youOwe": "You owe (birr)",
+      "day": "Day",
+      "struckOutWhy": "Why it was struck out",
+      "everyKm": "Every (km)",
+      "everyMonths": "Every (months)",
+      "promised": "Promised for"
     },
     "about": {
       "field": "Item",

@@ -16,6 +16,7 @@ const labels = {
   status: (code: string) => (en.status as Record<string, string>)[code] ?? code,
   method: (code: string) => (en.job.methods as Record<string, string>)[code] ?? code,
   answer: (code: string) => (code === "approved" ? "Agreed" : code),
+  shopEntry: (kind: string) => (en.shops as Record<string, string>)[kind] ?? kind,
 };
 
 const data: TenantExportInput = {
@@ -57,6 +58,14 @@ const data: TenantExportInput = {
     { id: "pay1", created_at: "2026-11-03T11:00:00Z", customer_id: "c1", amount: 500, method: "telebirr", reference: null, ref_table: "gr_job_cards", ref_id: "j1" },
   ]),
   ledger: table([]),
+  promises: table([{ job_id: "j1", ready_on: "2026-11-05", ready_time: "15:00:00" }]),
+  servicePlans: table([{ id: "sp1", vehicle_id: "v1", every_km: 5000, every_months: null, created_at: "2026-11-04T08:00:00Z" }]),
+  shops: table([{ id: "s1", name: "Merkato Parts", phone: "0911000001", note: null, active: true, created_at: "2026-11-01T08:00:00Z" }]),
+  shopEntries: table([
+    { id: "e1", supplier_id: "s1", kind: "bill", amount: "1500.30", day: "2026-11-02", due_date: "2026-11-30", method: null, note: "No. 7", created_by: "u1", created_at: "2026-11-02T08:00:00Z", voided_at: null, void_reason: null },
+    { id: "e2", supplier_id: "s1", kind: "payment", amount: "500.10", day: "2026-11-03", due_date: null, method: "telebirr", note: null, created_by: "u1", created_at: "2026-11-03T08:00:00Z", voided_at: null, void_reason: null },
+    { id: "e3", supplier_id: "s1", kind: "payment", amount: "900", day: "2026-11-03", due_date: null, method: "cash", note: null, created_by: "u1", created_at: "2026-11-03T09:00:00Z", voided_at: "2026-11-03T09:05:00Z", void_reason: "Twice" },
+  ]),
   staff: table([{ user_id: "u1", full_name: "Hana M." }]),
 };
 
@@ -67,6 +76,7 @@ describe("tenantExportSheets", () => {
   it("starts with an About sheet, then one sheet per kind of record", () => {
     expect(sheets.map((s) => s.name)).toEqual([
       "About", "Job cards", "Job parts", "Job labour", "Approvals", "Job payments", "Cars", "Customers", "Mechanics", "Parts", "Stock batches", "Payments", "Credit ledger",
+      "Service plans", "Parts shops", "Parts shop book",
     ]);
     const about = sheet("About");
     expect(about[1]).toEqual(["Garage", "Bekele Garage"]);
@@ -86,7 +96,7 @@ describe("tenantExportSheets", () => {
   it("shows each job with its plate, customer, mechanic and status as on screen", () => {
     expect(sheet("Job cards")[1]).toEqual([
       17, "j1", "2026-11-03T08:00:00Z", "AA 3-B12345", "v1", "Kebede T.", "c1", "Dawit K.", "Brakes squeal", null, 152300,
-      "Ready", 850, 400, 50, "Old customer", 1200, 500, 700, 0, "Hana M.", "2026-11-04T15:00:00Z", null,
+      "Ready", 850, 400, 50, "Old customer", 1200, 500, 700, 0, "Hana M.", "2026-11-05 15:00", "2026-11-04T15:00:00Z", null,
     ]);
   });
 
@@ -105,6 +115,17 @@ describe("tenantExportSheets", () => {
     expect(customers[1][6]).toBe("=cmd");
     expect(sheet("Mechanics")[1][3]).toBe("No");
     expect(sheet("Parts")[1][7]).toBe(425);
+  });
+
+  it("keeps what is owed to parts shops, without the lines struck out", () => {
+    expect(sheet("Parts shops")[1]).toEqual(["s1", "Merkato Parts", "0911000001", 1000.2, null, "Yes", "2026-11-01T08:00:00Z"]);
+    expect(sheet("Parts shop book")).toHaveLength(4);
+    expect(sheet("Parts shop book")[1].slice(0, 9)).toEqual(["e1", "2026-11-02", "Merkato Parts", "s1", "Parts taken on credit", 1500.3, "2026-11-30", null, "No. 7"]);
+    expect(sheet("Parts shop book")[3].slice(-2)).toEqual(["2026-11-03T09:05:00Z", "Twice"]);
+  });
+
+  it("keeps each car's service plan", () => {
+    expect(sheet("Service plans")[1]).toEqual(["AA 3-B12345", "v1", 5000, null, "2026-11-04T08:00:00Z"]);
   });
 
   it("builds a workbook from the sheets (a zip that starts with PK)", () => {

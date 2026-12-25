@@ -19,6 +19,10 @@ type Table =
   | "stock_batches"
   | "payments"
   | "credit_ledger"
+  | "gr_job_promises"
+  | "gr_service_plans"
+  | "gr_suppliers"
+  | "gr_supplier_entries"
   | "profiles";
 
 type Query = {
@@ -43,6 +47,10 @@ export type TenantExportDTO = {
   payments: ExportTable;
   approvals: ExportTable;
   ledger: ExportTable;
+  promises: ExportTable;
+  servicePlans: ExportTable;
+  shops: ExportTable;
+  shopEntries: ExportTable;
   staff: ExportTable;
 };
 
@@ -80,7 +88,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [vehicles, mechanics, jobs, jobParts, jobLabour, jobPayments, approvals, customers, balances, parts, batches, payments, ledger, staff] =
+    const [vehicles, mechanics, jobs, jobParts, jobLabour, jobPayments, approvals, customers, balances, parts, batches, payments, ledger, promises, servicePlans, shops, shopEntries, staff] =
       await Promise.all([
         readAll("gr_vehicles", "id, plate, customer_id, make, model, year, color, notes, created_at", "created_at"),
         readAll("gr_mechanics", "id, name, phone, active, created_at", "created_at"),
@@ -99,11 +107,15 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("stock_batches", "id, item_id, batch_no, qty, cost, expiry_date, received_at", "received_at"),
         readAll("payments", "id, created_at, customer_id, amount, method, reference, ref_table, ref_id", "created_at"),
         readAll("credit_ledger", "id, created_at, customer_id, type, amount, due_date, note", "created_at"),
+        readAll("gr_job_promises", "job_id, ready_on, ready_time", "job_id"),
+        readAll("gr_service_plans", "id, vehicle_id, every_km, every_months, created_at", "created_at"),
+        readAll("gr_suppliers", "id, name, phone, note, active, created_at", "created_at"),
+        readAll("gr_supplier_entries", "id, supplier_id, kind, amount, day, due_date, method, note, created_by, created_at, voided_at, void_reason", "created_at"),
         readAll("profiles", "user_id, full_name", "user_id"),
       ]);
     return {
       ok: true,
-      data: { tenantName: session.tenant.name, vehicles, mechanics, jobs, jobParts, jobLabour, jobPayments, approvals, customers, balances, parts, batches, payments, ledger, staff },
+      data: { tenantName: session.tenant.name, vehicles, mechanics, jobs, jobParts, jobLabour, jobPayments, approvals, customers, balances, parts, batches, payments, ledger, promises, servicePlans, shops, shopEntries, staff },
     };
   } catch {
     return { ok: false, code: "generic" };

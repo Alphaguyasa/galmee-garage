@@ -530,7 +530,7 @@
   },
   "export": {
     "title": "Waan hundaa garagalcha qabadhaa",
-    "hint": "Faayilii Excel tokko kaardii hojii hundaa, sarara meeshaa fi humnaa, kaffaltii, konkolaataa, maamilaa, mekaanikii fi meeshaa kuusaa keessa jiru qabu. Abbaan qabeenyaa qofatu buusuu danda'a.",
+    "hint": "Faayilii Excel tokko kaardii hojii hundaa, sarara meeshaa fi humnaa, kaffaltii, konkolaataa, maamilaa, mekaanikii, meeshaa kuusaa keessa jiru, dhiyeessaa fi baasii qabu. Abbaan qabeenyaa qofatu buusuu danda'a.",
     "button": "Odeeffannoo hunda buusi (Excel)",
     "error": "Faayilicha hojjechuun hin danda'amne. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa.",
     "yes": "Eeyyee",
@@ -548,7 +548,10 @@
       "batches": "Galmee kuusaa",
       "payments": "Kaffaltii",
       "ledger": "Galmee liqii",
-      "approvals": "Deebii maamilaa"
+      "approvals": "Deebii maamilaa",
+      "shops": "Dhiyeessitoota",
+      "shopEntries": "Galmee dhiyeessitootaa",
+      "servicePlans": "Karoora sarviisii"
     },
     "col": {
       "id": "Eenyummeessa",
@@ -618,7 +621,15 @@
       "recordedBy": "Kan galmeesse",
       "discount": "Hir'ina gatii (birrii)",
       "discountReason": "Sababa hir'inaa",
-      "takenBackWhy": "Sababa deebi'e"
+      "takenBackWhy": "Sababa deebi'e",
+      "shop": "Dhiyeessaa",
+      "shopId": "ID dhiyeessaa",
+      "youOwe": "Liqaa isin irra jiru (birrii)",
+      "day": "Guyyaa",
+      "struckOutWhy": "Sababa haqameef",
+      "everyKm": "Tokkoon tokkoon (km)",
+      "everyMonths": "Tokkoon tokkoon (ji'a)",
+      "promised": "Kan beellamame"
     },
     "about": {
       "field": "Mata duree",

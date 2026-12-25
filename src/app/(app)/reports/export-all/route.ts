@@ -11,12 +11,13 @@ const ANSWERS: Record<string, string> = { approved: "yes", declined: "no" };
 
 /** Every record of this garage as one Excel workbook. Owner only (checked in the DAL). */
 export async function GET() {
-  const [result, t, ts, tj, ta, locale] = await Promise.all([
+  const [result, t, ts, tj, ta, tshops, locale] = await Promise.all([
     exportTenantData(),
     getTranslations("export"),
     getTranslations("status"),
     getTranslations("job"),
     getTranslations("approvals"),
+    getTranslations("shops"),
     getLocale() as Promise<Locale>,
   ]);
   if (!result.ok) {
@@ -30,6 +31,7 @@ export async function GET() {
     status: (code: string) => (ts.has(code) ? ts(code) : code),
     method: (code: string) => (tj.has(`methods.${code}`) ? tj(`methods.${code}`) : code),
     answer: (code: string) => (ta.has(ANSWERS[code] ?? code) ? ta(ANSWERS[code] ?? code) : code),
+    shopEntry: (kind: string) => (kind === "bill" || kind === "payment" ? tshops(kind) : kind),
   };
   const sheets = tenantExportSheets(result.data, (key, values) => t(key, values), labels, locale, new Date().toISOString(), EXPORT_ROW_CAP);
   const moves = cashMoveSheet(await listCashMoves("2020-01-01", addisToday()), locale);

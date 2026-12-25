@@ -19,6 +19,10 @@ export type TenantExportInput = {
   batches: Table;
   payments: Table;
   ledger: Table;
+  promises: Table;
+  servicePlans: Table;
+  shops: Table;
+  shopEntries: Table;
   staff: Table;
 };
 
@@ -26,7 +30,7 @@ export type TenantExportInput = {
 export type ExportT = (key: string, values?: Record<string, string | number>) => string;
 
 /** Labels the app already has elsewhere: job status and payment method, as shown on screen. */
-export type ExportLabels = { status: (code: string) => string; method: (code: string) => string; answer: (code: string) => string };
+export type ExportLabels = { status: (code: string) => string; method: (code: string) => string; answer: (code: string) => string; shopEntry: (kind: string) => string };
 
 const text = (v: unknown): XlsxCell => (v === null || v === undefined || v === "" ? null : String(v));
 const num = (v: unknown): XlsxCell => {
@@ -71,6 +75,19 @@ export function tenantExportSheets(
   const balances = index(data.balances.rows, "customer_id");
   const parts = index(data.parts.rows, "id");
   const staff = index(data.staff.rows, "user_id");
+  const promises = index(data.promises.rows, "job_id");
+  const shops = index(data.shops.rows, "id");
+  // In cents; a line struck out does not count.
+  const owedToShop = new Map<string, number>();
+  for (const e of data.shopEntries.rows) {
+    if (e.voided_at) continue;
+    const id = String(e.supplier_id);
+    owedToShop.set(id, (owedToShop.get(id) ?? 0) + (e.kind === "payment" ? -1 : 1) * Math.round(Number(e.amount) * 100));
+  }
+  const promised = (job: unknown): XlsxCell => {
+    const p = promises.get(String(job));
+    return p ? [p.ready_on, p.ready_time ? String(p.ready_time).slice(0, 5) : ""].filter(Boolean).join(" ") : null;
+  };
 
   const lookup = (map: Map<string, Row>, id: unknown, field: string): XlsxCell =>
     id === null || id === undefined ? null : text(map.get(String(id))?.[field]);
@@ -86,14 +103,14 @@ export function tenantExportSheets(
       rows: [
         head(
           "jobNo", "id", "opened", "plate", "vehicleId", "customer", "customerId", "mechanic", "complaint", "workDone", "odometer",
-          "status", "parts", "labour", "discount", "discountReason", "total", "paid", "balance", "debtPosted", "openedBy", "ready", "delivered",
+          "status", "parts", "labour", "discount", "discountReason", "total", "paid", "balance", "debtPosted", "openedBy", "promised", "ready", "delivered",
         ),
         ...data.jobs.rows.map((r) => [
           num(r.job_no), text(r.id), text(r.opened_at), lookup(vehicles, r.vehicle_id, "plate"), text(r.vehicle_id),
           lookup(customers, r.customer_id, "name"), text(r.customer_id), lookup(mechanics, r.mechanic_id, "name"),
           text(r.complaint), text(r.work_done), num(r.odometer_km), status(r.status), money(r.parts_total), money(r.labour_total),
           money(r.discount), text(r.discount_reason), money(r.total), money(r.paid_total), money(r.balance), money(r.debt_posted), lookup(staff, r.created_by, "full_name"),
-          text(r.ready_at), text(r.delivered_at),
+          promised(r.id), text(r.ready_at), text(r.delivered_at),
         ]),
       ],
     },
@@ -214,6 +231,35 @@ export function tenantExportSheets(
         ...data.ledger.rows.map((r) => [
           text(r.id), text(r.created_at), lookup(customers, r.customer_id, "name"), text(r.customer_id), text(r.type), money(r.amount),
           text(r.due_date), text(r.note),
+        ]),
+      ],
+    },
+    {
+      key: "servicePlans",
+      table: data.servicePlans,
+      rows: [
+        head("plate", "vehicleId", "everyKm", "everyMonths", "created"),
+        ...data.servicePlans.rows.map((r) => [lookup(vehicles, r.vehicle_id, "plate"), text(r.vehicle_id), num(r.every_km), num(r.every_months), text(r.created_at)]),
+      ],
+    },
+    {
+      key: "shops",
+      table: data.shops,
+      rows: [
+        head("id", "name", "phone", "youOwe", "notes", "active", "created"),
+        ...data.shops.rows.map((r) => [
+          text(r.id), text(r.name), text(r.phone), (owedToShop.get(String(r.id)) ?? 0) / 100, text(r.note), yesNo(r.active), text(r.created_at),
+        ]),
+      ],
+    },
+    {
+      key: "shopEntries",
+      table: data.shopEntries,
+      rows: [
+        head("id", "day", "shop", "shopId", "type", "amount", "due", "method", "notes", "recordedBy", "created", "removed", "struckOutWhy"),
+        ...data.shopEntries.rows.map((r) => [
+          text(r.id), text(r.day), lookup(shops, r.supplier_id, "name"), text(r.supplier_id), labels.shopEntry(String(r.kind)), money(r.amount),
+          text(r.due_date), method(r.method), text(r.note), lookup(staff, r.created_by, "full_name"), text(r.created_at), text(r.voided_at), text(r.void_reason),
         ]),
       ],
     },
