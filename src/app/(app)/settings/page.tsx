@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BarChart3, CalendarClock, CarFront, CreditCard, FileUp, Users, Warehouse } from "lucide-react";
+import { BarChart3, CalendarClock, CarFront, CreditCard, FileUp, Send, Users, Warehouse } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { addMechanicAction, resetDemoAction, setMechanicActiveAction, updateMechanicAction } from "@/actions/garage";
 import { addBayAction, setBayActiveAction, renameBayAction } from "@/actions/bays";
@@ -29,6 +29,7 @@ export default async function SettingsPage() {
     getLocale(),
     getTranslations("quiet"),
   ]);
+  const tTelegram = await getTranslations("telegram");
 
   return (
     <div className="grid max-w-md grid-cols-1 gap-5">
@@ -48,6 +49,10 @@ export default async function SettingsPage() {
       <Link href="/staff" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
         <Users aria-hidden />
         {t("staffLink")}
+      </Link>
+      <Link href="/telegram" prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
+        <Send aria-hidden />
+        {tTelegram("link")}
       </Link>
       <Link href="/vehicles/import" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-start bg-card py-3 text-left whitespace-normal")}>
         <FileUp aria-hidden />
