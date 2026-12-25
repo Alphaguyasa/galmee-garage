@@ -14,7 +14,6 @@ type Answer<T> = { data: T[] | null; error: Failure };
 /** The generated types call every column of a view nullable; these come from columns that are never empty. */
 type BalanceRow = { supplier_id: string; name: string; phone: string | null; active: boolean; balance: number; next_due: string | null; oldest_open_day: string | null };
 type EntryRow = { id: string; kind: "bill" | "payment"; amount: number; day: string; due_date: string | null; method: string | null; note: string | null; created_at: string; void_reason: string | null };
-type ShopRow = { id: string; note: string | null };
 type Method = "cash" | "telebirr" | "cbe_birr" | "bank" | "other";
 const BALANCE = "supplier_id, name, phone, active, balance, next_due, oldest_open_day";
 /** The data API answers with at most this many rows; a garage has a few dozen shops. */

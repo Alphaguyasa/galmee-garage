@@ -57,7 +57,7 @@ export async function getTelegramOverview(): Promise<TelegramOverviewDTO> {
 
 export type TelegramLinkResult = { ok: true; url: string } | { ok: false; code: "too_many" | "not_ready" | "generic" };
 
-/** A one-time link (15 minutes) that connects the caller's own Telegram to this business. */
+/** A one-time link (10 minutes) that connects the caller's own Telegram to this business. */
 export async function createMyTelegramLink(): Promise<TelegramLinkResult> {
   const session = await getSession();
   const supabase = await createClient();
@@ -117,4 +117,23 @@ export async function decidePendingTelegramChat(id: string, accept: boolean): Pr
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("bot_confirm_link", { p_id: id, p_accept: accept });
   return error ? { ok: false, reason: "generic" } : parseConfirmResult(data);
+}
+
+/** The chats of one customer (a student, a car owner, a renter); owner and managers, null for staff. */
+export async function getCustomerTelegram(customerId: string): Promise<{ id: string; createdAt: string }[] | null> {
+  const session = await getSession();
+  if (linkKindFor(session.profile.role) !== "owner") return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("bot_links").select("id, created_at").eq("customer_id", customerId).eq("kind", "customer").eq("active", true).order("created_at");
+  if (error) throw new Error("telegram_links_failed");
+  return data.map((l) => ({ id: l.id, createdAt: l.created_at }));
+}
+
+/** A one-time link (10 minutes) that connects this customer's own Telegram. Owner and managers; the database checks it again. */
+export async function createCustomerTelegramLink(customerId: string): Promise<TelegramLinkResult> {
+  await getSession();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("bot_create_link_code", { p_kind: "customer", p_customer: customerId });
+  if (error) return { ok: false, code: error.message.includes("too_many_codes") ? "too_many" : error.message.includes("bot_not_configured") ? "not_ready" : "generic" };
+  return typeof data === "string" && data.startsWith("https://t.me/") ? { ok: true, url: data } : { ok: false, code: "generic" };
 }

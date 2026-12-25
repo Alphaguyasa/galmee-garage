@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { CustomerTelegramCard } from "@/components/telegram/customer-telegram-card";
 import { ListSheet } from "@/components/galmee/list-row";
 import { CorrectCustomer } from "@/components/garage/correct-details";
 import { JobRow } from "@/components/garage/job-row";
@@ -161,6 +162,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
           <Link href={`/customers/${id}/statement`} prefetch={false} className="inline-flex min-h-11 w-fit items-center font-medium text-primary underline underline-offset-4">{t("account")}</Link>
         ) : null}
       </section>
+      <CustomerTelegramCard customerId={id} phone={customer.phone} />
     </div>
   );
 }
