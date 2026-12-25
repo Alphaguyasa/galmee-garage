@@ -198,9 +198,9 @@ Not planned for now: vehicle photos, and saved quotes (estimates are on the job 
 
 ## M-promise: ready when it was promised
 
-- [ ] The day and hour a car was promised for stand on the job card; cars due today or late come first on the yard board, customers who wait get a message, and the page behind the status link says when to expect the car. The screens are ready and appear once the change is in the database
+- [x] The day and hour a car was promised for stand on the job card; cars due today or late come first on the yard board, customers who wait get a message, and the page behind the status link says when to expect the car.
 - [x] The statement of a customer with several cars can carry the parts and the work of each car, as one bill for the month
 
 ## M-shops: what the garage owes for parts
 
-- [ ] The shops parts are bought from, each with its book: parts taken on credit with the day to pay, payments, and what is owed after each line; whom to pay first stands on top, and cash that came out of the drawer is taken off the cash of the day. The screens are ready and appear once the change is in the database
+- [x] The shops parts are bought from, each with its book: parts taken on credit with the day to pay, payments, and what is owed after each line; whom to pay first stands on top, and cash that came out of the drawer is taken off the cash of the day.

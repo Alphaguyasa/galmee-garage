@@ -1080,6 +1080,62 @@ export type Database = {
           },
         ]
       }
+      gr_job_promises: {
+        Row: {
+          earlier: NonNullable<Json>
+          job_id: string
+          ready_on: string
+          ready_time: string | null
+          set_at: string
+          set_by: string | null
+          set_by_name: string | null
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          earlier?: NonNullable<Json>
+          job_id: string
+          ready_on: string
+          ready_time?: string | null
+          set_at?: string
+          set_by?: string | null
+          set_by_name?: string | null
+          tenant_id?: string
+        }
+        Update: {
+          earlier?: NonNullable<Json>
+          job_id?: string
+          ready_on?: string
+          ready_time?: string | null
+          set_at?: string
+          set_by?: string | null
+          set_by_name?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gr_job_promises_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_job_promises_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gr_job_promises_tenant_id_job_id_fkey"
+            columns: ["tenant_id", "job_id"]
+            isOneToOne: false
+            referencedRelation: "gr_job_cards"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
       gr_mechanics: {
         Row: {
           active: boolean
@@ -1244,6 +1300,139 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "gr_job_cards"
             referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
+      gr_supplier_entries: {
+        Row: {
+          amount: number
+          client_ref: string
+          created_at: string
+          created_by: string
+          day: string
+          due_date: string | null
+          id: string
+          kind: string
+          method: Database["public"]["Enums"]["pay_method"] | null
+          note: string | null
+          supplier_id: string
+          tenant_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          client_ref: string
+          created_at?: string
+          created_by?: string
+          day: string
+          due_date?: string | null
+          id?: string
+          kind: string
+          method?: Database["public"]["Enums"]["pay_method"] | null
+          note?: string | null
+          supplier_id: string
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          client_ref?: string
+          created_at?: string
+          created_by?: string
+          day?: string
+          due_date?: string | null
+          id?: string
+          kind?: string
+          method?: Database["public"]["Enums"]["pay_method"] | null
+          note?: string | null
+          supplier_id?: string
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gr_supplier_entries_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "gr_supplier_balances"
+            referencedColumns: ["supplier_id"]
+          },
+          {
+            foreignKeyName: "gr_supplier_entries_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "gr_suppliers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gr_supplier_entries_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_supplier_entries_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gr_suppliers: {
+        Row: {
+          active: boolean
+          created_at: string
+          created_by: string
+          id: string
+          name: string
+          note: string | null
+          phone: string | null
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          created_by?: string
+          id?: string
+          name: string
+          note?: string | null
+          phone?: string | null
+          tenant_id?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          created_by?: string
+          id?: string
+          name?: string
+          note?: string | null
+          phone?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gr_suppliers_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_suppliers_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2258,6 +2447,36 @@ export type Database = {
           },
         ]
       }
+      gr_supplier_balances: {
+        Row: {
+          active: boolean | null
+          balance: number | null
+          last_day: string | null
+          name: string | null
+          next_due: string | null
+          oldest_open_day: string | null
+          phone: string | null
+          supplier_id: string | null
+          tenant_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "gr_suppliers_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_suppliers_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       item_stock: {
         Row: {
           item_id: string | null
@@ -2477,6 +2696,10 @@ export type Database = {
         }
         Returns: string
       }
+      gr_promise: {
+        Args: { p_job: string; p_on: string; p_time: string }
+        Returns: undefined
+      }
       gr_queue_service_reminders: { Args: { p_days?: number }; Returns: number }
       gr_request_approval: {
         Args: {
@@ -2504,6 +2727,23 @@ export type Database = {
       gr_set_status: {
         Args: { p_due?: string; p_job: string; p_status: string }
         Returns: undefined
+      }
+      gr_supplier_entry: {
+        Args: {
+          p_amount: number
+          p_client_ref: string
+          p_day?: string
+          p_due?: string
+          p_kind: string
+          p_method?: Database["public"]["Enums"]["pay_method"]
+          p_note?: string
+          p_supplier: string
+        }
+        Returns: string
+      }
+      gr_supplier_void: {
+        Args: { p_entry: string; p_reason: string }
+        Returns: string
       }
       gr_update_job: {
         Args: {
