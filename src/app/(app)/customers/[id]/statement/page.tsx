@@ -102,7 +102,7 @@ export default async function CustomerStatementPage({ params, searchParams }: { 
         </header>
 
         <div className="overflow-x-auto print:overflow-visible" role="region" aria-labelledby="statement-title" tabIndex={0}>
-          <table className="w-full min-w-[34rem] border-collapse text-sm print:min-w-0 print:text-[10pt]">
+          <table className="ledger w-full min-w-[34rem] border-collapse text-sm print:min-w-0 print:text-[10pt]">
             <thead>
               <tr className="border-b-2 border-foreground text-left align-bottom">
                 <th scope="col" className="p-1.5">{p("date")}</th>
