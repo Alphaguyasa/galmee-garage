@@ -87,7 +87,7 @@ export function JobPhotos({
       {refused.map((p) => (
         <div key={p.id} role="alert" className="grid gap-2 rounded-md border border-destructive/50 p-3 text-sm">
           <p>{t(refusedReason(p.error))}</p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
             <Button
               type="button"
               variant="outline"

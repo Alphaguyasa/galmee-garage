@@ -39,7 +39,7 @@ export default async function QuietCarsPage() {
               {c.usualDays === null ? t("visits", { count: c.visits }) : t("usual", { count: c.visits, days: c.usualDays })}
             </p>
             {c.phone ? (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
                 <a href={`tel:${c.phone}`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
                   <Phone aria-hidden />
                   {t("call")}

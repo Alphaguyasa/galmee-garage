@@ -43,7 +43,7 @@ export function StatusLinkShare({ url, shareText }: { url: string; shareText: st
         onFocus={(e) => e.currentTarget.select()}
         className="num w-full min-w-0 truncate rounded-md border border-input bg-muted px-3 py-2 text-sm"
       />
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-3">
         <Button type="button" variant="outline" size="lg" onClick={copy}>
           {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
           {copied ? t("copied") : t("copy")}
