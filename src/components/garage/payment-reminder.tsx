@@ -51,7 +51,7 @@ export function PaymentReminder({ text: ready, phone, ns = "reminder", editable 
         rows={ns === "reminder" ? 4 : 8}
         className={`w-full min-w-0 resize-none rounded-md border border-input px-3 py-2 ${editable ? "bg-card text-base" : "bg-muted text-sm"}`}
       />
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-3">
         {phone ? (
           <a href={smsHref(phone, text)} className={buttonVariants({ size: "lg" })}>
             <MessageSquareText aria-hidden />
