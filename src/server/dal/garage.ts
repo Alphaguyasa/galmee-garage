@@ -438,6 +438,10 @@ export async function addPartItem(input: { name: string; sku?: string; unit: str
   const { profile } = await getSession();
   if (!requireManager(profile.role)) return { ok: false, error: "not_allowed" };
   const supabase = await createClient();
+  // Sent again after a lost answer it would be there twice. The same name with another code is another part.
+  const same = await supabase.from("items").select("name_en, sku").ilike("name_en", input.name.replace(/[\\%_]/g, "\\$&")).limit(50);
+  if (same.error) return failure(same.error.message);
+  if (same.data.some((p) => sameName(p.name_en, input.name) && (p.sku ?? "") === (input.sku ?? ""))) return { ok: false, error: "part_exists" };
   const { data, error } = await supabase
     .from("items")
     .insert({ name_en: input.name, sku: input.sku, unit: input.unit, price: input.price, cost: input.cost, reorder_level: input.reorder })
@@ -446,7 +450,8 @@ export async function addPartItem(input: { name: string; sku?: string; unit: str
   if (error) return { ok: false, error: error.code === "23505" ? "sku_taken" : garageErrorKey(error.message) };
   if (input.openingQty) {
     const { error: stockError } = await supabase.rpc("receive_stock", { p_item: data.id, p_qty: input.openingQty, p_cost: input.cost });
-    if (stockError) return failure(stockError.message);
+    // The part is there; "try again" would only add it a second time.
+    if (stockError) return { ok: false, error: "part_without_stock" };
   }
   return { ok: true, data: undefined };
 }

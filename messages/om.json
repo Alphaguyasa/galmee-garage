@@ -93,6 +93,8 @@
     "balance_due": "Maallaqni hafeera. Abbaa ykn hogganaa qofatu liqii kennuu danda'a.",
     "mechanic_exists": "Makaanikiin maqaa kanaan jira.",
     "sku_taken": "Koodiin kun qabameera.",
+    "part_exists": "Kun maqaa kanaan duraanuu tarree kee irra jira. Osoo irra deebitee hin dabalin achi ilaali.",
+    "part_without_stock": "Meeshaan dabalameera, garuu baay'inni jalqabaa hin olkaa'amne. Fuula meeshichaa irratti dabali.",
     "not_demo_tenant": "Gaaraajii agarsiisaa qofatu fe'uu danda'a.",
     "already_loaded": "Duraan fe'ameera.",
     "service_none": "Km, ji'a ykn lachuu guuti.",

@@ -93,6 +93,8 @@
     "balance_due": "Money is still owed. An owner or manager can give credit.",
     "mechanic_exists": "A mechanic with that name already exists.",
     "sku_taken": "That code is already used.",
+    "part_exists": "This is already on your list, with the same name. Look there before you add it again.",
+    "part_without_stock": "The part was added, but its opening quantity was not saved. Add it on the part's own page.",
     "not_demo_tenant": "Only the demo garage can load this.",
     "already_loaded": "Already loaded.",
     "service_none": "Fill the km, the months or both.",
