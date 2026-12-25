@@ -63,5 +63,7 @@ export async function strikeOutShopEntryAction(_prev: ActionState, formData: For
   if (!(await allowed())) return { error: "not_allowed" };
   const parsed = shopStrikeSchema.safeParse(formToObject(formData, ["entry", "reason"]));
   if (!parsed.success) return { error: "reason_required" };
+  revalidatePath("/cash");
+  revalidatePath("/money-out");
   return answer(await strikeOutShopEntry(parsed.data.entry, parsed.data.reason));
 }

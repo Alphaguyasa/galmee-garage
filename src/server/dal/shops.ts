@@ -82,7 +82,23 @@ export async function recordShopEntry(e: { shop: string; kind: "bill" | "payment
   return error ? refused(error) : { ok: true, data: undefined };
 }
 
+/**
+ * Strikes out a line written by mistake. Cash that was taken off the drawer with it (the same reference) comes back first:
+ * if that fails the line still stands, with its form, and pressing again finishes both.
+ */
 export async function strikeOutShopEntry(entry: string, reason: string): Promise<Result> {
-  const { error } = await (await createClient()).rpc("gr_supplier_void", { p_entry: entry, p_reason: reason });
+  const client = await createClient();
+  const line = await client.from("gr_supplier_entries").select("client_ref").eq("id", entry).eq("kind", "payment").maybeSingle();
+  if (line.error) return refused(line.error);
+  if (line.data?.client_ref) {
+    const move = await client.from("cash_moves").select("id").eq("client_ref", line.data.client_ref).is("voided_at", null).maybeSingle();
+    if (move.error) return refused(move.error);
+    if (move.data) {
+      const { error } = await client.rpc("cash_move_void", { p_move: move.data.id, p_reason: reason });
+      // Struck out by someone else in the meantime: that is what was wanted.
+      if (error && !error.message.includes("already_voided")) return refused(error);
+    }
+  }
+  const { error } = await client.rpc("gr_supplier_void", { p_entry: entry, p_reason: reason });
   return error ? refused(error) : { ok: true, data: undefined };
 }
