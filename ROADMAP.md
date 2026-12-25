@@ -123,7 +123,8 @@ Not planned for now: vehicle photos, and saved quotes (estimates are on the job 
 
 - [x] SMS to customer when the car is ready, with amount due
 - [x] Until the automatic SMS goes out: a ready job offers the "car is ready" message with the amount due, sent by SMS from the garage's phone, shared to Telegram or copied
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
