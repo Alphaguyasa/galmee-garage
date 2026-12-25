@@ -1,4 +1,5 @@
 import "server-only";
+import { phoneSearch } from "@/lib/phone";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { garageErrorKey } from "@/lib/garage-errors";
@@ -567,7 +568,7 @@ export async function listCustomers(search?: string, { owingOnly = false, all = 
   const term = search?.replace(/[%,()]/g, " ").trim();
   const { rows, capped } = await readPages((from, to) => {
     let q = supabase.from("customer_balances").select("customer_id, name, phone, balance");
-    if (term) q = q.or(`name.ilike.%${term}%,phone.ilike.%${term}%`);
+    if (term) q = q.or(`name.ilike.%${term}%,phone.ilike.%${phoneSearch(term) ?? term}%`);
     if (owingOnly) q = q.gt("balance", 0).order("balance", { ascending: false });
     return q.order("name").order("customer_id").range(from, to);
   }, owingOnly || all ? 20_000 : CUSTOMERS_SHOWN);
