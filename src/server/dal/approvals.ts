@@ -1,12 +1,12 @@
 import "server-only";
 import type { Approval, ApprovalStatus } from "@/lib/approvals";
-import { garageErrorKey } from "@/lib/garage-errors";
+import { garageErrorKey, isWriteHold } from "@/lib/garage-errors";
 import { createClient } from "@/lib/supabase/server";
 import { addLabour, type Result } from "@/server/dal/garage";
 
 const refused = (error: { message: string; code?: string }): { ok: false; error: string } => ({
   ok: false,
-  error: error.code === "42501" ? "not_allowed" : garageErrorKey(error.message),
+  error: error.code === "42501" && !isWriteHold(error.message) ? "not_allowed" : garageErrorKey(error.message),
 });
 
 /** What the customer of this job was asked and answered, oldest first. */

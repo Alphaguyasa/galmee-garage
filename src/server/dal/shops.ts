@@ -1,5 +1,5 @@
 import "server-only";
-import { garageErrorKey } from "@/lib/garage-errors";
+import { garageErrorKey, isWriteHold } from "@/lib/garage-errors";
 import { sortSuppliers, type SupplierBalance, type SupplierEntry } from "@/lib/supplier-book";
 import { createClient } from "@/lib/supabase/server";
 import type { Result } from "./garage";
@@ -76,7 +76,7 @@ export async function getShop(id: string): Promise<Shop | null> {
 }
 
 type ShopInput = { name: string; phone: string | null; note: string | null };
-const refused = (error: Failure): Result<never> => ({ ok: false, error: error?.code === "23505" ? "shop_exists" : error?.code === "42501" ? "not_allowed" : garageErrorKey(error?.message) });
+const refused = (error: Failure): Result<never> => ({ ok: false, error: error?.code === "23505" ? "shop_exists" : error?.code === "42501" && !isWriteHold(error?.message) ? "not_allowed" : garageErrorKey(error?.message) });
 
 export async function addShop(input: ShopInput): Promise<Result> {
   const { error } = await (await db()).from("gr_suppliers").insert(input).select("id");

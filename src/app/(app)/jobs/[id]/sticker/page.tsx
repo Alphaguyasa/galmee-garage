@@ -50,7 +50,7 @@ export default async function ServiceStickerPage({ params }: { params: Promise<{
   return (
     <div className="grid max-w-md gap-4">
       <PaperLang lang={locale} />
-      <div lang={locale} className="receipt-58 mx-0 grid w-[58mm] max-w-full justify-items-center gap-1 border bg-white p-3 text-center text-black print:border-0 print:p-0">
+      <div lang={locale} className="receipt-paper receipt-58 mx-0 grid w-[58mm] max-w-full justify-items-center gap-1 border bg-white p-3 text-center text-black">
         <p className="text-base font-bold break-words">{tenant.name}</p>
         <hr className="my-1 w-full border-t border-dashed border-black" />
         <p className="text-sm font-semibold uppercase">{tp("nextService")}</p>

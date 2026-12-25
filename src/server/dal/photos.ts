@@ -1,5 +1,5 @@
 import "server-only";
-import { garageErrorKey } from "@/lib/garage-errors";
+import { garageErrorKey, isWriteHold } from "@/lib/garage-errors";
 import { PHOTO_BUCKET, storyPhotos, type JobPhoto, type PhotoStage } from "@/lib/job-photos";
 import { readByIds } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
@@ -84,7 +84,7 @@ export async function lastVisitPhotos(vehicle: string, beforeIso: string): Promi
 export async function deleteJobPhoto(id: string): Promise<Result> {
   const supabase = await createClient();
   const { data: path, error } = await supabase.rpc("gr_delete_job_photo", { p_photo: id });
-  if (error) return { ok: false, error: error.code === "42501" ? "not_allowed" : error.message.includes("photo_not_found") ? "not_found" : garageErrorKey(error.message) };
+  if (error) return { ok: false, error: error.code === "42501" && !isWriteHold(error.message) ? "not_allowed" : error.message.includes("photo_not_found") ? "not_found" : garageErrorKey(error.message) };
   // The photo is off the card now. If removing the file fails it stays in the private folder, where no screen links to it.
   const removed = await supabase.storage.from(PHOTO_BUCKET).remove([path]);
   if (removed.error) console.error("job photo file not removed", removed.error.message);

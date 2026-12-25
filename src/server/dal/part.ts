@@ -1,5 +1,5 @@
 import "server-only";
-import { garageErrorKey } from "@/lib/garage-errors";
+import { garageErrorKey, isWriteHold } from "@/lib/garage-errors";
 import { planCount, type Batch, type CountReason } from "@/lib/stock-count";
 import { readByIds } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
@@ -76,7 +76,7 @@ export async function listMovements(item: string): Promise<{ rows: MovementDTO[]
 
 const refused = (error: { message: string; code?: string }): Result<never> => ({
   ok: false,
-  error: error.code === "42501" ? "not_allowed" : error.code === "23505" ? "sku_taken" : garageErrorKey(error.message),
+  error: error.code === "42501" && !isWriteHold(error.message) ? "not_allowed" : error.code === "23505" ? "sku_taken" : garageErrorKey(error.message),
 });
 const done: Result = { ok: true, data: undefined };
 

@@ -1,11 +1,11 @@
 import "server-only";
-import { garageErrorKey } from "@/lib/garage-errors";
+import { garageErrorKey, isWriteHold } from "@/lib/garage-errors";
 import { createClient } from "@/lib/supabase/server";
 import type { Result } from "@/server/dal/garage";
 
 const refused = (error: { message: string; code?: string }): Result<never> => ({
   ok: false,
-  error: error.code === "42501" ? "not_allowed" : error.code === "23505" ? "plate_exists" : garageErrorKey(error.message),
+  error: error.code === "42501" && !isWriteHold(error.message) ? "not_allowed" : error.code === "23505" ? "plate_exists" : garageErrorKey(error.message),
 });
 const done: Result = { ok: true, data: undefined };
 /** The policies hide a row from someone who may not change it, so "no row changed" is an answer too. */

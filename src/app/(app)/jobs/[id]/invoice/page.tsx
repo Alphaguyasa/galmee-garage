@@ -80,7 +80,7 @@ export default async function JobInvoicePage({ params }: { params: Promise<{ id:
     <div className="grid max-w-md gap-4">
       <PaperLang lang={locale} />
       <ReceiptPreview
-        className="receipt-80 mx-0 w-[80mm] print:border-0 print:p-0"
+        className="receipt-80 mx-0 w-[80mm]"
         tenantName={tenant.name}
         title={t("invoiceTitle", { no: job.jobNo })}
         dateLabel={date}

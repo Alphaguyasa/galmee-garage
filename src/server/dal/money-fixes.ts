@@ -1,5 +1,5 @@
 import "server-only";
-import { garageErrorKey } from "@/lib/garage-errors";
+import { garageErrorKey, isWriteHold } from "@/lib/garage-errors";
 import { shiftDay } from "@/lib/galmee/eth-calendar";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
@@ -22,7 +22,7 @@ export async function getJobFixes(job: string): Promise<JobFixes> {
   };
 }
 
-const refused = (error: { message: string; code?: string }): Result<never> => ({ ok: false, error: error.code === "42501" ? "not_allowed" : garageErrorKey(error.message) });
+const refused = (error: { message: string; code?: string }): Result<never> => ({ ok: false, error: error.code === "42501" && !isWriteHold(error.message) ? "not_allowed" : garageErrorKey(error.message) });
 
 export async function setDiscount(input: { job: string; amount: number; reason?: string }): Promise<Result> {
   const { error } = await (await createClient()).rpc("gr_set_discount", { p_job: input.job, p_amount: input.amount, p_reason: input.reason });

@@ -120,6 +120,7 @@
     "bad_day": "Choose a day in the last year, not after today.",
     "bad_due": "The day to pay by cannot be before the parts came.",
     "client_ref_reused": "This was already saved with another amount. Look at the book.",
+    "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
     "supplier_not_found": "This shop is no longer there.",
     "entry_not_found": "This line is no longer there.",
     "shop_exists": "You already have a shop with this name.",

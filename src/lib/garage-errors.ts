@@ -9,9 +9,15 @@ const KNOWN = [
   "discount_too_big", "reason_required", "payment_not_found", "bad_payment", "bad_date", "bad_day", "bad_due", "client_ref_reused", "supplier_not_found", "entry_not_found",
 ] as const;
 
-export type GarageErrorKey = (typeof KNOWN)[number] | "mechanic_exists" | "bay_exists" | "sku_taken" | "shop_exists" | "generic";
+export type GarageErrorKey = (typeof KNOWN)[number] | "mechanic_exists" | "bay_exists" | "sku_taken" | "shop_exists" | "locked" | "generic";
+
+/** The garage may not record right now: the subscription is not paid (`locked`), or Galmee holds the account (`paused`). */
+export function isWriteHold(message: string | undefined): boolean {
+  return /^(locked|paused)$/.test(message?.trim() ?? "");
+}
 
 /** Turns a database error message into a translation key; anything unknown stays generic. */
 export function garageErrorKey(message: string | undefined): GarageErrorKey {
+  if (isWriteHold(message)) return "locked";
   return KNOWN.find((code) => message?.includes(code)) ?? "generic";
 }

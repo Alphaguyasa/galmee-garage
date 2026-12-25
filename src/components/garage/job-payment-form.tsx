@@ -10,12 +10,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
+import { garageErrorKey } from "@/lib/garage-errors";
+import { QueueClosedError } from "@/lib/galmee/offline-queue";
+import { useBilling } from "@/lib/galmee/use-billing";
 import { formatBirr } from "@/lib/money";
 import { getOffline } from "@/lib/offline";
 import { parsePayAmount } from "@/lib/pay-amount";
 
 const METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
-const ERROR_CODES = ["overpayment", "bad_amount", "job_not_found", "job_closed", "not_allowed"] as const;
 
 /**
  * Records a payment on a job straight from the phone. With no network it waits in
@@ -28,6 +30,7 @@ export function JobPaymentForm({ jobId, balance }: { jobId: string; balance: num
   const tQueue = useTranslations("offlineQueue");
   const locale = useLocale() as Locale;
   const router = useRouter();
+  const { locked } = useBilling();
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,10 +74,10 @@ export function JobPaymentForm({ jobId, balance }: { jobId: string; balance: num
         setMethod("cash");
         setNote(tQueue("paymentQueued", { amount: formatBirr(amount, locale) }));
       } else {
-        setError(ERROR_CODES.find((c) => result.error.message.includes(c)) ?? "generic");
+        setError(garageErrorKey(result.error.message));
       }
-    } catch {
-      setError("generic");
+    } catch (e) {
+      setError(e instanceof QueueClosedError ? "locked" : "generic");
     }
     setPending(false);
   }
@@ -109,9 +112,9 @@ export function JobPaymentForm({ jobId, balance }: { jobId: string; balance: num
         <Label htmlFor="reference">{t("reference")}</Label>
         <Input id="reference" name="reference" maxLength={80} autoComplete="off" />
       </div>
-      {error ? (
+      {locked || error ? (
         <p role="alert" className="text-sm text-destructive">
-          {tErrors(error)}
+          {tErrors(locked || !error ? "locked" : error)}
         </p>
       ) : null}
       {note ? (
@@ -120,7 +123,7 @@ export function JobPaymentForm({ jobId, balance }: { jobId: string; balance: num
           {note}
         </p>
       ) : null}
-      <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
+      <Button type="submit" size="lg" disabled={pending || locked} aria-busy={pending}>
         {t("recordPayment")}
       </Button>
     </form>

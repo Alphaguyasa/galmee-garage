@@ -10,13 +10,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
+import { garageErrorKey } from "@/lib/garage-errors";
+import { QueueClosedError } from "@/lib/galmee/offline-queue";
+import { useBilling } from "@/lib/galmee/use-billing";
 import { formatBirr } from "@/lib/money";
 import { getOffline } from "@/lib/offline";
 import { parsePayAmount } from "@/lib/pay-amount";
 import { owedTogether, splitOverJobs, type JobOwing, type JobPart } from "@/lib/pay-jobs";
 
 const METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
-const ERROR_CODES = ["overpayment", "bad_amount", "job_not_found", "job_closed", "not_allowed"] as const;
 type Plan = { parts: (JobPart & { ref: string })[]; method: string; reference: string };
 
 /**
@@ -30,6 +32,7 @@ export function PayJobsForm({ jobs }: { jobs: JobOwing[] }) {
   const tQueue = useTranslations("offlineQueue");
   const locale = useLocale() as Locale;
   const router = useRouter();
+  const { locked } = useBilling();
   const owed = owedTogether(jobs);
   const [text, setText] = useState(String(owed));
   const [method, setMethod] = useState("cash");
@@ -45,7 +48,7 @@ export function PayJobsForm({ jobs }: { jobs: JobOwing[] }) {
     let waits = false;
     for (const p of plan.parts) {
       const result = await getOffline().engine.callOrQueue("gr_pay_job", { p_job: p.job, p_amount: p.amount, p_method: plan.method, p_reference: plan.reference || null, p_client_ref: p.ref });
-      if (result.status === "rejected") return { error: ERROR_CODES.find((c) => result.error.message.includes(c)) ?? "generic" };
+      if (result.status === "rejected") return { error: garageErrorKey(result.error.message) };
       if (result.status === "queued") waits = true;
     }
     return { waits };
@@ -67,8 +70,8 @@ export function PayJobsForm({ jobs }: { jobs: JobOwing[] }) {
         setReference("");
         setMethod("cash");
       }
-    } catch {
-      setError("generic");
+    } catch (e) {
+      setError(e instanceof QueueClosedError ? "locked" : "generic");
     }
     // Also after a refusal: jobs before it are paid, and the amounts on the screen must say so.
     router.refresh();
@@ -120,9 +123,9 @@ export function PayJobsForm({ jobs }: { jobs: JobOwing[] }) {
         <Label htmlFor="allReference">{t("reference")}</Label>
         <Input id="allReference" value={reference} onChange={(e) => setReference(e.target.value)} maxLength={80} autoComplete="off" />
       </div>
-      {error ? (
+      {locked || error ? (
         <p role="alert" className="text-sm text-destructive">
-          {tErrors(error)}
+          {tErrors(locked || !error ? "locked" : error)}
         </p>
       ) : null}
       {note ? (
@@ -131,7 +134,7 @@ export function PayJobsForm({ jobs }: { jobs: JobOwing[] }) {
           {note.text}
         </p>
       ) : null}
-      <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
+      <Button type="submit" size="lg" disabled={pending || locked} aria-busy={pending}>
         {t("recordPayment")}
       </Button>
     </form>

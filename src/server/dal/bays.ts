@@ -1,5 +1,5 @@
 import "server-only";
-import { garageErrorKey } from "@/lib/garage-errors";
+import { garageErrorKey, isWriteHold } from "@/lib/garage-errors";
 import { dayStartUtc, shiftDay } from "@/lib/galmee/eth-calendar";
 import { createClient } from "@/lib/supabase/server";
 import type { Result } from "@/server/dal/garage";
@@ -70,7 +70,7 @@ export async function listJobBookings(jobId: string): Promise<BayBookingDTO[]> {
 const done: Result = { ok: true, data: undefined };
 function refused(error: { message: string; code?: string }): Result<never> {
   if (error.code === "23505") return { ok: false, error: "bay_exists" };
-  if (error.code === "42501") return { ok: false, error: "not_allowed" };
+  if (error.code === "42501" && !isWriteHold(error.message)) return { ok: false, error: "not_allowed" };
   return { ok: false, error: garageErrorKey(error.message) };
 }
 

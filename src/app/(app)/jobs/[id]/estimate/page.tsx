@@ -91,7 +91,7 @@ export default async function JobEstimatePage({ params }: { params: Promise<{ id
       ) : null}
       <PaperLang lang={locale} />
       <ReceiptPreview
-        className="receipt-80 mx-0 w-[80mm] print:border-0 print:p-0"
+        className="receipt-80 mx-0 w-[80mm]"
         tenantName={tenant.name}
         title={title}
         dateLabel={date}
