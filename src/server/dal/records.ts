@@ -1,7 +1,7 @@
 import "server-only";
 import { garageErrorKey, isWriteHold } from "@/lib/garage-errors";
 import { createClient } from "@/lib/supabase/server";
-import type { Result } from "@/server/dal/garage";
+import { phoneOfOther, type OtherOwner, type Result } from "@/server/dal/garage";
 
 const refused = (error: { message: string; code?: string }): Result<never> => ({
   ok: false,
@@ -27,11 +27,13 @@ export async function updateVehicle(input: { id: string; plate: string; make: st
 }
 
 /**
- * The car now belongs to someone else: the customer with this phone, or a new one. Only the car moves. Its earlier jobs,
+ * The car now belongs to someone else: the customer with this name and phone, or a new one. Only the car moves. Its earlier jobs,
  * and what is still owed on them, stay with the person who brought it then.
  */
-export async function changeOwner(input: { id: string; name: string; phone: string }): Promise<Result> {
+export async function changeOwner(input: { id: string; name: string; phone: string }): Promise<Result | OtherOwner> {
   const supabase = await createClient();
+  const other = await phoneOfOther(supabase, input.phone, input.name);
+  if (other) return other;
   const known = await supabase.from("customers").select("id").eq("phone", input.phone).order("created_at").limit(1).maybeSingle();
   if (known.error) return refused(known.error);
   let owner = known.data?.id;

@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { releaseJobBookings } from "@/server/dal/bays";
 import * as garage from "@/server/dal/garage";
 import * as statusLink from "@/server/dal/status-link";
 import { getSession, getUserId } from "@/server/dal/session";
@@ -30,7 +31,7 @@ import {
 } from "@/server/validation";
 
 /** `error` is a key in the `errors` message namespace. */
-export type ActionState = { error?: string; done?: boolean; count?: number } | undefined;
+export type ActionState = { error?: string; /** The name an error speaks of. */ who?: string; done?: boolean; count?: number } | undefined;
 
 // Server Actions are public endpoints: every one checks the login and validates; the RPCs re-check tenant and role.
 async function requireLogin() {
@@ -57,7 +58,7 @@ export async function openJobAction(_prev: ActionState, formData: FormData): Pro
   const parsed = newJobSchema.safeParse(formToObject(formData, ["plate", "complaint", "customerName", "customerPhone", "make", "model", "mechanic", "odometer", "clientRef"]));
   if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "customerPhone" ? "phone" : "form" };
   const result = await garage.openJob(parsed.data);
-  if (!result.ok) return { error: result.error };
+  if (!result.ok) return { error: result.error, who: "who" in result ? result.who : undefined };
   revalidatePath("/");
   redirect(`/jobs/${result.data}`);
 }
@@ -160,6 +161,10 @@ export async function setStatusAction(_prev: ActionState, formData: FormData): P
   if (!parsed.success) return { error: "form" };
   const result = await garage.setJobStatus(parsed.data);
   if (!result.ok) return { error: result.error };
+  if (parsed.data.status === "cancelled" || parsed.data.status === "delivered") {
+    await releaseJobBookings(parsed.data.job, parsed.data.status);
+    revalidatePath("/bays");
+  }
   refreshJob(parsed.data.job);
   return { done: true };
 }

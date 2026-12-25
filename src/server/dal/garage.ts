@@ -3,6 +3,7 @@ import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { garageErrorKey } from "@/lib/garage-errors";
 import { plateKey } from "@/lib/plate";
+import { sameName } from "@/lib/same-name";
 import type { LabourLine } from "@/lib/commission-sheet";
 import { COMEBACK_DAYS, type ComebackJob } from "@/lib/comebacks";
 import { commonLabour, type CommonLabour } from "@/lib/common-labour";
@@ -338,11 +339,29 @@ function requireManager(role: string): boolean {
   return role === "owner" || role === "manager";
 }
 
+export type OtherOwner = { ok: false; error: "phone_of_other"; who: string };
+
+/** Whose phone this is already, when it is written for another name: the car would go to that person, with its bills. */
+export async function phoneOfOther(supabase: Awaited<ReturnType<typeof createClient>>, phone: string, name: string): Promise<OtherOwner | null> {
+  // read-ok: the check only asks once more; without it the database decides as before.
+  const { data } = await supabase.from("customers").select("name").eq("phone", phone).order("created_at").limit(1);
+  return data?.[0] && !sameName(data[0].name, name) ? { ok: false, error: "phone_of_other", who: data[0].name } : null;
+}
+
 export async function openJob(input: {
   plate: string; complaint: string; customerName?: string; customerPhone?: string;
   make?: string; model?: string; mechanic?: string; odometer?: number; clientRef: string;
-}): Promise<Result<string>> {
+}): Promise<Result<string> | OtherOwner> {
   const supabase = await createClient();
+  if (input.customerPhone && input.customerName) {
+    // A new car goes to whoever has this phone. For a car the garage knows, the owner is known and the name is not read.
+    const [car, owner] = await Promise.all([
+      supabase.from("gr_vehicles").select("id").eq("plate_key", plateKey(input.plate)).limit(1),
+      phoneOfOther(supabase, input.customerPhone, input.customerName),
+    ]);
+    if (car.error) return failure(car.error.message);
+    if (car.data.length === 0 && owner) return owner;
+  }
   const { data, error } = await supabase.rpc("gr_open_job", {
     p_plate: input.plate, p_complaint: input.complaint, p_customer_name: input.customerName, p_customer_phone: input.customerPhone,
     p_make: input.make, p_model: input.model, p_mechanic: input.mechanic, p_odometer: input.odometer, p_client_ref: input.clientRef,

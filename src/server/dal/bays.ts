@@ -94,6 +94,17 @@ export async function setBayActive(id: string, active: boolean): Promise<Result>
   return error ? refused(error) : done;
 }
 
+/**
+ * A closed job needs its lift no more. Called off: every booking that is not over. Handed over: those that have not
+ * begun; the one it is standing on stays, as the record of that hour. A booking that cannot be freed stays on the
+ * list of the lifts, where it can be taken off by hand.
+ */
+export async function releaseJobBookings(jobId: string, status: "cancelled" | "delivered"): Promise<void> {
+  const now = Date.now();
+  const mine = await listJobBookings(jobId).catch(() => []);
+  for (const b of mine) if (status === "cancelled" || new Date(b.startsAt).getTime() > now) await cancelBayBooking(b.id);
+}
+
 /** The database refuses a booking that overlaps another on the same bay. */
 export async function bookBay(input: { bay: string; starts: string; ends: string; job?: string; note?: string }): Promise<Result> {
   const supabase = await createClient();

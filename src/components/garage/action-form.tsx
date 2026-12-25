@@ -48,7 +48,7 @@ export function ActionForm({
       {children}
       {state?.error ? (
         <p role="alert" className="text-sm text-destructive">
-          {t(state.error)}
+          {t(state.error, { who: state.who ?? "" })}
         </p>
       ) : null}
       {state?.done && doneLabel ? (

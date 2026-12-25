@@ -72,6 +72,7 @@
     "bad_plate": "That plate number looks wrong.",
     "complaint_required": "Write what the customer said is wrong.",
     "customer_required": "New car: enter the owner's name.",
+    "phone_of_other": "This phone is already written for {who}. Is it the same person? Then write the name exactly like that. Somebody else? Give another phone or leave it empty.",
     "customer_not_found": "Owner not found.",
     "mechanic_not_found": "Mechanic not found.",
     "vehicle_has_open_job": "This car already has an open job. Finish it first.",

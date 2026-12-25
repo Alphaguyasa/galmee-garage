@@ -48,7 +48,7 @@ export async function changeOwnerAction(_prev: ActionState, formData: FormData):
   const parsed = changeOwnerSchema.safeParse(formToObject(formData, ["id", "name", "phone"]));
   if (!parsed.success) return fieldError(parsed.error.issues[0]?.path[0]);
   const result = await records.changeOwner(parsed.data);
-  if (!result.ok) return { error: result.error };
+  if (!result.ok) return { error: result.error, who: "who" in result ? result.who : undefined };
   refresh();
   return { done: true };
 }

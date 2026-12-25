@@ -72,6 +72,7 @@
     "bad_plate": "የሰሌዳ ቁጥሩ ልክ አይደለም።",
     "complaint_required": "ደንበኛው ያለውን ችግር ይጻፉ።",
     "customer_required": "አዲስ መኪና ነው፤ የባለቤቱን ስም ያስገቡ።",
+    "phone_of_other": "ይህ ስልክ በ{who} ስም ተመዝግቧል። ያው ሰው ከሆነ ስሙን ልክ እንደዚያው ይጻፉ። ሌላ ሰው ከሆነ ሌላ ስልክ ይስጡ ወይም ባዶ ይተዉት።",
     "customer_not_found": "ባለቤቱ አልተገኘም።",
     "mechanic_not_found": "መካኒኩ አልተገኘም።",
     "vehicle_has_open_job": "ለዚህ መኪና ክፍት ሥራ አለ። መጀመሪያ ያጠናቅቁ።",
