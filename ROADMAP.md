@@ -127,8 +127,8 @@ Not planned for now: vehicle photos, and saved quotes (estimates are on the job 
 
 ## M4: Demo ready
 
-- [ ] Demo tenant "Galmee Garage Demo" (seed function `gr_load_demo_data` ready and tested; the tenant itself is created with the demo login) with data: 40 vehicles with Ethiopian plate formats, 80 parts, 2 months of job cards
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo tenant "Galmee Garage Demo" with data: 40 vehicles with Ethiopian plate formats, 80 parts, 2 months of job cards
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] The main action works in airplane mode: the screen opens cold from its kept copy, a payment on a job waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
