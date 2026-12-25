@@ -439,7 +439,7 @@ export async function addPartItem(input: { name: string; sku?: string; unit: str
   if (!requireManager(profile.role)) return { ok: false, error: "not_allowed" };
   const supabase = await createClient();
   // Sent again after a lost answer it would be there twice. The same name with another code is another part.
-  const same = await supabase.from("items").select("name_en, sku").ilike("name_en", input.name.replace(/[\\%_]/g, "\\$&")).limit(50);
+  const same = await supabase.from("items").select("name_en, sku").ilike("name_en", input.name.trim().replace(/[\\%_]/g, "\\$&").replace(/\s+/g, "%")).limit(50);
   if (same.error) return failure(same.error.message);
   if (same.data.some((p) => sameName(p.name_en, input.name) && (p.sku ?? "") === (input.sku ?? ""))) return { ok: false, error: "part_exists" };
   const { data, error } = await supabase
