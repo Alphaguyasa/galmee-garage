@@ -51,7 +51,7 @@ export function ShopEntryForm({ shop, name, kind, owed, today }: { shop: string;
         </>
       ) : null}
       <EthDayField name="day" label={t(kind === "bill" ? "billDay" : "paymentDay")} lang={locale} defaultValue={today} min={shiftDay(today, -366)} max={today} today={today} />
-      {kind === "bill" ? <EthDayField name="due" label={t("due")} lang={locale} defaultValue="" min={shiftDay(today, -366)} max={shiftDay(today, 366)} today={shiftDay(today, 366)} required={false} /> : null}
+      {kind === "bill" ? <EthDayField name="due" label={t("due")} lang={locale} defaultValue="" min={shiftDay(today, -366)} max={shiftDay(today, 366)} today={today} required={false} /> : null}
       <div className="grid gap-2">
         <Label htmlFor={id("note")}>{t("entryNote")}</Label>
         <Input id={id("note")} name="note" maxLength={200} autoComplete="off" />

@@ -51,7 +51,7 @@ import { getJobFixes } from "@/server/dal/money-fixes";
 import { listApprovals } from "@/server/dal/approvals";
 import { listBays, listJobBookings } from "@/server/dal/bays";
 import { clockLabel, minutesOn } from "@/lib/bays";
-import { addisDay, shiftDay } from "@/lib/galmee/eth-calendar";
+import { addisDay } from "@/lib/galmee/eth-calendar";
 import { lastVisitPhotos, listJobPhotos } from "@/server/dal/photos";
 import { getSession } from "@/server/dal/session";
 import { agreed, isOnJob } from "@/lib/approvals";
@@ -199,7 +199,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
             <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium underline underline-offset-4">{tPromise(promise ? "change" : "set")}</summary>
             <ActionForm key={`${promise?.on}${promise?.time}`} action={promiseAction} submitLabel={tPromise("save")} variant="outline" className="grid gap-3 pt-2 md:max-w-sm">
               <input type="hidden" name="job" value={job.id} />
-              <EthDayField name="readyOn" label={tPromise("day")} lang={locale} defaultValue={promise && promise.on >= today ? promise.on : today} min={today} today={shiftDay(today, 366)} required={false} />
+              <EthDayField name="readyOn" label={tPromise("day")} lang={locale} defaultValue={promise && promise.on >= today ? promise.on : today} min={today} today={today} required={false} />
               <div className="grid gap-2">
                 <Label htmlFor="readyTime">{tPromise("time")}</Label>
                 <Input id="readyTime" name="readyTime" type="time" defaultValue={promise?.time ?? ""} className="num" />
