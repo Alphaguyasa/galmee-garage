@@ -2861,6 +2861,17 @@ export type Database = {
         }
         Returns: string
       }
+      receive_stock_once: {
+        Args: {
+          p_batch?: string
+          p_client_ref: string
+          p_cost: number
+          p_expiry?: string
+          p_item: string
+          p_qty: number
+        }
+        Returns: string
+      }
       record_repayment: {
         Args: {
           p_amount: number

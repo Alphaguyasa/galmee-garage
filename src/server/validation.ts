@@ -212,6 +212,7 @@ export const partsCountSchema = z.object({
 
 export const receiveSchema = z.object({
   item: uuid,
+  clientRef: uuid,
   qty: typed(z.coerce.number().positive().max(1_000_000)),
   cost: typed(z.coerce.number().min(0).max(100_000_000)),
 });

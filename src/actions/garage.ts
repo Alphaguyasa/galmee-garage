@@ -252,7 +252,7 @@ export async function importVehiclesAction(_prev: VehicleImportState, formData: 
 export async function receiveStockAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const denied = await requireManager();
   if (denied) return denied;
-  const parsed = receiveSchema.safeParse(formToObject(formData, ["item", "qty", "cost"]));
+  const parsed = receiveSchema.safeParse(formToObject(formData, ["item", "qty", "cost", "clientRef"]));
   if (!parsed.success) return { error: "form" };
   const result = await garage.receiveStock(parsed.data);
   if (!result.ok) return { error: result.error };

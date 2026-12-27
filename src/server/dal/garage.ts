@@ -540,11 +540,12 @@ export async function importParts(rows: PartImportRow[], defaultUnit: string): P
   return { added, failed, stockFailed };
 }
 
-export async function receiveStock(input: { item: string; qty: number; cost: number }): Promise<Result> {
+/** Sent again under the same `clientRef` after a lost answer, the delivery is still counted once. */
+export async function receiveStock(input: { item: string; qty: number; cost: number; clientRef: string }): Promise<Result> {
   const { profile } = await getSession();
   if (!requireManager(profile.role)) return { ok: false, error: "not_allowed" };
   const supabase = await createClient();
-  const { error } = await supabase.rpc("receive_stock", { p_item: input.item, p_qty: input.qty, p_cost: input.cost });
+  const { error } = await supabase.rpc("receive_stock_once", { p_item: input.item, p_qty: input.qty, p_cost: input.cost, p_client_ref: input.clientRef });
   return error ? failure(error.message) : { ok: true, data: undefined };
 }
 
