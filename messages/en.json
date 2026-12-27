@@ -124,6 +124,7 @@
     "bad_day": "Choose a day in the last year, not after today.",
     "bad_due": "The day to pay by cannot be before the parts came.",
     "client_ref_reused": "This was already saved with another amount. Look at the book.",
+    "send_limit": "This invoice was already sent 3 times.",
     "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
     "supplier_not_found": "This shop is no longer there.",
     "entry_not_found": "This line is no longer there.",
@@ -774,6 +775,15 @@
     "back": "Back to the job",
     "link": "Work sheet for the mechanic",
     "estimateLink": "Estimate for the customer"
+  },
+  "invoiceTelegram": {
+    "title": "Invoice on Telegram",
+    "hint": "This customer has connected Telegram. The invoice goes there by itself when the car is handed over.",
+    "sent": "{count, plural, one {Sent once.} other {Sent # times.}}",
+    "limit": "Sent 3 times. It cannot be sent again.",
+    "send": "Send it now",
+    "again": "Send it again",
+    "done": "It is on its way."
   },
   "invoiceShare": {
     "title": "Send the invoice as a message",

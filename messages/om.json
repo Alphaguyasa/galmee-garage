@@ -124,6 +124,7 @@
     "bad_day": "Guyyaa waggaa darbe keessaa, har'a kan hin caalle filadhaa.",
     "bad_due": "Guyyaan kaffaltii guyyaa meeshaan gale dura ta'uu hin danda'u.",
     "client_ref_reused": "Kun hanga biraatiin galmaa'eera. Galmee ilaalaa.",
+    "send_limit": "Nagaheen kun duraan yeroo 3 ergameera.",
     "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
     "supplier_not_found": "Suuqiin kun hin jiru.",
     "entry_not_found": "Sararri kun hin jiru.",
@@ -774,6 +775,15 @@
     "back": "Gara hojichaatti deebi'i",
     "link": "Waraqaa hojii makaanikiif",
     "estimateLink": "Tilmaama gatii maamilaaf"
+  },
+  "invoiceTelegram": {
+    "title": "Nagahee Telegramiin",
+    "hint": "Maamilli kun Telegramii walitti hidheera. Konkolaataan yommuu kennamu nagaheen ofiin ergama.",
+    "sent": "{count, plural, one {Yeroo tokko ergameera.} other {Yeroo # ergameera.}}",
+    "limit": "Yeroo 3 ergameera. Irra deebi'ee hin ergamu.",
+    "send": "Amma ergi",
+    "again": "Irra deebi'ii ergi",
+    "done": "Ergamaa jira."
   },
   "invoiceShare": {
     "title": "Nagahee ergaadhaan ergi",

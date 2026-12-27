@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { releaseJobBookings } from "@/server/dal/bays";
 import * as garage from "@/server/dal/garage";
+import { sendInvoiceTelegram } from "@/server/dal/invoice-telegram";
 import * as statusLink from "@/server/dal/status-link";
 import { getSession, getUserId } from "@/server/dal/session";
 import { parseServicePlan } from "@/lib/service-plan";
@@ -163,6 +164,8 @@ export async function setStatusAction(_prev: ActionState, formData: FormData): P
   if (!result.ok) return { error: result.error };
   if (parsed.data.status === "cancelled" || parsed.data.status === "delivered") {
     await releaseJobBookings(parsed.data.job, parsed.data.status);
+    // The car is handed over whatever happens here: a customer without Telegram gets the paper, as before.
+    if (parsed.data.status === "delivered") await sendInvoiceTelegram(parsed.data.job, true).catch(() => null);
     revalidatePath("/bays");
   }
   refreshJob(parsed.data.job);
