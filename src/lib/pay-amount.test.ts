@@ -10,3 +10,9 @@ describe("parsePayAmount", () => {
     for (const bad of ["", "0", "-5", "abc", "12.345", "1e3", "200000000"]) expect(parsePayAmount(bad)).toBeNull();
   });
 });
+
+it("a comma before one or two digits is the decimal point, never a hundred times the money", () => {
+  expect(parsePayAmount("250,50")).toBe(250.5);
+  expect(parsePayAmount("12,5")).toBe(12.5);
+  expect(parsePayAmount("1,2500")).toBeNull();
+});

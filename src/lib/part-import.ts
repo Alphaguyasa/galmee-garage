@@ -1,3 +1,5 @@
+import { plainNumber } from "@/lib/galmee/typed-number";
+
 /** Most parts one import may add (a garage's price list rarely passes a few hundred lines). */
 export const MAX_IMPORT_ROWS = 300;
 /** Largest file accepted, in characters. */
@@ -103,7 +105,7 @@ const DEFAULT_COLUMNS: Columns = { name: 0, sku: 1, unit: 2, price: 3, cost: 4, 
  * anything else that is not a plain non-negative number gives null.
  */
 export function parseAmount(raw: string, empty: number | null): number | null {
-  const v = raw.trim().replace(/^(birr|br\.?|etb|ብር)\s*/i, "").replace(/\s*(birr|br\.?|etb|ብር)$/i, "").replace(/[\s, ]/g, "");
+  const v = plainNumber(raw.trim().replace(/^(birr|br\.?|etb|ብር)\s*/i, "").replace(/\s*(birr|br\.?|etb|ብር)$/i, ""));
   if (v === "") return empty;
   if (!/^\d+(\.\d+)?$/.test(v)) return null;
   return Number(v);

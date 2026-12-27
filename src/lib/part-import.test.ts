@@ -107,3 +107,7 @@ describe("partImportTemplate", () => {
     ]);
   });
 });
+
+it("reads a sheet with decimal commas", () => {
+  expect([parseAmount("45,5", null), parseAmount("Br 45,50", null), parseAmount("1,250", null), parseAmount("1,2500", null)]).toEqual([45.5, 45.5, 1250, null]);
+});
