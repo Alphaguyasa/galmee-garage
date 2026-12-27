@@ -726,6 +726,66 @@ export type Database = {
           },
         ]
       }
+      gr_invoice_sends: {
+        Row: {
+          auto: boolean
+          created_at: string
+          id: string
+          job_id: string
+          notification_id: string | null
+          sent_by: string | null
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auto?: boolean
+          created_at?: string
+          id?: string
+          job_id: string
+          notification_id?: string | null
+          sent_by?: string | null
+          tenant_id?: string
+        }
+        Update: {
+          auto?: boolean
+          created_at?: string
+          id?: string
+          job_id?: string
+          notification_id?: string | null
+          sent_by?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gr_invoice_sends_notification_id_fkey"
+            columns: ["notification_id"]
+            isOneToOne: false
+            referencedRelation: "notifications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gr_invoice_sends_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "gr_invoice_sends_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gr_invoice_sends_tenant_id_job_id_fkey"
+            columns: ["tenant_id", "job_id"]
+            isOneToOne: false
+            referencedRelation: "gr_job_cards"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
       gr_job_cards: {
         Row: {
           balance: number | null
@@ -1710,6 +1770,61 @@ export type Database = {
           },
           {
             foreignKeyName: "items_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      late_entries: {
+        Row: {
+          amount: number | null
+          arrived_at: string
+          client_ref: string
+          on_taken_day: boolean
+          reason: string | null
+          ref_id: string
+          ref_table: string
+          taken_at: string
+          tenant_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          arrived_at?: string
+          client_ref: string
+          on_taken_day: boolean
+          reason?: string | null
+          ref_id: string
+          ref_table: string
+          taken_at: string
+          tenant_id?: string
+          user_id?: string | null
+        }
+        Update: {
+          amount?: number | null
+          arrived_at?: string
+          client_ref?: string
+          on_taken_day?: boolean
+          reason?: string | null
+          ref_id?: string
+          ref_table?: string
+          taken_at?: string
+          tenant_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "late_entries_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "late_entries_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
@@ -2743,6 +2858,7 @@ export type Database = {
         }
         Returns: string
       }
+      gr_invoice_chat: { Args: { p_job: string }; Returns: Json }
       gr_labour_by_mechanic: {
         Args: { p_from: string; p_to: string }
         Returns: {
@@ -2796,6 +2912,10 @@ export type Database = {
       gr_promise: {
         Args: { p_job: string; p_on: string; p_time: string }
         Returns: undefined
+      }
+      gr_queue_invoice: {
+        Args: { p_auto?: boolean; p_body: string; p_job: string }
+        Returns: boolean
       }
       gr_queue_service_reminders: { Args: { p_days?: number }; Returns: number }
       gr_request_approval: {
@@ -2896,6 +3016,15 @@ export type Database = {
       repayment_void: {
         Args: { p_payment: string; p_reason: string }
         Returns: string
+      }
+      replay_entry: {
+        Args: {
+          p_args: Json
+          p_rpc: string
+          p_sent_at?: string
+          p_taken_at: string
+        }
+        Returns: undefined
       }
       staff_create_invite: {
         Args: {

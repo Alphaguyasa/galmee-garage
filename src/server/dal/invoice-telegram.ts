@@ -12,7 +12,7 @@ export type InvoiceChat = { lang: Locale; sends: number };
 export async function getInvoiceChat(job: string): Promise<InvoiceChat | null> {
   const supabase = await createClient();
   // read-ok: this is only about an extra button; the invoice itself is there without it.
-  const { data } = await supabase.rpc("gr_invoice_chat" as never, { p_job: job } as never);
+  const { data } = await supabase.rpc("gr_invoice_chat", { p_job: job });
   const chat = data as { lang?: unknown; sends?: unknown } | null;
   return chat && isLocale(chat.lang) ? { lang: chat.lang, sends: Number(chat.sends) || 0 } : null;
 }
@@ -28,6 +28,6 @@ export async function sendInvoiceTelegram(id: string, auto: boolean): Promise<Re
   if (!job) return { ok: false, error: "job_not_found" };
   const { message } = await jobInvoice(job, lines, tenant.name, chat.lang);
   const supabase = await createClient();
-  const { error } = await supabase.rpc("gr_queue_invoice" as never, { p_job: id, p_body: message, p_auto: auto } as never);
+  const { error } = await supabase.rpc("gr_queue_invoice", { p_job: id, p_body: message, p_auto: auto });
   return error ? { ok: false, error: garageErrorKey(error.message) } : { ok: true, data: undefined };
 }
