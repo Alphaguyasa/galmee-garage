@@ -398,7 +398,10 @@ export async function reverseLabour(id: string): Promise<Result> {
 export async function updateJob(input: { job: string; mechanic?: string; workDone?: string; odometer?: number }): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("gr_update_job", { p_job: input.job, p_mechanic: input.mechanic, p_work_done: input.workDone, p_odometer: input.odometer });
-  return error ? failure(error.message) : { ok: true, data: undefined };
+  if (!error) return { ok: true, data: undefined };
+  // The list offers only the garage's own people, so the one it does not take is one who left.
+  const key = garageErrorKey(error.message);
+  return { ok: false, error: key === "mechanic_not_found" ? "mechanic_left" : key };
 }
 
 export async function setJobStatus(input: { job: string; status: JobStatus; due?: string }): Promise<Result> {

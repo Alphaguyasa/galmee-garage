@@ -76,6 +76,7 @@
     "phone_of_other": "This phone is already written for {who}. Is it the same person? Then write the name exactly like that. Somebody else? Give another phone or leave it empty.",
     "customer_not_found": "Owner not found.",
     "mechanic_not_found": "Mechanic not found.",
+    "mechanic_left": "This mechanic no longer works here. Choose who goes on with the job, then save again.",
     "vehicle_has_open_job": "This car already has an open job. Finish it first.",
     "job_not_found": "Job not found.",
     "job_closed": "This job is closed and cannot change.",

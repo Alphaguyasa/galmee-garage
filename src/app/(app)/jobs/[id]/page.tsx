@@ -110,6 +110,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
   const open = job.status !== "delivered" && job.status !== "cancelled";
   // The notes below hang on small look-ups that run together; a failing one only hides its note,
   // the job card itself must always open.
+  const tSettings = await getTranslations("settings");
   const [previous, earlier, payDates, tBack, tNew, tJobs, tSticker, tWork, origin, tReady, sayReady, sayLink, tApprovals, lastPhotos, lastVisit, tRepeat, likeJobs, model] = await Promise.all([
     job.status === "cancelled" ? Promise.resolve([]) : lastHandOver(job.vehicle.id, job.openedAt).catch(() => []),
     // A reading below the car's last one is usually a typo (or a changed dashboard).
@@ -558,7 +559,12 @@ export default async function JobPage({ params, searchParams }: { params: Promis
               name="mechanic"
               label={tNew("mechanic")}
               defaultValue={job.mechanicId ?? ""}
-              options={[{ value: "", label: tJobs("noMechanic") }, ...mechanics.map((m) => ({ value: m.id, label: m.name }))]}
+              options={[
+                { value: "", label: tJobs("noMechanic") },
+                ...mechanics.map((m) => ({ value: m.id, label: m.name })),
+                // Without his own line the list would stand on "no mechanic", and saving a reading would take him off the job.
+                ...(job.mechanicId && !mechanics.some((m) => m.id === job.mechanicId) ? [{ value: job.mechanicId, label: `${job.mechanicName ?? ""} (${tSettings("inactive")})` }] : []),
+              ]}
             />
             <div className="grid gap-2">
               <Label htmlFor="workDone">{t("workDone")}</Label>

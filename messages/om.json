@@ -76,6 +76,7 @@
     "phone_of_other": "Bilbilli kun duraan maqaa {who}n galmaa'eera. Nama sanuma yoo ta'e maqaa akkuma sanatti barreessaa. Nama biraa yoo ta'e bilbila biraa kennaa ykn duwwaa dhiisaa.",
     "customer_not_found": "Abbaan hin argamne.",
     "mechanic_not_found": "Makaanikiin hin argamne.",
+    "mechanic_left": "Makaanikiin kun amma asitti hin hojjetu. Kan hojii itti fufu filadhaatii irra deebi'aa olkaa'aa.",
     "vehicle_has_open_job": "Konkolaataan kun hojii banaa qaba. Dura xumuri.",
     "job_not_found": "Hojiin hin argamne.",
     "job_closed": "Hojiin kun cufameera, jijjiiramuu hin danda'u.",
