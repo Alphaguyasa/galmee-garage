@@ -49,7 +49,7 @@ const data: TenantExportInput = {
     { id: "c1", name: "Kebede T.", phone: "0911000000", credit_limit: 2000, notes: "=cmd", created_at: "2026-11-01T09:00:00Z" },
     { id: "c2", name: "Almaz G.", phone: null, credit_limit: 0, notes: null, created_at: "2026-11-01T09:05:00Z" },
   ]),
-  balances: table([{ customer_id: "c1", balance: 120.456, oldest_debt_at: "2026-11-03T10:00:00Z" }]),
+  balances: table([{ customer_id: "c1", balance: 120.456 }]),
   parts: table([
     { id: "i1", sku: "BP-01", name_en: "Brake pad set", name_am: "የፍሬን ሸራ", name_om: null, unit: "set", category: null, price: "425", cost: 300, reorder_level: 4, active: true, created_at: "2026-11-01T08:00:00Z" },
   ]),

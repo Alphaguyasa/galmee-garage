@@ -1,3 +1,4 @@
+import { oldestOpenDebts, type DebtRow } from "@/lib/galmee/oldest-debt";
 import type { Locale } from "@/i18n/config";
 import type { XlsxCell, XlsxSheet } from "@/lib/xlsx";
 
@@ -73,6 +74,7 @@ export function tenantExportSheets(
   const jobs = index(data.jobs.rows, "id");
   const customers = index(data.customers.rows, "id");
   const balances = index(data.balances.rows, "customer_id");
+  const owingSince = oldestOpenDebts(data.balances.rows as { customer_id: unknown; balance: unknown }[], data.ledger.rows as DebtRow[]);
   const parts = index(data.parts.rows, "id");
   const staff = index(data.staff.rows, "user_id");
   const promises = index(data.promises.rows, "job_id");
@@ -177,7 +179,7 @@ export function tenantExportSheets(
         ...data.customers.rows.map((r) => {
           const b = balances.get(String(r.id));
           return [
-            text(r.id), text(r.name), text(r.phone), money(r.credit_limit), money(b?.balance ?? 0), text(b?.oldest_debt_at), text(r.notes),
+            text(r.id), text(r.name), text(r.phone), money(r.credit_limit), money(b?.balance ?? 0), text(owingSince.get(String(r.id))), text(r.notes),
             text(r.created_at),
           ];
         }),
