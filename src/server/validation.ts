@@ -201,7 +201,7 @@ export const countStockSchema = z.object({
   item: uuid,
   expected: typed(z.coerce.number().min(0)),
   // An empty box is not a count of zero.
-  counted: z.string().trim().min(1).transform(Number).pipe(z.number().min(0).max(1_000_000)),
+  counted: z.string().trim().min(1).transform((v) => Number(plainTyped(v))).pipe(z.number().min(0).max(1_000_000)),
   reason: z.enum(COUNT_REASONS),
 });
 
